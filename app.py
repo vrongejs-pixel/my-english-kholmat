@@ -769,7 +769,7 @@ elif section == "Грамматика":
             lesson = basic_lessons[idx]
             st.markdown(f"## {lesson['level']} · {lesson['title']}")
             base_index = next((i for i, item in enumerate(GRAMMAR) if item["title"] == lesson["title"]), None)
-        detail = BASIC_GRAMMAR_DETAILS[base_index] if base_index is not None else lesson
+            detail = BASIC_GRAMMAR_DETAILS[base_index] if base_index is not None else lesson
             if lesson["title"] == "To be: am / is / are":
                 st.markdown("### 1. Тематический словарь — сначала изучи слова")
                 st.write("Слова сгруппированы по частям речи. Нажми на слово, чтобы увидеть произношение, перевод и пример.")
