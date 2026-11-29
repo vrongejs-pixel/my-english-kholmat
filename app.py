@@ -365,6 +365,63 @@ def build_extended_grammar_tasks(lesson):
     return banks.get(title, [])
 
 
+
+def build_written_grammar_tasks(lesson):
+    """Short-answer practice: translation and error correction."""
+    banks = {
+        "To be: am / is / are": [
+            ("Переведи на английский: Я водитель такси.", "I am a taxi driver.", "С I используется am."),
+            ("Переведи на английский: Моя жена учительница.", "My wife is a teacher.", "С my wife (she) используется is."),
+            ("Исправь ошибку: They is at home.", "They are at home.", "С they используется are."),
+            ("Исправь ошибку: I are ready.", "I am ready.", "С I используется am."),
+            ("Переведи на английский: Ты из Узбекистана?", "Are you from Uzbekistan?", "Вопрос: Are + you + остальная часть предложения?")
+        ],
+        "Личные местоимения": [
+            ("Переведи на английский: Она работает в школе.", "She works at a school.", "Для женщины используем she."),
+            ("Переведи на английский: Они мои дети.", "They are my children.", "Для нескольких людей используем they."),
+            ("Исправь ошибку: My brother is kind. She is helpful.", "My brother is kind. He is helpful.", "Для мужчины используем he."),
+            ("Исправь ошибку: The car is new. He is fast.", "The car is new. It is fast.", "Для предмета используем it."),
+            ("Переведи на английский: Мы изучаем английский.", "We study English.", "Говорящий вместе с другими людьми — we.")
+        ],
+        "Have / has": [
+            ("Переведи на английский: У меня два сына.", "I have two sons.", "С I используется have."),
+            ("Переведи на английский: У неё новая машина.", "She has a new car.", "С she используется has."),
+            ("Исправь ошибку: He have a passport.", "He has a passport.", "С he используется has."),
+            ("Исправь ошибку: Does she has a job?", "Does she have a job?", "После does нужен have."),
+            ("Переведи на английский: У нас достаточно времени.", "We have enough time.", "С we используется have.")
+        ],
+        "Present Simple": [
+            ("Переведи на английский: Я делаю видео.", "I make videos.", "С I глагол идёт без окончания -s."),
+            ("Переведи на английский: Он водит такси в городе.", "He drives a taxi in the town.", "С he к глаголу добавляется -s."),
+            ("Исправь ошибку: She work at a school.", "She works at a school.", "С she используем форму works."),
+            ("Исправь ошибку: He doesn't drives a car.", "He doesn't drive a car.", "После doesn't глагол без -s."),
+            ("Переведи на английский: Ты изучаешь английский каждый день?", "Do you study English every day?", "Вопрос с you начинается с Do.")
+        ],
+        "Present Continuous": [
+            ("Переведи на английский: Я сейчас изучаю английский.", "I am studying English now.", "I + am + глагол-ing."),
+            ("Переведи на английский: Она сейчас готовит ужин.", "She is cooking dinner now.", "She + is + cooking."),
+            ("Исправь ошибку: They is waiting.", "They are waiting.", "С they используется are."),
+            ("Исправь ошибку: He is drive now.", "He is driving now.", "После is нужна форма глагола с -ing."),
+            ("Переведи на английский: Ты сейчас работаешь?", "Are you working now?", "Вопрос: Are + you + V-ing?")
+        ],
+        "Past Simple": [
+            ("Переведи на английский: Я видел его вчера.", "I saw him yesterday.", "See в Past Simple — saw."),
+            ("Переведи на английский: Она пришла домой поздно.", "She came home late.", "Come в Past Simple — came."),
+            ("Исправь ошибку: Did you went home?", "Did you go home?", "После did используется начальная форма go."),
+            ("Исправь ошибку: He didn't called me.", "He didn't call me.", "После didn't используется call."),
+            ("Переведи на английский: Мы работали вчера.", "We worked yesterday.", "Правильный глагол work получает окончание -ed.")
+        ],
+        "Future Simple": [
+            ("Переведи на английский: Я позвоню тебе завтра.", "I will call you tomorrow.", "Будущее: will + начальная форма глагола."),
+            ("Переведи на английский: Она поможет нам.", "She will help us.", "После will используется начальная форма help."),
+            ("Исправь ошибку: He will comes tomorrow.", "He will come tomorrow.", "После will нельзя добавлять -s."),
+            ("Исправь ошибку: I won't to work tomorrow.", "I won't work tomorrow.", "После won't используется начальная форма без to."),
+            ("Переведи на английский: Ты придёшь завтра?", "Will you come tomorrow?", "Вопрос: Will + подлежащее + глагол?")
+        ]
+    }
+    return banks.get(lesson["title"], [])
+
+
 def generate_custom_situation(user_request, level, focus, dialogue_turns):
     import requests
     api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
@@ -727,7 +784,7 @@ elif section == "Грамматика":
         st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
         st.markdown("### 7. Практика")
         if idx < len(GRAMMAR):
-            tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))]
+            tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))] + [{"q": q, "opts": None, "answer": correct, "why": why} for q, correct, why in build_written_grammar_tasks(lesson)]
             practice_key = f"basic_grammar_index_{idx}"
             if practice_key not in st.session_state:
                 st.session_state[practice_key] = 0
@@ -735,11 +792,19 @@ elif section == "Грамматика":
             task = tasks[number]
             st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
             st.markdown(f"**{task['q']}**")
-            answer = st.radio("Выбери ответ", task["opts"], key=f"basic_grammar_answer_{idx}_{number}")
+            answer_key = f"basic_grammar_answer_{idx}_{number}"
+            if task["opts"]:
+                answer = st.radio("Выбери ответ", task["opts"], index=None, key=answer_key)
+            else:
+                answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
             if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{idx}_{number}"):
-                ok = answer.strip().casefold() == task["answer"].casefold()
-                st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
-                save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
+                if answer is None or not str(answer).strip():
+                    st.warning("Сначала выбери или напиши ответ.")
+                else:
+                    normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
+                    ok = normalize(answer) == normalize(task["answer"])
+                    st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
+                    save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
             feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
             if feedback:
                 if feedback[0]: st.success("Правильно!")
