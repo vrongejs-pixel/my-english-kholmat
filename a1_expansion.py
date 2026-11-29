@@ -133,5 +133,32 @@ A1_EXPANSION_LESSONS = [
 ("Переведи: Она говорит по-английски и по-русски.","She speaks English and Russian.","And соединяет два языка."),
 ("Выбери: The test is easy ___ important.",["and","because","or"],"and","Добавляем ещё одну характеристику."),
 ("Переведи: Он устал, но продолжает работать.","He is tired, but he continues to work.","But показывает противопоставление.")
+]},
+{
+"level":"A1",
+"title":"Prepositions of Time: in / on / at",
+"explanation":"Предлоги времени помогают сказать, когда происходит действие. IN используем с месяцами, годами, сезонами и частями дня: in July, in 2026, in winter, in the morning. ON используем с днями недели и конкретными датами: on Monday, on 5 May, on my birthday. AT используем с точным временем и устойчивыми выражениями: at 7 o'clock, at noon, at night, at the weekend (в британском английском). Не переводи русское «в» одним предлогом — выбирай по типу времени.",
+"form":"IN + month/year/season/part of day; ON + day/date; AT + clock time/specific time expression.",
+"uses":["Год или месяц: in 2026, in November — в 2026 году, в ноябре.","День: on Friday, on 30 November — в пятницу, 30 ноября.","Время: at 8:30, at noon — в 8:30, в полдень.","Исключения-выражения: at night, in the morning."],
+"examples":[("I work in the morning.","Я работаю утром."),("My birthday is in May.","Мой день рождения в мае."),("We have English lessons on Monday.","У нас уроки английского в понедельник."),("The taxi arrives at 7 o'clock.","Такси приезжает в семь часов."),("I don't work at night.","Я не работаю ночью."),("She was born in 1990.","Она родилась в 1990 году.")],
+"mistakes":["Неверно: at Monday. Верно: on Monday.","Неверно: on 8 o'clock. Верно: at 8 o'clock.","Обычно говорим in the morning, но at night."],
+"vocabulary":[("in","в (месяце, году, сезоне)"),("on","в (день, дату)"),("at","в (точное время)"),("morning","утро"),("afternoon","день; после полудня"),("evening","вечер"),("night","ночь"),("noon","полдень"),("midnight","полночь"),("weekday","будний день"),("weekend","выходные"),("Monday","понедельник"),("Friday","пятница"),("month","месяц"),("year","год"),("date","дата")],
+"tasks":[
+("I get up ___ 7 o'clock.",["in","on","at"],"at","Точное время — at."),
+("My birthday is ___ June.",["in","on","at"],"in","Месяц — in."),
+("We meet ___ Friday.",["in","on","at"],"on","День недели — on."),
+("It is cold ___ winter.",["in","on","at"],"in","Время года — in."),
+("The lesson starts ___ noon.",["in","on","at"],"at","Устойчивое выражение at noon."),
+("I study English ___ the evening.",["in","on","at"],"in","Часть дня — in the evening."),
+("He works ___ night.",["in","on","at"],"at","Устойчивое выражение at night."),
+("She was born ___ 2001.",["in","on","at"],"in","Год — in."),
+("The meeting is ___ 12 May.",["in","on","at"],"on","Конкретная дата — on."),
+("Переведи: Я работаю утром.","I work in the morning.","Говорим in the morning."),
+("Переведи: Встреча в понедельник.","The meeting is on Monday.","День недели — on."),
+("Переведи: Автобус приходит в 9:15.","The bus arrives at 9:15.","Точное время — at."),
+("Исправь: I was born on 1995.","I was born in 1995.","С годом используется in."),
+("Исправь: The shop opens in 8 o'clock.","The shop opens at 8 o'clock.","Точное время — at."),
+("Выбери: We don't work ___ the weekend.",["at","in","on"],"at","В британском английском распространено at the weekend.")
 ]}
+
 ]
