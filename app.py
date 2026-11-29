@@ -779,9 +779,10 @@ elif section == "Грамматика":
             st.info("Словарь этого урока уже показан в начале занятия. Возвращайся к словам выше и открывай примеры.")
         else:
             st.markdown("### 6. Тематический словарь")
-        if idx < len(GRAMMAR) and idx != 0:
-            # В первых семи уроках отдельного банка слов нет:
-            # используем проверенные выражения из подробных примеров урока.
+        if idx == 0:
+            vocab_count = len(TO_BE_VOCABULARY)
+        elif idx < len(GRAMMAR):
+            # Для остальных базовых тем используем проверенные слова из материалов урока.
             words = detail.get("vocabulary") or detail.get("examples", [])
             vocab_count = len(words)
             for item in words:
@@ -801,7 +802,8 @@ elif section == "Грамматика":
             st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
             st.caption("Слова и выражения этой темы:")
             st.write(" · ".join(en for en, _ in words))
-        st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
+        if idx != 0:
+            st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
         st.markdown("### 7. Практика")
         if idx < len(GRAMMAR):
             tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))] + [{"q": q, "opts": None, "answer": correct, "why": why} for q, correct, why in build_written_grammar_tasks(lesson)]
