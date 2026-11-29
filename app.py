@@ -833,10 +833,10 @@ elif section == "Грамматика":
             else:
                 words = detail["vocabulary"]
                 vocab_count = len(words)
-                vocab_names = [f"{en} — {ru}" for en, ru in words]
-                vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{course_level}_{idx}")
-                st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
-                st.caption("Выбери другое слово в списке выше, чтобы посмотреть его перевод. В словаре нет повторного отдельного списка, чтобы слова не дублировались.")
+                st.write("Нажми на слово, чтобы раскрыть перевод.")
+                for english, russian in words:
+                    with st.expander(english):
+                        st.write(f"**Перевод:** {russian}")
             if idx != 0:
                 st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
             st.markdown("### 7. Практика")
@@ -862,7 +862,7 @@ elif section == "Грамматика":
                         ok = normalize(answer) == normalize(task["answer"])
                         st.session_state[f"basic_grammar_feedback_{course_level}_{idx}_{number}"] = (ok, task["answer"], task["why"])
                         save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
-                feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
+                feedback = st.session_state.get(f"basic_grammar_feedback_{course_level}_{idx}_{number}")
                 if feedback:
                     if feedback[0]: st.success("Правильно!")
                     else: st.error("Правильный ответ: " + feedback[1])
@@ -924,7 +924,7 @@ elif section == "Грамматика":
                     if st.button("Следующее задание →", key=f"basic_grammar_extra_next_{course_level}_{idx}_{number}"):
                         st.session_state[practice_key] = number + 1
                         st.rerun()
-            st.caption("В новых уроках банка A1–A2 по 10 самостоятельных заданий. После завершения набора можно повторить тему.")
+            st.caption(f"В этом уроке {len(tasks)} заданий разных типов. После завершения набора можно повторить тему.")
         st.divider()
 elif section == "Жизненные ситуации":
     st.subheader("Жизненные ситуации — практический английский")
