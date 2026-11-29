@@ -758,7 +758,7 @@ elif section == "Грамматика":
                             st.write(f"**Пример:** {example}")
                             st.caption(example_ru)
             st.caption(f"В словаре этого урока: {len(TO_BE_VOCABULARY)} слов и выражений.")
-        st.markdown("### 2. Подробное объяснение правила")
+        st.markdown("### 1. Подробное объяснение правила")
         st.write(detail["explanation"])
         st.markdown("### 2. Формула и построение")
         if detail.get("form"):
@@ -774,10 +774,7 @@ elif section == "Грамматика":
         st.markdown("### 5. Типичные ошибки")
         for mistake in detail["mistakes"]:
             st.warning(mistake)
-        if idx == 0:
-            st.markdown("### 6. Тематический словарь")
-            st.info("Словарь этого урока уже показан в начале занятия. Возвращайся к словам выше и открывай примеры.")
-        else:
+        if idx != 0:
             st.markdown("### 6. Тематический словарь")
         if idx == 0:
             vocab_count = len(TO_BE_VOCABULARY)
