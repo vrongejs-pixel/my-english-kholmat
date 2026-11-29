@@ -425,8 +425,7 @@ def build_written_grammar_tasks(lesson):
             ("Исправь ошибку: He will comes tomorrow.", "He will come tomorrow.", "После will нельзя добавлять -s."),
             ("Исправь ошибку: I won't to work tomorrow.", "I won't work tomorrow.", "После won't используется начальная форма без to."),
             ("Переведи на английский: Ты придёшь завтра?", "Will you come tomorrow?", "Вопрос: Will + подлежащее + глагол?")
-        ]
-        
+        ],
         "Object Pronouns: me, you, him, her, it, us, them": [["Переведи: Они пригласили меня.","They invited me.","После invited используется me."],["Переведи: Я разговариваю с ним.","I am talking to him.","После to используется him."],["Исправь: She helps I.","She helps me.","После helps нужна объектная форма me."],["Исправь: We are waiting for they.","We are waiting for them.","После for — them."],["Переведи: Позвони ей сегодня.","Call her today.","Her — объектная форма she."]],
         "This / That / These / Those: указательные слова": [["Переведи: Эта сумка моя.","This bag is mine.","This — один предмет рядом."],["Переведи: Те дети играют.","Those children are playing.","Those — несколько людей далеко."],["Исправь: This shoes are new.","These shoes are new.","Shoes — множественное число."],["Исправь: That cars are expensive.","Those cars are expensive.","Cars — множественное число."],["Переведи: Эти окна большие.","These windows are big.","These используется с множественным числом."]],
         "Imperatives: просьбы, команды и инструкции": [["Переведи: Пожалуйста, закрой дверь.","Please close the door.","Please + V1."],["Переведи: Не забывай свой паспорт.","Don't forget your passport.","Don't + начальная форма."],["Исправь: Please waits here.","Please wait here.","После please используем V1."],["Исправь: Let's to go.","Let's go.","После let's нет to."],["Переведи: Поверните направо.","Turn right.","Imperative начинается с глагола."]],
