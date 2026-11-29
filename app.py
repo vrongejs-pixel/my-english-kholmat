@@ -718,23 +718,23 @@ elif section == "Грамматика":
         st.markdown("### 6. Тематический словарь")
         vocab = lesson["vocabulary"]
         vocab_names = [f"{en} — {ru}" for en, ru in vocab]
-        vocab_idx = st.selectbox("Выбери слово или выражение", range(len(vocab)), format_func=lambda i: vocab_names[i], key=f"adv_vocab_{adv_idx}")
+        vocab_idx = st.selectbox("Выбери слово или выражение", range(len(vocab)), format_func=lambda i: vocab_names[i], key=f"adv_vocab_{course_level}_{adv_idx}")
         st.success(f"{vocab[vocab_idx][0]} — {vocab[vocab_idx][1]}")
         st.caption(f"Слов и выражений в теме: {len(vocab)}")
         st.divider()
         st.markdown("### 7. Большая практика")
         st.caption("В этом уроке подготовлен набор заданий с ответами и объяснением. Проходи их по порядку; после каждого ответа разбирай правило.")
         tasks = list(lesson["tasks"]) + [(f"Переведи на английский: {ru}", en, "Используй грамматическую конструкцию из этого урока и обрати внимание на порядок слов.") for en, ru in lesson["examples"]]
-        practice_key = f"adv_grammar_index_{adv_idx}"
+        practice_key = f"adv_grammar_index_{course_level}_{adv_idx}"
         if practice_key not in st.session_state:
             st.session_state[practice_key] = 0
         task_index = st.session_state[practice_key] % len(tasks)
         question, correct_answer, explanation = tasks[task_index]
         st.progress((task_index + 1) / len(tasks), text=f"Задание {task_index + 1} из {len(tasks)}")
         st.markdown(f"**{question}**")
-        answer_key = f"adv_grammar_answer_{adv_idx}_{task_index}"
+        answer_key = f"adv_grammar_answer_{course_level}_{adv_idx}_{task_index}"
         user_answer = st.text_input("Твой ответ", key=answer_key)
-        if st.button("Проверить ответ", type="primary", key=f"adv_grammar_check_{adv_idx}_{task_index}"):
+        if st.button("Проверить ответ", type="primary", key=f"adv_grammar_check_{course_level}_{adv_idx}_{task_index}"):
             normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
             accepted = [x.strip() for x in correct_answer.split(" / ")]
             ok = any(normalize(user_answer) == normalize(x) for x in accepted)
@@ -748,7 +748,7 @@ elif section == "Грамматика":
             else:
                 st.error("Правильный ответ: " + feedback[1])
             st.info(feedback[2])
-            if st.button("Следующее задание →", key=f"adv_grammar_next_{adv_idx}_{task_index}"):
+            if st.button("Следующее задание →", key=f"adv_grammar_next_{course_level}_{adv_idx}_{task_index}"):
                 st.session_state[practice_key] = (task_index + 1) % len(tasks)
                 st.rerun()
         st.caption(f"В этом уроке {len(tasks)} заданий: грамматические задачи и перевод новых примеров. После прохождения набора можно повторить тему.")
