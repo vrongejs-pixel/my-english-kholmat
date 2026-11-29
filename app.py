@@ -12,6 +12,7 @@ from vocabulary_data import VOCABULARY
 from life_situations_data import JOB_INTERVIEW
 from grammar_course_data import ADVANCED_GRAMMAR, BASIC_GRAMMAR_DETAILS, BASIC_GRAMMAR_EXTRA
 from foundation_lessons import TO_BE_VOCABULARY, TO_BE_SPEAKING_PROMPTS
+from a1_expansion import A1_EXPANSION_LESSONS
 
 CORE_VOCABULARY = json.loads((APP_DIR / "core_vocabulary.json").read_text(encoding="utf-8"))
 
@@ -753,7 +754,7 @@ elif section == "Грамматика":
                 st.rerun()
         st.caption(f"В этом уроке {len(tasks)} заданий: грамматические задачи и перевод новых примеров. После прохождения набора можно повторить тему.")
     else:
-        all_basic_lessons = GRAMMAR + BASIC_GRAMMAR_EXTRA
+        all_basic_lessons = GRAMMAR + BASIC_GRAMMAR_EXTRA + A1_EXPANSION_LESSONS
         basic_lessons = [x for x in all_basic_lessons if x.get("level") == course_level]
         if not basic_lessons:
             st.info(f"Материалы уровня {course_level} будут добавлены в следующем наполнении курса.")
