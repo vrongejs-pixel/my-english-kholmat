@@ -11,6 +11,7 @@ DB_PATH = APP_DIR / "my_english_progress.db"
 from vocabulary_data import VOCABULARY
 from life_situations_data import JOB_INTERVIEW
 from grammar_course_data import ADVANCED_GRAMMAR, BASIC_GRAMMAR_DETAILS, BASIC_GRAMMAR_EXTRA
+from foundation_lessons import TO_BE_VOCABULARY, TO_BE_SPEAKING_PROMPTS
 
 CORE_VOCABULARY = json.loads((APP_DIR / "core_vocabulary.json").read_text(encoding="utf-8"))
 
@@ -742,7 +743,22 @@ elif section == "Грамматика":
         lesson = basic_lessons[idx]
         st.markdown(f"## {lesson['level']} · {lesson['title']}")
         detail = BASIC_GRAMMAR_DETAILS[idx] if idx < len(GRAMMAR) else lesson
-        st.markdown("### 1. Подробное объяснение правила")
+        if idx == 0:
+            st.markdown("### 1. Тематический словарь — сначала изучи слова")
+            st.write("Слова сгруппированы по частям речи. Нажми на слово, чтобы увидеть произношение, перевод и пример.")
+            vocab_groups = {}
+            for category, english, pronunciation, russian, example, example_ru in TO_BE_VOCABULARY:
+                vocab_groups.setdefault(category, []).append((english, pronunciation, russian, example, example_ru))
+            for category, entries in vocab_groups.items():
+                with st.expander(f"{category} · {len(entries)}", expanded=(category == "Существительные")):
+                    for english, pronunciation, russian, example, example_ru in entries:
+                        with st.expander(english):
+                            st.caption(pronunciation)
+                            st.write(f"**Перевод:** {russian}")
+                            st.write(f"**Пример:** {example}")
+                            st.caption(example_ru)
+            st.caption(f"В словаре этого урока: {len(TO_BE_VOCABULARY)} слов и выражений.")
+        st.markdown("### 2. Подробное объяснение правила")
         st.write(detail["explanation"])
         st.markdown("### 2. Формула и построение")
         if detail.get("form"):
@@ -758,8 +774,12 @@ elif section == "Грамматика":
         st.markdown("### 5. Типичные ошибки")
         for mistake in detail["mistakes"]:
             st.warning(mistake)
-        st.markdown("### 6. Тематический словарь")
-        if idx < len(GRAMMAR):
+        if idx == 0:
+            st.markdown("### 6. Тематический словарь")
+            st.info("Словарь этого урока уже показан в начале занятия. Возвращайся к словам выше и открывай примеры.")
+        else:
+            st.markdown("### 6. Тематический словарь")
+        if idx < len(GRAMMAR) and idx != 0:
             # В первых семи уроках отдельного банка слов нет:
             # используем проверенные выражения из подробных примеров урока.
             words = detail.get("vocabulary") or detail.get("examples", [])
@@ -813,6 +833,14 @@ elif section == "Грамматика":
                 if st.button("Следующее задание →", key=f"basic_grammar_next_{idx}_{number}"):
                     st.session_state[practice_key] = number + 1
                     st.rerun()
+            if idx == 0:
+                st.markdown("### 8. Самостоятельная речь")
+                st.write("Ответь на вопросы своими словами. Сначала попробуй без подсказки, затем раскрой пример.")
+                for prompt_index, (prompt, sample) in enumerate(TO_BE_SPEAKING_PROMPTS):
+                    with st.expander(f"{prompt_index + 1}. {prompt}"):
+                        st.text_area("Мой ответ на английском", key=f"to_be_speaking_{prompt_index}", height=90)
+                        st.caption("Возможный пример:")
+                        st.write(sample)
         else:
             tasks = lesson["tasks"]
             practice_key = f"basic_grammar_extra_index_{idx}"
