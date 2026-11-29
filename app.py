@@ -159,6 +159,12 @@ def init_db():
         conn.execute("""CREATE TABLE IF NOT EXISTS test_history (
             id INTEGER PRIMARY KEY AUTOINCREMENT, item TEXT, direction TEXT,
             user_answer TEXT, is_correct INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS grammar_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            topic TEXT NOT NULL, skill TEXT NOT NULL, question TEXT NOT NULL,
+            expected_answer TEXT NOT NULL, user_answer TEXT NOT NULL,
+            explanation TEXT DEFAULT '', is_correct INTEGER NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
         conn.execute("""CREATE TABLE IF NOT EXISTS custom_situations (
             id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
             level TEXT NOT NULL, data_json TEXT NOT NULL,
@@ -173,6 +179,28 @@ def save_result(item, direction, answer, correct):
             (item, int(correct), int(not correct), "correct" if correct else "wrong"))
         conn.execute("INSERT INTO test_history (item,direction,user_answer,is_correct) VALUES (?,?,?,?)",
                      (item, direction, answer, int(correct)))
+
+def grammar_skill(question):
+    q = str(question).casefold()
+    if any(x in q for x in ["?","вопрос","переведи на английский"]):
+        if "?" in q or "вопрос" in q: return "Построение вопросов"
+    if any(x in q for x in ["not", "don't", "doesn't", "отриц", "не "]): return "Отрицания"
+    if any(x in q for x in ["he", "she", "it", "works", "lives", "has", "does"]): return "Формы he / she / it"
+    if any(x in q for x in ["yesterday", "last ", "ago", "прошл"]): return "Прошедшее время"
+    if any(x in q for x in ["tomorrow", "will", "будущ"]): return "Будущее время"
+    if any(x in q for x in ["am", "is", "are", "was", "were"]): return "Формы глагола to be"
+    if "переведи" in q: return "Перевод и построение предложений"
+    return "Общее применение правила"
+
+def save_grammar_result(topic, question, expected, answer, explanation, correct):
+    skill = grammar_skill(question)
+    with connect() as conn:
+        conn.execute("""INSERT INTO grammar_attempts
+            (topic,skill,question,expected_answer,user_answer,explanation,is_correct)
+            VALUES (?,?,?,?,?,?,?)""",
+            (topic,skill,question,expected,answer,explanation,int(correct)))
+    save_result(expected, "grammar:" + topic + ":" + skill, answer, correct)
+
 
 def generate_custom_situation(user_request, level, focus, dialogue_turns):
     import requests
@@ -475,7 +503,7 @@ elif section == "Грамматика":
             ok = any(normalize(user_answer) == normalize(x) for x in accepted)
             st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
             if user_answer.strip():
-                save_result(correct_answer, "grammar_b1_b2", user_answer, ok)
+                save_grammar_result(lesson["title"], question, correct_answer, user_answer, explanation, ok)
         feedback = st.session_state.get(answer_key + "_feedback")
         if feedback:
             if feedback[0]:
@@ -548,7 +576,7 @@ elif section == "Грамматика":
             if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{idx}_{number}"):
                 ok = answer.strip().casefold() == task["answer"].casefold()
                 st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
-                save_result(task["answer"], "grammar_a1_a2", answer, ok)
+                save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
             feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
             if feedback:
                 if feedback[0]: st.success("Правильно!")
@@ -576,7 +604,7 @@ elif section == "Грамматика":
                 if st.button("Проверить ответ", type="primary", key=check_key):
                     ok = answer.strip().casefold() == correct_answer.strip().casefold()
                     st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
-                    save_result(correct_answer, "grammar_a1_a2", answer, ok)
+                    save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
             elif len(task_data) == 3:
                 _, correct_answer, explanation = task_data
                 answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
@@ -586,7 +614,7 @@ elif section == "Грамматика":
                     ok = bool(answer.strip()) and any(normalize(answer) == normalize(x) for x in accepted)
                     st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
                     if answer.strip():
-                        save_result(correct_answer, "grammar_a1_a2", answer, ok)
+                        save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
             else:
                 st.error("Ошибка в структуре задания: ожидалось 3 или 4 элемента.")
                 st.stop()
@@ -1019,7 +1047,59 @@ elif section == "Мой прогресс":
         totals=conn.execute("SELECT COALESCE(SUM(correct),0),COALESCE(SUM(wrong),0) FROM word_progress").fetchone()
         weak=conn.execute("SELECT english,wrong,correct FROM word_progress WHERE wrong>0 ORDER BY wrong DESC LIMIT 10").fetchall()
         history=conn.execute("SELECT COUNT(*) FROM test_history").fetchone()[0]
+        grammar_totals=conn.execute("SELECT COUNT(*),COALESCE(SUM(is_correct),0) FROM grammar_attempts").fetchone()
+        grammar_topics=conn.execute("""SELECT topic,COUNT(*),SUM(is_correct),
+            ROUND(100.0*SUM(is_correct)/COUNT(*),1) AS score
+            FROM grammar_attempts GROUP BY topic ORDER BY score ASC, COUNT(*) DESC""").fetchall()
+        grammar_weak=conn.execute("""SELECT topic,skill,COUNT(*),SUM(is_correct),
+            ROUND(100.0*SUM(is_correct)/COUNT(*),1) AS score
+            FROM grammar_attempts GROUP BY topic,skill
+            HAVING COUNT(*)>=2 AND score<80
+            ORDER BY score ASC, COUNT(*) DESC LIMIT 12""").fetchall()
+        repeat_tasks=conn.execute("""SELECT topic,question,expected_answer,explanation,COUNT(*) AS errors
+            FROM grammar_attempts WHERE is_correct=0
+            GROUP BY topic,question,expected_answer,explanation
+            ORDER BY errors DESC, MAX(created_at) DESC LIMIT 10""").fetchall()
     a,b,c=st.columns(3); a.metric("Правильных ответов",totals[0]); b.metric("Ошибок",totals[1]); c.metric("Проверок выполнено",history)
+    st.markdown("### Статистика грамматики")
+    ga,gb,gc=st.columns(3)
+    ga.metric("Ответов по грамматике",grammar_totals[0])
+    gb.metric("Правильных",grammar_totals[1])
+    accuracy=round(100*grammar_totals[1]/grammar_totals[0]) if grammar_totals[0] else 0
+    gc.metric("Точность",f"{accuracy}%")
+    if grammar_topics:
+        st.markdown("#### Результаты по темам")
+        st.dataframe([{"Тема":t,"Ответов":n,"Правильно":right,"Точность":f"{score}%"} for t,n,right,score in grammar_topics],use_container_width=True,hide_index=True)
+    else:
+        st.info("Статистика грамматики появится после первых проверенных упражнений.")
+    st.markdown("### Слабые места — система рекомендует повторение")
+    if grammar_weak:
+        for topic,skill,count,right,score in grammar_weak:
+            st.warning(f"**{topic} · {skill}** — {score}% правильных ответов ({right} из {count}). Эту область нужно повторить.")
+    elif grammar_totals[0]:
+        st.success("Пока нет областей с устойчиво низким результатом. Продолжай практику — система накопит больше данных.")
+    else:
+        st.caption("Для выявления слабых мест нужно выполнить несколько грамматических упражнений.")
+    st.markdown("### Задания, в которых были ошибки")
+    if repeat_tasks:
+        st.caption("Повтори эти задания. После повторной проверки результат будет добавлен в статистику.")
+        for i,(topic,question,expected,explanation,errors) in enumerate(repeat_tasks):
+            with st.expander(f"{topic}: {question} · ошибок: {errors}"):
+                st.write(question)
+                user_repeat=st.text_input("Твой повторный ответ",key=f"weak_repeat_answer_{i}")
+                if st.button("Проверить повторение",key=f"weak_repeat_check_{i}"):
+                    norm=lambda value: " ".join(re.findall(r"[a-z0-9']+",str(value).casefold()))
+                    ok=norm(user_repeat)==norm(expected)
+                    if user_repeat.strip():
+                        save_grammar_result(topic,question,expected,user_repeat,explanation,ok)
+                        st.session_state[f"weak_repeat_feedback_{i}"]=(ok,expected,explanation)
+                        st.rerun()
+                fb=st.session_state.get(f"weak_repeat_feedback_{i}")
+                if fb:
+                    st.success("Верно! Ошибка отработана.") if fb[0] else st.error("Пока ошибка повторяется. Правильный ответ: "+fb[1])
+                    st.caption(fb[2])
+    else:
+        st.info("После первых ошибок здесь появятся задания для повторения.")
     st.markdown("### Слова для повторения")
     if weak:
         for en,wrong,correct in weak: st.write(f"**{en}** — ошибок: {wrong}, верных: {correct}")
