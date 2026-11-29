@@ -838,8 +838,7 @@ elif section == "Грамматика":
                 vocab_names = [f"{en} — {ru}" for en, ru in words]
                 vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{course_level}_{idx}")
                 st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
-                st.caption("Слова и выражения этой темы:")
-                st.write(" · ".join(en for en, _ in words))
+                st.caption("Выбери другое слово в списке выше, чтобы посмотреть его перевод. В словаре нет повторного отдельного списка, чтобы слова не дублировались.")
             if idx != 0:
                 st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
             st.markdown("### 7. Практика")
@@ -882,7 +881,11 @@ elif section == "Грамматика":
                             st.caption("Возможный пример:")
                             st.write(sample)
             else:
-                tasks = lesson["tasks"]
+                # Для новых расширенных A1-уроков объединяем базовые, дополнительные
+                # тестовые и письменные задания в один последовательный банк.
+                tasks = list(lesson["tasks"])
+                tasks.extend(build_extended_grammar_tasks(lesson))
+                tasks.extend(build_written_grammar_tasks(lesson))
                 practice_key = f"basic_grammar_extra_index_{course_level}_{idx}"
                 if practice_key not in st.session_state:
                     st.session_state[practice_key] = 0
