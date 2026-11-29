@@ -767,8 +767,9 @@ elif section == "Грамматика":
             )
             lesson = basic_lessons[idx]
             st.markdown(f"## {lesson['level']} · {lesson['title']}")
-            detail = BASIC_GRAMMAR_DETAILS[idx] if idx < len(GRAMMAR) else lesson
-            if idx == 0:
+            base_index = next((i for i, item in enumerate(GRAMMAR) if item["title"] == lesson["title"]), None)
+        detail = BASIC_GRAMMAR_DETAILS[base_index] if base_index is not None else lesson
+            if lesson["title"] == "To be: am / is / are":
                 st.markdown("### 1. Тематический словарь — сначала изучи слова")
                 st.write("Слова сгруппированы по частям речи. Нажми на слово, чтобы увидеть произношение, перевод и пример.")
                 vocab_groups = {}
@@ -801,9 +802,9 @@ elif section == "Грамматика":
                 st.warning(mistake)
             if idx != 0:
                 st.markdown("### 6. Тематический словарь")
-            if idx == 0:
+            if lesson["title"] == "To be: am / is / are":
                 vocab_count = len(TO_BE_VOCABULARY)
-            elif idx < len(GRAMMAR):
+            elif base_index is not None:
                 # Для остальных базовых тем используем проверенные слова из материалов урока.
                 words = detail.get("vocabulary") or detail.get("examples", [])
                 vocab_count = len(words)
@@ -820,44 +821,44 @@ elif section == "Грамматика":
                 words = detail["vocabulary"]
                 vocab_count = len(words)
                 vocab_names = [f"{en} — {ru}" for en, ru in words]
-                vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{idx}")
+                vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{course_level}_{idx}")
                 st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
                 st.caption("Слова и выражения этой темы:")
                 st.write(" · ".join(en for en, _ in words))
             if idx != 0:
                 st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
             st.markdown("### 7. Практика")
-            if idx < len(GRAMMAR):
+            if base_index is not None:
                 tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))] + [{"q": q, "opts": None, "answer": correct, "why": why} for q, correct, why in build_written_grammar_tasks(lesson)]
-                practice_key = f"basic_grammar_index_{idx}"
+                practice_key = f"basic_grammar_index_{course_level}_{idx}"
                 if practice_key not in st.session_state:
                     st.session_state[practice_key] = 0
                 number = st.session_state[practice_key] % len(tasks)
                 task = tasks[number]
                 st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
                 st.markdown(f"**{task['q']}**")
-                answer_key = f"basic_grammar_answer_{idx}_{number}"
+                answer_key = f"basic_grammar_answer_{course_level}_{idx}_{number}"
                 if task["opts"]:
                     answer = st.radio("Выбери ответ", task["opts"], index=None, key=answer_key)
                 else:
                     answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
-                if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{idx}_{number}"):
+                if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{course_level}_{idx}_{number}"):
                     if answer is None or not str(answer).strip():
                         st.warning("Сначала выбери или напиши ответ.")
                     else:
                         normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
                         ok = normalize(answer) == normalize(task["answer"])
-                        st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
+                        st.session_state[f"basic_grammar_feedback_{course_level}_{idx}_{number}"] = (ok, task["answer"], task["why"])
                         save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
                 feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
                 if feedback:
                     if feedback[0]: st.success("Правильно!")
                     else: st.error("Правильный ответ: " + feedback[1])
                     st.info(feedback[2])
-                    if st.button("Следующее задание →", key=f"basic_grammar_next_{idx}_{number}"):
+                    if st.button("Следующее задание →", key=f"basic_grammar_next_{course_level}_{idx}_{number}"):
                         st.session_state[practice_key] = number + 1
                         st.rerun()
-                if idx == 0:
+                if lesson["title"] == "To be: am / is / are":
                     st.markdown("### 8. Самостоятельная речь")
                     st.write("Ответь на вопросы своими словами. Сначала попробуй без подсказки, затем раскрой пример.")
                     for prompt_index, (prompt, sample) in enumerate(TO_BE_SPEAKING_PROMPTS):
@@ -867,7 +868,7 @@ elif section == "Грамматика":
                             st.write(sample)
             else:
                 tasks = lesson["tasks"]
-                practice_key = f"basic_grammar_extra_index_{idx}"
+                practice_key = f"basic_grammar_extra_index_{course_level}_{idx}"
                 if practice_key not in st.session_state:
                     st.session_state[practice_key] = 0
                 number = st.session_state[practice_key] % len(tasks)
@@ -875,8 +876,8 @@ elif section == "Грамматика":
                 st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
                 question = task_data[0]
                 st.markdown(f"**{question}**")
-                answer_key = f"basic_grammar_extra_answer_{idx}_{number}"
-                check_key = f"basic_grammar_extra_check_{idx}_{number}"
+                answer_key = f"basic_grammar_extra_answer_{course_level}_{idx}_{number}"
+                check_key = f"basic_grammar_extra_check_{course_level}_{idx}_{number}"
 
                 if len(task_data) == 4:
                     _, options, correct_answer, explanation = task_data
@@ -904,7 +905,7 @@ elif section == "Грамматика":
                     if feedback[0]: st.success("Правильно!")
                     else: st.error("Правильный ответ: " + feedback[1])
                     st.info(feedback[2])
-                    if st.button("Следующее задание →", key=f"basic_grammar_extra_next_{idx}_{number}"):
+                    if st.button("Следующее задание →", key=f"basic_grammar_extra_next_{course_level}_{idx}_{number}"):
                         st.session_state[practice_key] = number + 1
                         st.rerun()
             st.caption("В новых уроках банка A1–A2 по 10 самостоятельных заданий. После завершения набора можно повторить тему.")
