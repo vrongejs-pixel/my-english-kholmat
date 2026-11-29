@@ -202,6 +202,169 @@ def save_grammar_result(topic, question, expected, answer, explanation, correct)
     save_result(expected, "grammar:" + topic + ":" + skill, answer, correct)
 
 
+
+def build_extended_grammar_tasks(lesson):
+    """Curated additional practice. Returns the same tuple format as legacy grammar tasks."""
+    title = lesson["title"]
+    banks = {
+        "To be: am / is / are": [
+            ("I ___ a taxi driver.",["am","is","are"],"am","С I используется am."),
+            ("My wife ___ a teacher.",["am","is","are"],"is","С she / he и существительным в единственном числе — is."),
+            ("My children ___ at school.",["am","is","are"],"are","Множественное число — are."),
+            ("___ you from Uzbekistan?",["Am","Is","Are"],"Are","Вопрос: Are + you...?"),
+            ("The car ___ outside.",["am","is","are"],"is","The car — it, поэтому is."),
+            ("We ___ not late.",["am","is","are"],"are","We + are not."),
+            ("She ___ very busy today.",["am","is","are"],"is","She + is."),
+            ("I ___ not tired.",["am","is","are"],"am","I + am not."),
+            ("___ they at work?",["Am","Is","Are"],"Are","They + are; в вопросе are ставится первым."),
+            ("The shops ___ open.",["am","is","are"],"are","Shops — множественное число."),
+            ("It ___ cold today.",["am","is","are"],"is","It + is."),
+            ("You ___ a good driver.",["am","is","are"],"are","You всегда сочетается с are."),
+            ("My brother and I ___ ready.",["am","is","are"],"are","Два человека — множественное число."),
+            ("Where ___ your passport?",["am","is","are"],"is","Passport — единственное число."),
+            ("Why ___ he angry?",["am","is","are"],"is","He + is."),
+            ("They ___ from Chirchik.",["am","is","are"],"are","They + are."),
+            ("This ___ my first lesson.",["am","is","are"],"is","This + is."),
+            ("___ I right?",["Am","Is","Are"],"Am","Вопрос с I строится с Am."),
+            ("The children ___ happy.",["am","is","are"],"are","Children — множественное число."),
+            ("Our house ___ small.",["am","is","are"],"is","House — единственное число.")
+        ],
+        "Личные местоимения": [
+            ("___ am learning English.",["I","He","They"],"I","Перед am используется I."),
+            ("Ali is my friend. ___ is kind.",["He","She","It"],"He","Ali — мужчина, используем he."),
+            ("My wife is a teacher. ___ works at a school.",["He","She","They"],"She","My wife — she."),
+            ("The children are here. ___ are happy.",["We","They","It"],"They","Children — they."),
+            ("This is my car. ___ is new.",["He","It","They"],"It","Для предмета используем it."),
+            ("My brother and I work. ___ work together.",["We","They","You"],"We","My brother and I — we."),
+            ("Where are ___ from?",["you","he","it"],"you","Вопрос к собеседнику: you."),
+            ("John and Mike are drivers. ___ work together.",["He","They","We"],"They","Два человека — they."),
+            ("Anna is at home. ___ is cooking.",["He","She","It"],"She","Anna — she."),
+            ("The phone is on the table. ___ is mine.",["It","He","They"],"It","Phone — it."),
+            ("My parents live here. ___ are kind.",["They","We","She"],"They","Parents — they."),
+            ("You and I are students. ___ study English.",["We","They","You"],"We","You and I — we."),
+            ("This book is useful. ___ is interesting.",["He","It","They"],"It","Book — it."),
+            ("Mr Brown is our manager. ___ is helpful.",["He","She","We"],"He","Mr Brown — he."),
+            ("Mary and her sister are doctors. ___ work here.",["She","They","It"],"They","Два человека — they."),
+            ("Can ___ help me?",["you","he","it"],"you","Обращение к собеседнику — you."),
+            ("My name is Kholmat. ___ live in Uzbekistan.",["I","He","We"],"I","Говорящий говорит о себе: I."),
+            ("The bus is late. ___ is not here.",["It","They","He"],"It","Bus — it."),
+            ("My friends and I play football. ___ play every week.",["We","They","She"],"We","My friends and I — we."),
+            ("Where are the keys? ___ are on the desk.",["They","It","He"],"They","Keys — множественное число, they.")
+        ],
+        "Have / has": [
+            ("I ___ two sons.",["have","has"],"have","С I используем have."),
+            ("She ___ a new phone.",["have","has"],"has","С she используем has."),
+            ("They ___ a big house.",["have","has"],"have","С they используем have."),
+            ("My brother ___ a car.",["have","has"],"has","My brother = he, поэтому has."),
+            ("We ___ English lessons every week.",["have","has"],"have","С we используем have."),
+            ("The dog ___ a long tail.",["have","has"],"has","The dog = it, поэтому has."),
+            ("You ___ a good idea.",["have","has"],"have","С you используется have."),
+            ("Our teacher ___ a question.",["have","has"],"has","Teacher в единственном числе — has."),
+            ("I don't ___ much free time.",["have","has"],"have","После don't используется have."),
+            ("He doesn't ___ a passport.",["have","has"],"have","После doesn't используется have."),
+            ("___ you have a driving licence?",["Do","Does"],"Do","С you вопрос строится через do."),
+            ("___ she have a job?",["Do","Does"],"Does","С she используем does."),
+            ("My parents ___ a small farm.",["have","has"],"have","Parents — множественное число."),
+            ("This hotel ___ a restaurant.",["have","has"],"has","Hotel = it, поэтому has."),
+            ("Does your son ___ a bicycle?",["have","has"],"have","После does — начальная форма have."),
+            ("The students ___ many books.",["have","has"],"have","Students — множественное число."),
+            ("Anna ___ three sisters.",["have","has"],"has","Anna = she."),
+            ("We don't ___ enough chairs.",["have","has"],"have","После don't — have."),
+            ("___ your manager have a car?",["Do","Does"],"Does","Manager в единственном числе."),
+            ("My phone ___ a good camera.",["have","has"],"has","Phone = it.")
+        ],
+        "Present Simple": [
+            ("I ___ videos every week.",["make","makes"],"make","С I глагол без окончания -s."),
+            ("He ___ a taxi in town.",["drive","drives"],"drives","С he добавляем -s."),
+            ("She ___ English at school.",["teach","teaches"],"teaches","После -ch добавляем -es."),
+            ("They ___ in Uzbekistan.",["live","lives"],"live","С they используем начальную форму."),
+            ("___ you work every day?",["Do","Does"],"Do","С you вопрос начинается с do."),
+            ("___ your wife teach English?",["Do","Does"],"Does","С she используем does."),
+            ("My son ___ football after school.",["play","plays"],"plays","С he добавляем -s."),
+            ("We ___ coffee in the morning.",["drink","drinks"],"drink","С we — начальная форма."),
+            ("She doesn't ___ here.",["work","works"],"work","После doesn't глагол без -s."),
+            ("He doesn't ___ a car.",["have","has"],"have","После doesn't используется have."),
+            ("The bus ___ at eight.",["leave","leaves"],"leaves","The bus = it, добавляем -s."),
+            ("I usually ___ up early.",["get","gets"],"get","С I — get."),
+            ("My children ___ cartoons.",["watch","watches"],"watch","Children — they."),
+            ("Where ___ he live?",["do","does"],"does","Вопрос с he — does."),
+            ("What time ___ the shop open?",["do","does"],"does","The shop = it, вопрос с does."),
+            ("She ___ to work by bus.",["go","goes"],"goes","После согласной + o у go форма goes."),
+            ("They don't ___ meat.",["eat","eats"],"eat","После don't — начальная форма."),
+            ("My father ___ in a factory.",["work","works"],"works","My father = he."),
+            ("How often ___ you study English?",["do","does"],"do","С you используем do."),
+            ("The children ___ their homework at night.",["do","does"],"do","Children — множественное число.")
+        ],
+        "Present Continuous": [
+            ("I ___ working now.",["am","is","are"],"am","I + am."),
+            ("She is ___ dinner.",["cook","cooking","cooks"],"cooking","После is нужен глагол с -ing."),
+            ("They ___ waiting for the bus.",["am","is","are"],"are","They + are."),
+            ("He is ___ a book.",["read","reading","reads"],"reading","После is используем reading."),
+            ("We ___ learning English now.",["am","is","are"],"are","We + are."),
+            ("The baby is ___.",["sleep","sleeping","sleeps"],"sleeping","После is — форма -ing."),
+            ("You ___ speaking very fast.",["am","is","are"],"are","You + are."),
+            ("My wife is ___ at the moment.",["work","working","works"],"working","После is — working."),
+            ("I am not ___ TV now.",["watch","watching","watches"],"watching","После am not — watching."),
+            ("___ they coming with us?",["Am","Is","Are"],"Are","Вопрос: Are + they + V-ing?"),
+            ("What ___ you doing?",["am","is","are"],"are","What are you doing?"),
+            ("He ___ not listening.",["am","is","are"],"is","He + is not."),
+            ("The children are ___ outside.",["play","playing","plays"],"playing","После are — playing."),
+            ("It is ___ today.",["rain","raining","rains"],"raining","Сейчас идёт дождь: is raining."),
+            ("Why ___ she crying?",["am","is","are"],"is","She + is."),
+            ("We are ___ for a taxi.",["wait","waiting","waits"],"waiting","После are — waiting."),
+            ("My friends ___ studying now.",["am","is","are"],"are","Friends — they."),
+            ("I ___ writing a message.",["am","is","are"],"am","I + am."),
+            ("The manager is ___ to a customer.",["talk","talking","talks"],"talking","После is — talking."),
+            ("___ he driving now?",["Am","Is","Are"],"Is","Вопрос с he начинается с Is.")
+        ],
+        "Past Simple": [
+            ("I ___ him yesterday.",["see","saw","seen"],"saw","Прошедшая форма see — saw."),
+            ("She ___ to work last Monday.",["go","went","gone"],"went","Прошедшая форма go — went."),
+            ("We ___ at home last night.",["was","were","are"],"were","С we используется were."),
+            ("They ___ a new car last year.",["buy","bought","buyed"],"bought","Прошедшая форма buy — bought."),
+            ("Did you ___ him yesterday?",["called","call","calling"],"call","После did — начальная форма."),
+            ("He ___ dinner two hours ago.",["cooked","cook","cooking"],"cooked","Правильный глагол в Past Simple: cooked."),
+            ("I didn't ___ the question.",["understood","understand","understanding"],"understand","После didn't — начальная форма."),
+            ("___ she visit you yesterday?",["Did","Does","Do"],"Did","Вопрос в Past Simple начинается с did."),
+            ("They ___ football last weekend.",["played","play","plays"],"played","Завершённое прошлое: played."),
+            ("My son ___ a picture yesterday.",["draw","drew","drawn"],"drew","Прошедшая форма draw — drew."),
+            ("The bus ___ late this morning.",["come","came","coming"],"came","Прошедшая форма come — came."),
+            ("We didn't ___ the film.",["watched","watch","watching"],"watch","После didn't — watch."),
+            ("Where ___ you go last night?",["do","did","does"],"did","Вопрос о прошлом — did."),
+            ("She ___ tired after work.",["was","were","is"],"was","С she используется was."),
+            ("You ___ very busy yesterday.",["was","were","are"],"were","С you используется were."),
+            ("He ___ his keys at home.",["forgot","forget","forgetting"],"forgot","Прошедшая форма forget — forgot."),
+            ("I ___ breakfast at seven.",["had","have","has"],"had","Прошедшая форма have — had."),
+            ("Did they ___ on time?",["arrived","arrive","arriving"],"arrive","После did — arrive."),
+            ("The lesson ___ at nine.",["started","start","starts"],"started","Вчерашнее завершённое действие — started."),
+            ("She didn't ___ to the meeting.",["came","come","coming"],"come","После didn't — начальная форма come.")
+        ],
+        "Future Simple": [
+            ("I ___ call you tomorrow.",["will","did","am"],"will","Будущее Simple строится с will."),
+            ("She will ___ later.",["comes","come","coming"],"come","После will — начальная форма."),
+            ("They ___ help us next week.",["will","are","did"],"will","Will обозначает будущее."),
+            ("He won't ___ late.",["be","is","was"],"be","После won't используется начальная форма be."),
+            ("___ you come tomorrow?",["Will","Do","Are"],"Will","Вопрос: Will + подлежащее + глагол?"),
+            ("We will ___ the manager.",["call","calls","calling"],"call","После will — call."),
+            ("I think it ___ rain tomorrow.",["will","does","was"],"will","Прогноз с will."),
+            ("She ___ not forget this.",["will","does","did"],"will","Отрицание будущего: will not."),
+            ("They will ___ a new house.",["buy","buys","bought"],"buy","После will — начальная форма."),
+            ("When ___ the train arrive?",["will","does","did"],"will","Вопрос о будущем с will."),
+            ("My son ___ be ten next year.",["will","is","was"],"will","Next year указывает на будущее."),
+            ("I won't ___ the answer.",["know","knows","knew"],"know","После won't — начальная форма."),
+            ("___ she help us?",["Will","Does","Is"],"Will","Вопрос: Will she help...?"),
+            ("We ___ see you soon.",["will","are","did"],"will","Будущее действие — will see."),
+            ("He will ___ the email tonight.",["send","sends","sent"],"send","После will — send."),
+            ("I promise I ___ be careful.",["will","am","did"],"will","Обещание часто выражается через will."),
+            ("They won't ___ here tomorrow.",["be","are","were"],"be","После won't используется be."),
+            ("What ___ you do next weekend?",["will","are","did"],"will","Вопрос о будущем: will you do."),
+            ("The weather ___ be better tomorrow.",["will","does","was"],"will","Прогноз о будущем с will."),
+            ("She will ___ you after work.",["text","texts","texted"],"text","После will используется начальная форма.")
+        ]
+    }
+    return banks.get(title, [])
+
+
 def generate_custom_situation(user_request, level, focus, dialogue_turns):
     import requests
     api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
@@ -564,7 +727,7 @@ elif section == "Грамматика":
         st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
         st.markdown("### 7. Практика")
         if idx < len(GRAMMAR):
-            tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in lesson["tasks"]]
+            tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))]
             practice_key = f"basic_grammar_index_{idx}"
             if practice_key not in st.session_state:
                 st.session_state[practice_key] = 0
