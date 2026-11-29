@@ -678,11 +678,27 @@ elif section == "Проверка слов":
 elif section == "Грамматика":
     st.subheader("Курс грамматики — Метод Холмата")
     st.write("Полный маршрут от A1 до B2. Сначала изучай объяснение и примеры, затем выполняй практику. Можно выбрать уровень и конкретную тему.")
-    course_level = st.selectbox("Уровень курса", ["A1–A2 · Основы", "B1–B2 · Средний и продвинутый"], key="grammar_course_level")
-    if course_level.startswith("B1"):
-        advanced_names = [f"{x['level']} · {x['title']}" for x in ADVANCED_GRAMMAR]
-        adv_idx = st.selectbox("Тема урока", range(len(ADVANCED_GRAMMAR)), format_func=lambda i: advanced_names[i], key="grammar_advanced_lesson")
-        lesson = ADVANCED_GRAMMAR[adv_idx]
+    course_level = st.selectbox(
+        "Уровень курса",
+        ["A1", "A2", "B1", "B2"],
+        format_func=lambda level: {
+            "A1": "A1 · Начальный",
+            "A2": "A2 · Элементарный",
+            "B1": "B1 · Средний",
+            "B2": "B2 · Выше среднего"
+        }[level],
+        key="grammar_course_level_v2"
+    )
+    if course_level in ("B1", "B2"):
+        level_lessons = [x for x in ADVANCED_GRAMMAR if x.get("level") == course_level]
+        advanced_names = [f"{x['level']} · {x['title']}" for x in level_lessons]
+        adv_idx = st.selectbox(
+            "Тема урока",
+            range(len(level_lessons)),
+            format_func=lambda i: advanced_names[i],
+            key=f"grammar_advanced_lesson_{course_level}"
+        )
+        lesson = level_lessons[adv_idx]
         st.markdown(f"## {lesson['level']} · {lesson['title']}")
         st.markdown("### 1. Подробное объяснение правила")
         st.write(lesson["explanation"])
@@ -737,564 +753,573 @@ elif section == "Грамматика":
                 st.rerun()
         st.caption(f"В этом уроке {len(tasks)} заданий: грамматические задачи и перевод новых примеров. После прохождения набора можно повторить тему.")
     else:
-        basic_lessons = GRAMMAR + BASIC_GRAMMAR_EXTRA
-        lesson_names = [f"{x['level']} · {x['title']}" for x in basic_lessons]
-        idx = st.selectbox("Тема урока", range(len(basic_lessons)), format_func=lambda i: lesson_names[i], key="grammar_lesson")
-        lesson = basic_lessons[idx]
-        st.markdown(f"## {lesson['level']} · {lesson['title']}")
-        detail = BASIC_GRAMMAR_DETAILS[idx] if idx < len(GRAMMAR) else lesson
-        if idx == 0:
-            st.markdown("### 1. Тематический словарь — сначала изучи слова")
-            st.write("Слова сгруппированы по частям речи. Нажми на слово, чтобы увидеть произношение, перевод и пример.")
-            vocab_groups = {}
-            for category, english, pronunciation, russian, example, example_ru in TO_BE_VOCABULARY:
-                vocab_groups.setdefault(category, []).append((english, pronunciation, russian, example, example_ru))
-            for category, entries in vocab_groups.items():
-                with st.expander(f"{category} · {len(entries)}", expanded=(category == "Существительные")):
-                    for english, pronunciation, russian, example, example_ru in entries:
-                        with st.expander(english):
-                            st.caption(pronunciation)
-                            st.write(f"**Перевод:** {russian}")
-                            st.write(f"**Пример:** {example}")
-                            st.caption(example_ru)
-            st.caption(f"В словаре этого урока: {len(TO_BE_VOCABULARY)} слов и выражений.")
-        st.markdown("### 1. Подробное объяснение правила")
-        st.write(detail["explanation"])
-        st.markdown("### 2. Формула и построение")
-        if detail.get("form"):
-            st.info(detail["form"])
-        st.markdown("### 3. Когда и зачем используется")
-        for use in detail.get("uses", []):
-            st.markdown("• " + use)
-        st.markdown("### 4. Примеры с переводом")
-        for en, ru in detail["examples"]:
-            with st.container(border=True):
-                st.markdown(f"**{en}**")
-                st.write(ru)
-        st.markdown("### 5. Типичные ошибки")
-        for mistake in detail["mistakes"]:
-            st.warning(mistake)
-        if idx != 0:
-            st.markdown("### 6. Тематический словарь")
-        if idx == 0:
-            vocab_count = len(TO_BE_VOCABULARY)
-        elif idx < len(GRAMMAR):
-            # Для остальных базовых тем используем проверенные слова из материалов урока.
-            words = detail.get("vocabulary") or detail.get("examples", [])
-            vocab_count = len(words)
-            for item in words:
-                en, ru = item[0], item[1]
-                with st.expander(en):
-                    st.write(f"**Перевод:** {ru}")
-                    if len(item) >= 4:
-                        st.write(f"**Пример:** {item[2]}")
-                        st.caption(item[3])
-                    else:
-                        st.caption("Выражение из примеров этого грамматического урока.")
+        all_basic_lessons = GRAMMAR + BASIC_GRAMMAR_EXTRA
+        basic_lessons = [x for x in all_basic_lessons if x.get("level") == course_level]
+        if not basic_lessons:
+            st.info(f"Материалы уровня {course_level} будут добавлены в следующем наполнении курса.")
         else:
-            words = detail["vocabulary"]
-            vocab_count = len(words)
-            vocab_names = [f"{en} — {ru}" for en, ru in words]
-            vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{idx}")
-            st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
-            st.caption("Слова и выражения этой темы:")
-            st.write(" · ".join(en for en, _ in words))
-        if idx != 0:
-            st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
-        st.markdown("### 7. Практика")
-        if idx < len(GRAMMAR):
-            tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))] + [{"q": q, "opts": None, "answer": correct, "why": why} for q, correct, why in build_written_grammar_tasks(lesson)]
-            practice_key = f"basic_grammar_index_{idx}"
-            if practice_key not in st.session_state:
-                st.session_state[practice_key] = 0
-            number = st.session_state[practice_key] % len(tasks)
-            task = tasks[number]
-            st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
-            st.markdown(f"**{task['q']}**")
-            answer_key = f"basic_grammar_answer_{idx}_{number}"
-            if task["opts"]:
-                answer = st.radio("Выбери ответ", task["opts"], index=None, key=answer_key)
-            else:
-                answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
-            if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{idx}_{number}"):
-                if answer is None or not str(answer).strip():
-                    st.warning("Сначала выбери или напиши ответ.")
-                else:
-                    normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
-                    ok = normalize(answer) == normalize(task["answer"])
-                    st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
-                    save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
-            feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
-            if feedback:
-                if feedback[0]: st.success("Правильно!")
-                else: st.error("Правильный ответ: " + feedback[1])
-                st.info(feedback[2])
-                if st.button("Следующее задание →", key=f"basic_grammar_next_{idx}_{number}"):
-                    st.session_state[practice_key] = number + 1
-                    st.rerun()
+            lesson_names = [f"{x['level']} · {x['title']}" for x in basic_lessons]
+            idx = st.selectbox(
+                "Тема урока",
+                range(len(basic_lessons)),
+                format_func=lambda i: lesson_names[i],
+                key=f"grammar_lesson_{course_level}"
+            )
+            lesson = basic_lessons[idx]
+            st.markdown(f"## {lesson['level']} · {lesson['title']}")
+            detail = BASIC_GRAMMAR_DETAILS[idx] if idx < len(GRAMMAR) else lesson
             if idx == 0:
-                st.markdown("### 8. Самостоятельная речь")
-                st.write("Ответь на вопросы своими словами. Сначала попробуй без подсказки, затем раскрой пример.")
-                for prompt_index, (prompt, sample) in enumerate(TO_BE_SPEAKING_PROMPTS):
-                    with st.expander(f"{prompt_index + 1}. {prompt}"):
-                        st.text_area("Мой ответ на английском", key=f"to_be_speaking_{prompt_index}", height=90)
-                        st.caption("Возможный пример:")
-                        st.write(sample)
-        else:
-            tasks = lesson["tasks"]
-            practice_key = f"basic_grammar_extra_index_{idx}"
-            if practice_key not in st.session_state:
-                st.session_state[practice_key] = 0
-            number = st.session_state[practice_key] % len(tasks)
-            task_data = tasks[number]
-            st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
-            question = task_data[0]
-            st.markdown(f"**{question}**")
-            answer_key = f"basic_grammar_extra_answer_{idx}_{number}"
-            check_key = f"basic_grammar_extra_check_{idx}_{number}"
-
-            if len(task_data) == 4:
-                _, options, correct_answer, explanation = task_data
-                answer = st.radio("Выбери ответ", options, key=answer_key)
-                if st.button("Проверить ответ", type="primary", key=check_key):
-                    ok = answer.strip().casefold() == correct_answer.strip().casefold()
-                    st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
-                    save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
-            elif len(task_data) == 3:
-                _, correct_answer, explanation = task_data
-                answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
-                if st.button("Проверить ответ", type="primary", key=check_key):
-                    normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
-                    accepted = [x.strip() for x in correct_answer.split(" / ")]
-                    ok = bool(answer.strip()) and any(normalize(answer) == normalize(x) for x in accepted)
-                    st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
-                    if answer.strip():
-                        save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
-            else:
-                st.error("Ошибка в структуре задания: ожидалось 3 или 4 элемента.")
-                st.stop()
-
-            feedback = st.session_state.get(answer_key + "_feedback")
-            if feedback:
-                if feedback[0]: st.success("Правильно!")
-                else: st.error("Правильный ответ: " + feedback[1])
-                st.info(feedback[2])
-                if st.button("Следующее задание →", key=f"basic_grammar_extra_next_{idx}_{number}"):
-                    st.session_state[practice_key] = number + 1
-                    st.rerun()
-        st.caption("В новых уроках банка A1–A2 по 10 самостоятельных заданий. После завершения набора можно повторить тему.")
-    st.divider()
-elif section == "Жизненные ситуации":
-    st.subheader("Жизненные ситуации — практический английский")
-    st.caption("Изучай готовые жизненные ситуации или создавай собственные уроки с Gemini.")
-    with st.expander("＋ Создать свою ситуацию с Gemini", expanded=True):
-        with st.form("custom_situation_generator"):
-            scenario_request = st.text_area("Опиши ситуацию, которую хочешь изучить", placeholder="Например: Первый день на складе в Германии: знакомство с начальником, рабочий график, перерыв, правила и вопросы коллегам.", height=110)
-            col_a, col_b, col_c = st.columns(3)
-            scenario_level = col_a.selectbox("Уровень", ["A1","A2","B1","B2"], index=1)
-            scenario_focus = col_b.selectbox("Главный акцент", ["Слова и выражения","Диалог и разговор","Грамматика в контексте","Всё вместе"], index=3)
-            dialogue_turns = col_c.selectbox("Реплик в диалоге", [12,16,20,24,30], index=2)
-            create_situation = st.form_submit_button("Создать учебную ситуацию", type="primary")
-    if create_situation:
-        if not scenario_request.strip():
-            st.warning("Сначала опиши ситуацию.")
-        else:
-            with st.spinner("Gemini создаёт учебный материал..."):
-                try:
-                    lesson_data = generate_custom_situation(scenario_request.strip(), scenario_level, scenario_focus, dialogue_turns)
-                    with connect() as conn:
-                        conn.execute("INSERT INTO custom_situations(title,level,data_json) VALUES(?,?,?)",
-                                     (lesson_data["title"], scenario_level, json.dumps(lesson_data, ensure_ascii=False)))
-                    st.success("Ситуация создана и сохранена в твоих уроках.")
-                    st.rerun()
-                except Exception as exc:
-                    st.error(str(exc))
-    saved_situations = load_custom_situations()
-    if saved_situations:
-        st.markdown("### Мои созданные ситуации")
-        selected_id = st.selectbox("Выбери созданный урок", [row[0] for row in saved_situations],
-            format_func=lambda value: next(f"{row[1]} · {row[2]}" for row in saved_situations if row[0] == value),
-            key="my_custom_situation")
-        selected_row = next(row for row in saved_situations if row[0] == selected_id)
-        custom_lesson = json.loads(selected_row[3])
-        st.markdown(f"#### {custom_lesson['title']}")
-        st.caption(f"Уровень {selected_row[2]} · {custom_lesson.get('goal','')}")
-        custom_tabs = st.tabs(["Словарь","Диалог","Упражнения","Сборка предложений"])
-        with custom_tabs[0]:
-            vocabulary = custom_lesson["vocabulary"]
-            vocab_key = f"custom_vocab_index_{selected_id}"
-            if vocab_key not in st.session_state:
-                st.session_state[vocab_key] = 0
-            vocab_index = st.session_state[vocab_key] % len(vocabulary)
-            word = vocabulary[vocab_index]
-            st.caption(f"Слово {vocab_index+1} из {len(vocabulary)}")
-            st.markdown(f"### {word['en']}")
-            st.caption(word.get("ipa",""))
-            st.write(word["ru"])
-            st.info(f"{word['example']} — {word['example_ru']}")
-            if st.button("Следующее слово →", key=f"custom_vocab_next_{selected_id}"):
-                st.session_state[vocab_key] = vocab_index + 1
-                st.rerun()
-        with custom_tabs[1]:
-            for line in custom_lesson["dialogue"]:
+                st.markdown("### 1. Тематический словарь — сначала изучи слова")
+                st.write("Слова сгруппированы по частям речи. Нажми на слово, чтобы увидеть произношение, перевод и пример.")
+                vocab_groups = {}
+                for category, english, pronunciation, russian, example, example_ru in TO_BE_VOCABULARY:
+                    vocab_groups.setdefault(category, []).append((english, pronunciation, russian, example, example_ru))
+                for category, entries in vocab_groups.items():
+                    with st.expander(f"{category} · {len(entries)}", expanded=(category == "Существительные")):
+                        for english, pronunciation, russian, example, example_ru in entries:
+                            with st.expander(english):
+                                st.caption(pronunciation)
+                                st.write(f"**Перевод:** {russian}")
+                                st.write(f"**Пример:** {example}")
+                                st.caption(example_ru)
+                st.caption(f"В словаре этого урока: {len(TO_BE_VOCABULARY)} слов и выражений.")
+            st.markdown("### 1. Подробное объяснение правила")
+            st.write(detail["explanation"])
+            st.markdown("### 2. Формула и построение")
+            if detail.get("form"):
+                st.info(detail["form"])
+            st.markdown("### 3. Когда и зачем используется")
+            for use in detail.get("uses", []):
+                st.markdown("• " + use)
+            st.markdown("### 4. Примеры с переводом")
+            for en, ru in detail["examples"]:
                 with st.container(border=True):
-                    st.caption(line.get("speaker","Собеседник"))
-                    st.markdown(f"**{line['en']}**")
-                    st.write(line["ru"])
-        with custom_tabs[2]:
-            exercises = custom_lesson["exercises"]
-            ex_key = f"custom_ex_index_{selected_id}"
-            if ex_key not in st.session_state:
-                st.session_state[ex_key] = 0
-            ex_index = st.session_state[ex_key] % len(exercises)
-            exercise = exercises[ex_index]
-            st.caption(f"Задание {ex_index+1} из {len(exercises)}")
-            st.write(exercise["question"])
-            answer_key = f"custom_ex_answer_{selected_id}_{ex_index}"
-            answer = st.text_input("Твой ответ на английском", key=answer_key)
-            if st.button("Проверить", key=f"custom_ex_check_{selected_id}_{ex_index}"):
-                normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
-                ok = bool(answer.strip()) and normalize(answer) == normalize(exercise["answer"])
-                st.session_state[answer_key+"_result"] = (ok, exercise["answer"], exercise["why"])
-                if answer.strip():
-                    save_result(exercise["answer"], "custom_situation", answer, ok)
-            result = st.session_state.get(answer_key+"_result")
-            if result:
-                if result[0]: st.success("Правильно!")
-                else: st.error("Правильный ответ: " + result[1])
-                st.caption(result[2])
-            if st.button("Следующее упражнение →", key=f"custom_ex_next_{selected_id}"):
-                st.session_state[ex_key] = ex_index + 1
-                st.rerun()
-        with custom_tabs[3]:
-            pairs = custom_lesson["sentence_pairs"]
-            sentence_key = f"custom_sentence_index_{selected_id}"
-            if sentence_key not in st.session_state:
-                st.session_state[sentence_key] = 0
-            sentence_index = st.session_state[sentence_key] % len(pairs)
-            pair = pairs[sentence_index]
-            tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\\w\\s]", pair["en"])
-            order_key = f"custom_sentence_order_{selected_id}"
-            picked_key = f"custom_sentence_picked_{selected_id}"
-            if order_key not in st.session_state or st.session_state.get(order_key+"_source") != pair["en"]:
-                order = list(range(len(tokens)))
-                random.shuffle(order)
-                st.session_state[order_key] = order
-                st.session_state[picked_key] = []
-                st.session_state[order_key+"_source"] = pair["en"]
-                st.session_state.pop(order_key+"_result", None)
-            st.markdown(f"### {pair['ru']}")
-            st.caption(f"Предложение {sentence_index+1} из {len(pairs)}")
-            picked = st.session_state[picked_key]
-            st.write("Твоя сборка: " + " ".join(tokens[i] for i in picked))
-            word_cols = st.columns(4)
-            for wi, token_id in enumerate(st.session_state[order_key]):
-                if token_id not in picked and word_cols[wi % 4].button(tokens[token_id], key=f"{picked_key}_{token_id}"):
-                    st.session_state[picked_key].append(token_id)
-                    st.rerun()
-            left, middle, right = st.columns(3)
-            if left.button("Отменить", key=picked_key+"_undo", disabled=not picked):
-                st.session_state[picked_key] = picked[:-1]
-                st.rerun()
-            if middle.button("Проверить", key=picked_key+"_check", type="primary"):
-                assembled = " ".join(tokens[i] for i in picked)
-                normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
-                st.session_state[order_key+"_result"] = (normalize(assembled) == normalize(pair["en"]), pair["en"])
-            if right.button("Следующее →", key=picked_key+"_next"):
-                st.session_state[sentence_key] = sentence_index + 1
-                st.session_state.pop(order_key, None)
-                st.session_state.pop(picked_key, None)
-                st.session_state.pop(order_key+"_result", None)
-                st.rerun()
-            result = st.session_state.get(order_key+"_result")
-            if result:
-                if result[0]: st.success("Верно!")
-                else: st.error("Правильный вариант: " + result[1])
-    st.markdown("### Готовая программа ситуаций")
-    domains = {
-        "Работа в Европе": ["Собеседование на работу"],
-        "Повседневная жизнь": ["В магазине", "На улице", "В транспорте", "В ресторане"],
-        "Жильё и услуги": ["Аренда жилья"],
-        "Здоровье": ["У врача"],
-        "Путешествия": ["В аэропорту", "В гостинице"]
-    }
-    domain = st.selectbox("Сфера жизни", list(domains.keys()))
-    if domain == "Работа в Европе":
-        module = JOB_INTERVIEW
-        lesson_titles = [x["title"] for x in module["lessons"]]
-        lesson_index = st.selectbox("Ситуация", range(len(lesson_titles)), format_func=lambda i: lesson_titles[i], key="life_job_lesson")
-        lesson = module["lessons"][lesson_index]
-        st.markdown(f"### {module['title']} · {lesson['title']}")
-        st.caption(f"Уровень: {module['level']}")
-        st.info("Цель общения: " + lesson["goal"])
-
-        tabs = st.tabs(["Словарь и произношение", "Карточки", "Русский → английский", "Грамматика", "Упражнения", "Диалог", "Разговорная практика", "Сборка предложений"])
-        with tabs[0]:
-            st.markdown("#### Словарь ситуации")
-            st.write("Сначала изучи слова. Нажми 🔊, чтобы услышать произношение.")
-            for wi, word in enumerate(lesson["vocabulary"]):
-                en, ipa, ru, example, example_ru = word
-                c1, c2, c3 = st.columns([2, 1.4, 1])
-                c1.markdown(f"**{en}**")
-                c1.caption(f"{example} — {example_ru}")
-                c2.write(ipa)
-                c2.write(ru)
-                if c3.button("🔊 Слушать", key=f"life_tts_{lesson_index}_{wi}"):
-                    import streamlit.components.v1 as components
-                    safe_word = json.dumps(en)
-                    components.html(f"""<script>
-                    const u = new SpeechSynthesisUtterance({safe_word});
-                    u.lang = 'en-GB'; u.rate = 0.82;
-                    window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
-                    </script>""", height=0)
-            st.caption("Озвучка использует голос браузера. Голосовой ввод и оценка произношения будут добавлены отдельным этапом после проверки совместимости.")
-        with tabs[1]:
-            st.markdown("#### Карточки для запоминания")
-            card_key = f"life_card_{lesson_index}"
-            if card_key not in st.session_state:
-                st.session_state[card_key] = 0
-            ci = st.session_state[card_key] % len(lesson["vocabulary"])
-            en, ipa, ru, example, example_ru = lesson["vocabulary"][ci]
-            st.markdown(f"### {en}")
-            st.caption(ipa)
-            reveal_key = f"life_card_reveal_{lesson_index}_{ci}"
-            if st.button("Показать перевод", key=reveal_key):
-                st.session_state[reveal_key+"_shown"] = True
-            if st.session_state.get(reveal_key+"_shown"):
-                st.success(ru)
-                st.write(example)
-                st.caption(example_ru)
-            a, b = st.columns(2)
-            if a.button("← Предыдущее", key=f"life_card_prev_{lesson_index}"):
-                st.session_state[card_key] = (ci - 1) % len(lesson["vocabulary"])
-                st.rerun()
-            if b.button("Следующее →", key=f"life_card_next_{lesson_index}"):
-                st.session_state[card_key] = (ci + 1) % len(lesson["vocabulary"])
-                st.rerun()
-        with tabs[2]:
-            st.markdown("#### Активное вспоминание: русский → английский")
-            bank = lesson.get("vocabulary_bank", [])
-            if not bank:
-                st.info("Словарь для письменной проверки пока готовится.")
+                    st.markdown(f"**{en}**")
+                    st.write(ru)
+            st.markdown("### 5. Типичные ошибки")
+            for mistake in detail["mistakes"]:
+                st.warning(mistake)
+            if idx != 0:
+                st.markdown("### 6. Тематический словарь")
+            if idx == 0:
+                vocab_count = len(TO_BE_VOCABULARY)
+            elif idx < len(GRAMMAR):
+                # Для остальных базовых тем используем проверенные слова из материалов урока.
+                words = detail.get("vocabulary") or detail.get("examples", [])
+                vocab_count = len(words)
+                for item in words:
+                    en, ru = item[0], item[1]
+                    with st.expander(en):
+                        st.write(f"**Перевод:** {ru}")
+                        if len(item) >= 4:
+                            st.write(f"**Пример:** {item[2]}")
+                            st.caption(item[3])
+                        else:
+                            st.caption("Выражение из примеров этого грамматического урока.")
             else:
-                categories = list(dict.fromkeys(item[0] for item in bank))
-                chosen_category = st.selectbox("Категория слов", ["Все категории"] + categories, key=f"life_ru_category_{lesson_index}")
-                filtered_bank = [item for item in bank if chosen_category == "Все категории" or item[0] == chosen_category]
-                prompt_key = f"life_ru_prompt_{lesson_index}_{chosen_category}"
-                if prompt_key not in st.session_state or st.session_state.get(f"{prompt_key}_advance", False):
-                    st.session_state[prompt_key] = random.choice(filtered_bank)
-                    st.session_state[f"{prompt_key}_advance"] = False
-                    st.session_state.pop(f"{prompt_key}_feedback", None)
-                item = st.session_state[prompt_key]
-                category, english, ipa, russian, example, example_ru = item
-                st.caption(f"Категория: {category}")
-                st.markdown(f"## {russian}")
-                answer_key = f"life_ru_answer_{lesson_index}_{chosen_category}"
-                typed = st.text_input("Напиши английское слово или выражение", key=answer_key)
-                if st.button("Проверить перевод", type="primary", key=f"life_ru_check_{lesson_index}_{chosen_category}"):
-                    normalize = lambda value: " ".join(str(value).strip().casefold().replace(".", "").replace(",", "").split())
-                    ok = normalize(typed) == normalize(english)
-                    st.session_state[f"{prompt_key}_feedback"] = (ok, english, ipa, example, example_ru)
-                    save_result(english, "ru_to_en", typed, ok)
-                feedback = st.session_state.get(f"{prompt_key}_feedback")
+                words = detail["vocabulary"]
+                vocab_count = len(words)
+                vocab_names = [f"{en} — {ru}" for en, ru in words]
+                vocab_idx = st.selectbox("Выбери слово или выражение", range(len(words)), format_func=lambda i: vocab_names[i], key=f"basic_vocab_{idx}")
+                st.success(f"{words[vocab_idx][0]} — {words[vocab_idx][1]}")
+                st.caption("Слова и выражения этой темы:")
+                st.write(" · ".join(en for en, _ in words))
+            if idx != 0:
+                st.caption(f"Слов и выражений в тематическом словаре: {vocab_count}")
+            st.markdown("### 7. Практика")
+            if idx < len(GRAMMAR):
+                tasks = [{"q": q, "opts": opts, "answer": correct, "why": why} for q, opts, correct, why in (list(lesson["tasks"]) + build_extended_grammar_tasks(lesson))] + [{"q": q, "opts": None, "answer": correct, "why": why} for q, correct, why in build_written_grammar_tasks(lesson)]
+                practice_key = f"basic_grammar_index_{idx}"
+                if practice_key not in st.session_state:
+                    st.session_state[practice_key] = 0
+                number = st.session_state[practice_key] % len(tasks)
+                task = tasks[number]
+                st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
+                st.markdown(f"**{task['q']}**")
+                answer_key = f"basic_grammar_answer_{idx}_{number}"
+                if task["opts"]:
+                    answer = st.radio("Выбери ответ", task["opts"], index=None, key=answer_key)
+                else:
+                    answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
+                if st.button("Проверить ответ", type="primary", key=f"basic_grammar_check_{idx}_{number}"):
+                    if answer is None or not str(answer).strip():
+                        st.warning("Сначала выбери или напиши ответ.")
+                    else:
+                        normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
+                        ok = normalize(answer) == normalize(task["answer"])
+                        st.session_state[f"basic_grammar_feedback_{idx}_{number}"] = (ok, task["answer"], task["why"])
+                        save_grammar_result(lesson["title"], task["q"], task["answer"], answer, task["why"], ok)
+                feedback = st.session_state.get(f"basic_grammar_feedback_{idx}_{number}")
+                if feedback:
+                    if feedback[0]: st.success("Правильно!")
+                    else: st.error("Правильный ответ: " + feedback[1])
+                    st.info(feedback[2])
+                    if st.button("Следующее задание →", key=f"basic_grammar_next_{idx}_{number}"):
+                        st.session_state[practice_key] = number + 1
+                        st.rerun()
+                if idx == 0:
+                    st.markdown("### 8. Самостоятельная речь")
+                    st.write("Ответь на вопросы своими словами. Сначала попробуй без подсказки, затем раскрой пример.")
+                    for prompt_index, (prompt, sample) in enumerate(TO_BE_SPEAKING_PROMPTS):
+                        with st.expander(f"{prompt_index + 1}. {prompt}"):
+                            st.text_area("Мой ответ на английском", key=f"to_be_speaking_{prompt_index}", height=90)
+                            st.caption("Возможный пример:")
+                            st.write(sample)
+            else:
+                tasks = lesson["tasks"]
+                practice_key = f"basic_grammar_extra_index_{idx}"
+                if practice_key not in st.session_state:
+                    st.session_state[practice_key] = 0
+                number = st.session_state[practice_key] % len(tasks)
+                task_data = tasks[number]
+                st.progress((number + 1) / len(tasks), text=f"Задание {number + 1} из {len(tasks)}")
+                question = task_data[0]
+                st.markdown(f"**{question}**")
+                answer_key = f"basic_grammar_extra_answer_{idx}_{number}"
+                check_key = f"basic_grammar_extra_check_{idx}_{number}"
+
+                if len(task_data) == 4:
+                    _, options, correct_answer, explanation = task_data
+                    answer = st.radio("Выбери ответ", options, key=answer_key)
+                    if st.button("Проверить ответ", type="primary", key=check_key):
+                        ok = answer.strip().casefold() == correct_answer.strip().casefold()
+                        st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
+                        save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
+                elif len(task_data) == 3:
+                    _, correct_answer, explanation = task_data
+                    answer = st.text_input("Напиши ответ самостоятельно", key=answer_key)
+                    if st.button("Проверить ответ", type="primary", key=check_key):
+                        normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
+                        accepted = [x.strip() for x in correct_answer.split(" / ")]
+                        ok = bool(answer.strip()) and any(normalize(answer) == normalize(x) for x in accepted)
+                        st.session_state[answer_key + "_feedback"] = (ok, correct_answer, explanation)
+                        if answer.strip():
+                            save_grammar_result(lesson["title"], question, correct_answer, answer, explanation, ok)
+                else:
+                    st.error("Ошибка в структуре задания: ожидалось 3 или 4 элемента.")
+                    st.stop()
+
+                feedback = st.session_state.get(answer_key + "_feedback")
+                if feedback:
+                    if feedback[0]: st.success("Правильно!")
+                    else: st.error("Правильный ответ: " + feedback[1])
+                    st.info(feedback[2])
+                    if st.button("Следующее задание →", key=f"basic_grammar_extra_next_{idx}_{number}"):
+                        st.session_state[practice_key] = number + 1
+                        st.rerun()
+            st.caption("В новых уроках банка A1–A2 по 10 самостоятельных заданий. После завершения набора можно повторить тему.")
+        st.divider()
+    elif section == "Жизненные ситуации":
+        st.subheader("Жизненные ситуации — практический английский")
+        st.caption("Изучай готовые жизненные ситуации или создавай собственные уроки с Gemini.")
+        with st.expander("＋ Создать свою ситуацию с Gemini", expanded=True):
+            with st.form("custom_situation_generator"):
+                scenario_request = st.text_area("Опиши ситуацию, которую хочешь изучить", placeholder="Например: Первый день на складе в Германии: знакомство с начальником, рабочий график, перерыв, правила и вопросы коллегам.", height=110)
+                col_a, col_b, col_c = st.columns(3)
+                scenario_level = col_a.selectbox("Уровень", ["A1","A2","B1","B2"], index=1)
+                scenario_focus = col_b.selectbox("Главный акцент", ["Слова и выражения","Диалог и разговор","Грамматика в контексте","Всё вместе"], index=3)
+                dialogue_turns = col_c.selectbox("Реплик в диалоге", [12,16,20,24,30], index=2)
+                create_situation = st.form_submit_button("Создать учебную ситуацию", type="primary")
+        if create_situation:
+            if not scenario_request.strip():
+                st.warning("Сначала опиши ситуацию.")
+            else:
+                with st.spinner("Gemini создаёт учебный материал..."):
+                    try:
+                        lesson_data = generate_custom_situation(scenario_request.strip(), scenario_level, scenario_focus, dialogue_turns)
+                        with connect() as conn:
+                            conn.execute("INSERT INTO custom_situations(title,level,data_json) VALUES(?,?,?)",
+                                         (lesson_data["title"], scenario_level, json.dumps(lesson_data, ensure_ascii=False)))
+                        st.success("Ситуация создана и сохранена в твоих уроках.")
+                        st.rerun()
+                    except Exception as exc:
+                        st.error(str(exc))
+        saved_situations = load_custom_situations()
+        if saved_situations:
+            st.markdown("### Мои созданные ситуации")
+            selected_id = st.selectbox("Выбери созданный урок", [row[0] for row in saved_situations],
+                format_func=lambda value: next(f"{row[1]} · {row[2]}" for row in saved_situations if row[0] == value),
+                key="my_custom_situation")
+            selected_row = next(row for row in saved_situations if row[0] == selected_id)
+            custom_lesson = json.loads(selected_row[3])
+            st.markdown(f"#### {custom_lesson['title']}")
+            st.caption(f"Уровень {selected_row[2]} · {custom_lesson.get('goal','')}")
+            custom_tabs = st.tabs(["Словарь","Диалог","Упражнения","Сборка предложений"])
+            with custom_tabs[0]:
+                vocabulary = custom_lesson["vocabulary"]
+                vocab_key = f"custom_vocab_index_{selected_id}"
+                if vocab_key not in st.session_state:
+                    st.session_state[vocab_key] = 0
+                vocab_index = st.session_state[vocab_key] % len(vocabulary)
+                word = vocabulary[vocab_index]
+                st.caption(f"Слово {vocab_index+1} из {len(vocabulary)}")
+                st.markdown(f"### {word['en']}")
+                st.caption(word.get("ipa",""))
+                st.write(word["ru"])
+                st.info(f"{word['example']} — {word['example_ru']}")
+                if st.button("Следующее слово →", key=f"custom_vocab_next_{selected_id}"):
+                    st.session_state[vocab_key] = vocab_index + 1
+                    st.rerun()
+            with custom_tabs[1]:
+                for line in custom_lesson["dialogue"]:
+                    with st.container(border=True):
+                        st.caption(line.get("speaker","Собеседник"))
+                        st.markdown(f"**{line['en']}**")
+                        st.write(line["ru"])
+            with custom_tabs[2]:
+                exercises = custom_lesson["exercises"]
+                ex_key = f"custom_ex_index_{selected_id}"
+                if ex_key not in st.session_state:
+                    st.session_state[ex_key] = 0
+                ex_index = st.session_state[ex_key] % len(exercises)
+                exercise = exercises[ex_index]
+                st.caption(f"Задание {ex_index+1} из {len(exercises)}")
+                st.write(exercise["question"])
+                answer_key = f"custom_ex_answer_{selected_id}_{ex_index}"
+                answer = st.text_input("Твой ответ на английском", key=answer_key)
+                if st.button("Проверить", key=f"custom_ex_check_{selected_id}_{ex_index}"):
+                    normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", str(value).casefold()))
+                    ok = bool(answer.strip()) and normalize(answer) == normalize(exercise["answer"])
+                    st.session_state[answer_key+"_result"] = (ok, exercise["answer"], exercise["why"])
+                    if answer.strip():
+                        save_result(exercise["answer"], "custom_situation", answer, ok)
+                result = st.session_state.get(answer_key+"_result")
+                if result:
+                    if result[0]: st.success("Правильно!")
+                    else: st.error("Правильный ответ: " + result[1])
+                    st.caption(result[2])
+                if st.button("Следующее упражнение →", key=f"custom_ex_next_{selected_id}"):
+                    st.session_state[ex_key] = ex_index + 1
+                    st.rerun()
+            with custom_tabs[3]:
+                pairs = custom_lesson["sentence_pairs"]
+                sentence_key = f"custom_sentence_index_{selected_id}"
+                if sentence_key not in st.session_state:
+                    st.session_state[sentence_key] = 0
+                sentence_index = st.session_state[sentence_key] % len(pairs)
+                pair = pairs[sentence_index]
+                tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\\w\\s]", pair["en"])
+                order_key = f"custom_sentence_order_{selected_id}"
+                picked_key = f"custom_sentence_picked_{selected_id}"
+                if order_key not in st.session_state or st.session_state.get(order_key+"_source") != pair["en"]:
+                    order = list(range(len(tokens)))
+                    random.shuffle(order)
+                    st.session_state[order_key] = order
+                    st.session_state[picked_key] = []
+                    st.session_state[order_key+"_source"] = pair["en"]
+                    st.session_state.pop(order_key+"_result", None)
+                st.markdown(f"### {pair['ru']}")
+                st.caption(f"Предложение {sentence_index+1} из {len(pairs)}")
+                picked = st.session_state[picked_key]
+                st.write("Твоя сборка: " + " ".join(tokens[i] for i in picked))
+                word_cols = st.columns(4)
+                for wi, token_id in enumerate(st.session_state[order_key]):
+                    if token_id not in picked and word_cols[wi % 4].button(tokens[token_id], key=f"{picked_key}_{token_id}"):
+                        st.session_state[picked_key].append(token_id)
+                        st.rerun()
+                left, middle, right = st.columns(3)
+                if left.button("Отменить", key=picked_key+"_undo", disabled=not picked):
+                    st.session_state[picked_key] = picked[:-1]
+                    st.rerun()
+                if middle.button("Проверить", key=picked_key+"_check", type="primary"):
+                    assembled = " ".join(tokens[i] for i in picked)
+                    normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+                    st.session_state[order_key+"_result"] = (normalize(assembled) == normalize(pair["en"]), pair["en"])
+                if right.button("Следующее →", key=picked_key+"_next"):
+                    st.session_state[sentence_key] = sentence_index + 1
+                    st.session_state.pop(order_key, None)
+                    st.session_state.pop(picked_key, None)
+                    st.session_state.pop(order_key+"_result", None)
+                    st.rerun()
+                result = st.session_state.get(order_key+"_result")
+                if result:
+                    if result[0]: st.success("Верно!")
+                    else: st.error("Правильный вариант: " + result[1])
+        st.markdown("### Готовая программа ситуаций")
+        domains = {
+            "Работа в Европе": ["Собеседование на работу"],
+            "Повседневная жизнь": ["В магазине", "На улице", "В транспорте", "В ресторане"],
+            "Жильё и услуги": ["Аренда жилья"],
+            "Здоровье": ["У врача"],
+            "Путешествия": ["В аэропорту", "В гостинице"]
+        }
+        domain = st.selectbox("Сфера жизни", list(domains.keys()))
+        if domain == "Работа в Европе":
+            module = JOB_INTERVIEW
+            lesson_titles = [x["title"] for x in module["lessons"]]
+            lesson_index = st.selectbox("Ситуация", range(len(lesson_titles)), format_func=lambda i: lesson_titles[i], key="life_job_lesson")
+            lesson = module["lessons"][lesson_index]
+            st.markdown(f"### {module['title']} · {lesson['title']}")
+            st.caption(f"Уровень: {module['level']}")
+            st.info("Цель общения: " + lesson["goal"])
+
+            tabs = st.tabs(["Словарь и произношение", "Карточки", "Русский → английский", "Грамматика", "Упражнения", "Диалог", "Разговорная практика", "Сборка предложений"])
+            with tabs[0]:
+                st.markdown("#### Словарь ситуации")
+                st.write("Сначала изучи слова. Нажми 🔊, чтобы услышать произношение.")
+                for wi, word in enumerate(lesson["vocabulary"]):
+                    en, ipa, ru, example, example_ru = word
+                    c1, c2, c3 = st.columns([2, 1.4, 1])
+                    c1.markdown(f"**{en}**")
+                    c1.caption(f"{example} — {example_ru}")
+                    c2.write(ipa)
+                    c2.write(ru)
+                    if c3.button("🔊 Слушать", key=f"life_tts_{lesson_index}_{wi}"):
+                        import streamlit.components.v1 as components
+                        safe_word = json.dumps(en)
+                        components.html(f"""<script>
+                        const u = new SpeechSynthesisUtterance({safe_word});
+                        u.lang = 'en-GB'; u.rate = 0.82;
+                        window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+                        </script>""", height=0)
+                st.caption("Озвучка использует голос браузера. Голосовой ввод и оценка произношения будут добавлены отдельным этапом после проверки совместимости.")
+            with tabs[1]:
+                st.markdown("#### Карточки для запоминания")
+                card_key = f"life_card_{lesson_index}"
+                if card_key not in st.session_state:
+                    st.session_state[card_key] = 0
+                ci = st.session_state[card_key] % len(lesson["vocabulary"])
+                en, ipa, ru, example, example_ru = lesson["vocabulary"][ci]
+                st.markdown(f"### {en}")
+                st.caption(ipa)
+                reveal_key = f"life_card_reveal_{lesson_index}_{ci}"
+                if st.button("Показать перевод", key=reveal_key):
+                    st.session_state[reveal_key+"_shown"] = True
+                if st.session_state.get(reveal_key+"_shown"):
+                    st.success(ru)
+                    st.write(example)
+                    st.caption(example_ru)
+                a, b = st.columns(2)
+                if a.button("← Предыдущее", key=f"life_card_prev_{lesson_index}"):
+                    st.session_state[card_key] = (ci - 1) % len(lesson["vocabulary"])
+                    st.rerun()
+                if b.button("Следующее →", key=f"life_card_next_{lesson_index}"):
+                    st.session_state[card_key] = (ci + 1) % len(lesson["vocabulary"])
+                    st.rerun()
+            with tabs[2]:
+                st.markdown("#### Активное вспоминание: русский → английский")
+                bank = lesson.get("vocabulary_bank", [])
+                if not bank:
+                    st.info("Словарь для письменной проверки пока готовится.")
+                else:
+                    categories = list(dict.fromkeys(item[0] for item in bank))
+                    chosen_category = st.selectbox("Категория слов", ["Все категории"] + categories, key=f"life_ru_category_{lesson_index}")
+                    filtered_bank = [item for item in bank if chosen_category == "Все категории" or item[0] == chosen_category]
+                    prompt_key = f"life_ru_prompt_{lesson_index}_{chosen_category}"
+                    if prompt_key not in st.session_state or st.session_state.get(f"{prompt_key}_advance", False):
+                        st.session_state[prompt_key] = random.choice(filtered_bank)
+                        st.session_state[f"{prompt_key}_advance"] = False
+                        st.session_state.pop(f"{prompt_key}_feedback", None)
+                    item = st.session_state[prompt_key]
+                    category, english, ipa, russian, example, example_ru = item
+                    st.caption(f"Категория: {category}")
+                    st.markdown(f"## {russian}")
+                    answer_key = f"life_ru_answer_{lesson_index}_{chosen_category}"
+                    typed = st.text_input("Напиши английское слово или выражение", key=answer_key)
+                    if st.button("Проверить перевод", type="primary", key=f"life_ru_check_{lesson_index}_{chosen_category}"):
+                        normalize = lambda value: " ".join(str(value).strip().casefold().replace(".", "").replace(",", "").split())
+                        ok = normalize(typed) == normalize(english)
+                        st.session_state[f"{prompt_key}_feedback"] = (ok, english, ipa, example, example_ru)
+                        save_result(english, "ru_to_en", typed, ok)
+                    feedback = st.session_state.get(f"{prompt_key}_feedback")
+                    if feedback:
+                        if feedback[0]:
+                            st.success("Правильно! Ты самостоятельно вспомнил английский вариант.")
+                        else:
+                            st.error("Пока неверно. Правильный ответ: " + feedback[1])
+                        st.caption(feedback[2])
+                        st.write(feedback[3])
+                        st.caption(feedback[4])
+                        if st.button("Следующее слово →", key=f"life_ru_next_{lesson_index}_{chosen_category}"):
+                            st.session_state[f"{prompt_key}_advance"] = True
+                            st.session_state.pop(answer_key, None)
+                            st.rerun()
+                    st.caption(f"В этой тренировке доступно слов: {len(filtered_bank)}. Ошибки и правильные ответы записываются в историю повторения.")
+            with tabs[3]:
+                g = lesson["grammar"]
+                st.markdown("#### " + g["title"])
+                st.write(g["rule"])
+                for pattern, sample, translation in g["patterns"]:
+                    st.markdown(f"**{pattern}**")
+                    st.write(f"{sample} — {translation}")
+                st.warning("Типичная ошибка: " + g["common_error"])
+            with tabs[4]:
+                st.markdown("#### Упражнения — одно задание за раз")
+                exercise_list = lesson["exercises"]
+                exercise_index_key = f"life_ex_index_{lesson_index}"
+                if exercise_index_key not in st.session_state:
+                    st.session_state[exercise_index_key] = 0
+                st.session_state[exercise_index_key] %= len(exercise_list)
+                ei = st.session_state[exercise_index_key]
+                ex = exercise_list[ei]
+                st.caption(f"Задание {ei + 1} из {len(exercise_list)}")
+                st.markdown(f"**{ex['question']}**")
+                ek = f"life_ex_{lesson_index}_{ei}"
+                if ex["type"] == "choice":
+                    answer = st.radio("Выбери ответ", ex["options"], key=ek, index=None)
+                else:
+                    answer = st.text_input("Твой ответ", key=ek)
+                if st.button("Проверить", type="primary", key=ek+"_check"):
+                    if answer is None or not str(answer).strip():
+                        st.warning("Сначала введи ответ.")
+                    else:
+                        norm = lambda x: " ".join(str(x).strip().lower().rstrip(".!?").split())
+                        correct = norm(answer) == norm(ex["answer"])
+                        st.session_state[ek+"_result"] = (correct, ex["answer"], ex["why"])
+                result = st.session_state.get(ek+"_result")
+                if result:
+                    if result[0]:
+                        st.success("Правильно!")
+                    else:
+                        st.error("Пока неверно. Правильный вариант: " + result[1])
+                    st.caption(result[2])
+                if st.button("Следующее упражнение →", key=f"life_ex_next_{lesson_index}"):
+                    st.session_state[exercise_index_key] = (ei + 1) % len(exercise_list)
+                    st.rerun()
+            with tabs[5]:
+                st.markdown("#### Диалог на собеседовании")
+                for speaker, line, translation in lesson["dialogue"]:
+                    with st.container(border=True):
+                        st.caption(speaker)
+                        st.markdown(f"**{line}**")
+                        st.write(translation)
+            with tabs[6]:
+                st.markdown("#### Твоя самостоятельная речь")
+                st.write(lesson["roleplay_question"])
+                response = st.text_area("Напиши свой ответ на английском", key=f"life_roleplay_{lesson_index}", height=150)
+                if st.button("Показать задание ещё раз", key=f"life_roleplay_prompt_{lesson_index}"):
+                    st.info(lesson["roleplay_question"])
+                st.caption("Сначала попробуй ответить самостоятельно. На следующем этапе добавим интерактивный голосовой диалог и проверку ответов.")
+                if response.strip():
+                    st.write(f"Количество слов в ответе: {len(response.split())}")
+            with tabs[7]:
+                st.markdown("#### Собери английское предложение")
+                st.write("Прочитай предложение на русском и нажимай английские слова в правильном порядке. Так ты запоминаешь не отдельные слова, а готовые конструкции.")
+                sentence_bank = []
+                for item in lesson.get("vocabulary_bank", []):
+                    sentence_bank.append((item[4], item[5]))
+                for item in lesson.get("vocabulary", []):
+                    sentence_bank.append((item[3], item[4]))
+                for speaker, line, translation in lesson.get("dialogue", []):
+                    sentence_bank.append((line, translation))
+                for pattern, sample, translation in lesson.get("grammar", {}).get("patterns", []):
+                    sentence_bank.append((sample, translation))
+                sentence_bank = list(dict.fromkeys((en, ru) for en, ru in sentence_bank if en and ru))
+                build_key = f"sentence_builder_{lesson_index}"
+                if build_key not in st.session_state:
+                    st.session_state[build_key] = 0
+                st.session_state[build_key] %= len(sentence_bank)
+                current_en, current_ru = sentence_bank[st.session_state[build_key]]
+                tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\w\s]", current_en)
+                order_key = build_key + "_order"
+                selected_key = build_key + "_selected"
+                if order_key not in st.session_state or st.session_state.get(build_key + "_sentence") != current_en:
+                    shuffled = list(range(len(tokens)))
+                    random.shuffle(shuffled)
+                    st.session_state[order_key] = shuffled
+                    st.session_state[selected_key] = []
+                    st.session_state[build_key + "_sentence"] = current_en
+                    st.session_state.pop(build_key + "_feedback", None)
+                st.markdown("### " + current_ru)
+                st.caption(f"Предложение {st.session_state[build_key] + 1} из {len(sentence_bank)}")
+                st.markdown("**Твой вариант:**")
+                chosen_ids = st.session_state[selected_key]
+                if chosen_ids:
+                    st.markdown(" ".join(tokens[i] for i in chosen_ids))
+                else:
+                    st.info("Нажимай на слова ниже, чтобы собрать предложение.")
+                word_cols = st.columns(4)
+                for pos, token_id in enumerate(st.session_state[order_key]):
+                    if token_id not in chosen_ids:
+                        if word_cols[pos % 4].button(tokens[token_id], key=f"{build_key}_word_{token_id}"):
+                            st.session_state[selected_key].append(token_id)
+                            st.session_state.pop(build_key + "_feedback", None)
+                            st.rerun()
+                left, middle, right = st.columns(3)
+                if left.button("Отменить последнее", key=build_key + "_undo", disabled=not chosen_ids):
+                    st.session_state[selected_key] = chosen_ids[:-1]
+                    st.session_state.pop(build_key + "_feedback", None)
+                    st.rerun()
+                if middle.button("Очистить", key=build_key + "_clear"):
+                    st.session_state[selected_key] = []
+                    st.session_state.pop(build_key + "_feedback", None)
+                    st.rerun()
+                if right.button("Проверить", type="primary", key=build_key + "_check"):
+                    assembled = " ".join(tokens[i] for i in chosen_ids)
+                    normalize_sentence = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+                    is_correct = normalize_sentence(assembled) == normalize_sentence(current_en)
+                    st.session_state[build_key + "_feedback"] = (is_correct, current_en)
+                feedback = st.session_state.get(build_key + "_feedback")
                 if feedback:
                     if feedback[0]:
-                        st.success("Правильно! Ты самостоятельно вспомнил английский вариант.")
+                        st.success("Правильно! Ты собрал предложение.")
                     else:
-                        st.error("Пока неверно. Правильный ответ: " + feedback[1])
-                    st.caption(feedback[2])
-                    st.write(feedback[3])
-                    st.caption(feedback[4])
-                    if st.button("Следующее слово →", key=f"life_ru_next_{lesson_index}_{chosen_category}"):
-                        st.session_state[f"{prompt_key}_advance"] = True
-                        st.session_state.pop(answer_key, None)
-                        st.rerun()
-                st.caption(f"В этой тренировке доступно слов: {len(filtered_bank)}. Ошибки и правильные ответы записываются в историю повторения.")
-        with tabs[3]:
-            g = lesson["grammar"]
-            st.markdown("#### " + g["title"])
-            st.write(g["rule"])
-            for pattern, sample, translation in g["patterns"]:
-                st.markdown(f"**{pattern}**")
-                st.write(f"{sample} — {translation}")
-            st.warning("Типичная ошибка: " + g["common_error"])
-        with tabs[4]:
-            st.markdown("#### Упражнения — одно задание за раз")
-            exercise_list = lesson["exercises"]
-            exercise_index_key = f"life_ex_index_{lesson_index}"
-            if exercise_index_key not in st.session_state:
-                st.session_state[exercise_index_key] = 0
-            st.session_state[exercise_index_key] %= len(exercise_list)
-            ei = st.session_state[exercise_index_key]
-            ex = exercise_list[ei]
-            st.caption(f"Задание {ei + 1} из {len(exercise_list)}")
-            st.markdown(f"**{ex['question']}**")
-            ek = f"life_ex_{lesson_index}_{ei}"
-            if ex["type"] == "choice":
-                answer = st.radio("Выбери ответ", ex["options"], key=ek, index=None)
-            else:
-                answer = st.text_input("Твой ответ", key=ek)
-            if st.button("Проверить", type="primary", key=ek+"_check"):
-                if answer is None or not str(answer).strip():
-                    st.warning("Сначала введи ответ.")
-                else:
-                    norm = lambda x: " ".join(str(x).strip().lower().rstrip(".!?").split())
-                    correct = norm(answer) == norm(ex["answer"])
-                    st.session_state[ek+"_result"] = (correct, ex["answer"], ex["why"])
-            result = st.session_state.get(ek+"_result")
-            if result:
-                if result[0]:
-                    st.success("Правильно!")
-                else:
-                    st.error("Пока неверно. Правильный вариант: " + result[1])
-                st.caption(result[2])
-            if st.button("Следующее упражнение →", key=f"life_ex_next_{lesson_index}"):
-                st.session_state[exercise_index_key] = (ei + 1) % len(exercise_list)
-                st.rerun()
-        with tabs[5]:
-            st.markdown("#### Диалог на собеседовании")
-            for speaker, line, translation in lesson["dialogue"]:
-                with st.container(border=True):
-                    st.caption(speaker)
-                    st.markdown(f"**{line}**")
-                    st.write(translation)
-        with tabs[6]:
-            st.markdown("#### Твоя самостоятельная речь")
-            st.write(lesson["roleplay_question"])
-            response = st.text_area("Напиши свой ответ на английском", key=f"life_roleplay_{lesson_index}", height=150)
-            if st.button("Показать задание ещё раз", key=f"life_roleplay_prompt_{lesson_index}"):
-                st.info(lesson["roleplay_question"])
-            st.caption("Сначала попробуй ответить самостоятельно. На следующем этапе добавим интерактивный голосовой диалог и проверку ответов.")
-            if response.strip():
-                st.write(f"Количество слов в ответе: {len(response.split())}")
-        with tabs[7]:
-            st.markdown("#### Собери английское предложение")
-            st.write("Прочитай предложение на русском и нажимай английские слова в правильном порядке. Так ты запоминаешь не отдельные слова, а готовые конструкции.")
-            sentence_bank = []
-            for item in lesson.get("vocabulary_bank", []):
-                sentence_bank.append((item[4], item[5]))
-            for item in lesson.get("vocabulary", []):
-                sentence_bank.append((item[3], item[4]))
-            for speaker, line, translation in lesson.get("dialogue", []):
-                sentence_bank.append((line, translation))
-            for pattern, sample, translation in lesson.get("grammar", {}).get("patterns", []):
-                sentence_bank.append((sample, translation))
-            sentence_bank = list(dict.fromkeys((en, ru) for en, ru in sentence_bank if en and ru))
-            build_key = f"sentence_builder_{lesson_index}"
-            if build_key not in st.session_state:
-                st.session_state[build_key] = 0
-            st.session_state[build_key] %= len(sentence_bank)
-            current_en, current_ru = sentence_bank[st.session_state[build_key]]
-            tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\w\s]", current_en)
-            order_key = build_key + "_order"
-            selected_key = build_key + "_selected"
-            if order_key not in st.session_state or st.session_state.get(build_key + "_sentence") != current_en:
-                shuffled = list(range(len(tokens)))
-                random.shuffle(shuffled)
-                st.session_state[order_key] = shuffled
-                st.session_state[selected_key] = []
-                st.session_state[build_key + "_sentence"] = current_en
-                st.session_state.pop(build_key + "_feedback", None)
-            st.markdown("### " + current_ru)
-            st.caption(f"Предложение {st.session_state[build_key] + 1} из {len(sentence_bank)}")
-            st.markdown("**Твой вариант:**")
-            chosen_ids = st.session_state[selected_key]
-            if chosen_ids:
-                st.markdown(" ".join(tokens[i] for i in chosen_ids))
-            else:
-                st.info("Нажимай на слова ниже, чтобы собрать предложение.")
-            word_cols = st.columns(4)
-            for pos, token_id in enumerate(st.session_state[order_key]):
-                if token_id not in chosen_ids:
-                    if word_cols[pos % 4].button(tokens[token_id], key=f"{build_key}_word_{token_id}"):
-                        st.session_state[selected_key].append(token_id)
-                        st.session_state.pop(build_key + "_feedback", None)
-                        st.rerun()
-            left, middle, right = st.columns(3)
-            if left.button("Отменить последнее", key=build_key + "_undo", disabled=not chosen_ids):
-                st.session_state[selected_key] = chosen_ids[:-1]
-                st.session_state.pop(build_key + "_feedback", None)
-                st.rerun()
-            if middle.button("Очистить", key=build_key + "_clear"):
-                st.session_state[selected_key] = []
-                st.session_state.pop(build_key + "_feedback", None)
-                st.rerun()
-            if right.button("Проверить", type="primary", key=build_key + "_check"):
-                assembled = " ".join(tokens[i] for i in chosen_ids)
-                normalize_sentence = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
-                is_correct = normalize_sentence(assembled) == normalize_sentence(current_en)
-                st.session_state[build_key + "_feedback"] = (is_correct, current_en)
-            feedback = st.session_state.get(build_key + "_feedback")
-            if feedback:
-                if feedback[0]:
-                    st.success("Правильно! Ты собрал предложение.")
-                else:
-                    st.error("Пока неверно. Правильный вариант: " + feedback[1])
-                st.caption(current_en + " — " + current_ru)
-            if st.button("Следующее предложение →", type="primary", key=build_key + "_next"):
-                st.session_state[build_key] += 1
-                st.session_state.pop(order_key, None)
-                st.session_state.pop(selected_key, None)
-                st.session_state.pop(build_key + "_feedback", None)
-                st.rerun()
-    else:
-        legacy_topic_map = {
-            "В магазине": "В магазине", "На улице": "На улице",
-            "В транспорте": "В транспорте", "В ресторане": "В ресторане",
-            "Аренда жилья": "Аренда жилья", "У врача": "У врача",
-            "В аэропорту": "В аэропорту", "В гостинице": "В гостинице"
-        }
-        selected_topic = st.selectbox("Выбери конкретную ситуацию", legacy_topic_map.keys())
-        items = SITUATIONS[legacy_topic_map[selected_topic]]
-        for qi, (en, ru, reply, reply_ru) in enumerate(items):
-            with st.container(border=True):
-                st.markdown(f"**Собеседник:** {en}")
-                st.write(ru)
-                if st.button("Показать пример ответа", key=f"legacy_situation_{selected_topic}_{qi}"):
-                    st.success(reply)
-                    st.write(reply_ru)
-elif section == "Конструктор заданий":
-    st.subheader("Конструктор собственных заданий")
-    st.write("Создавай свои вопросы и ответы по грамматике или жизненным ситуациям, сохраняй их и тренируйся.")
-    with st.form("task_builder",clear_on_submit=True):
-        topic=st.text_input("Тема",placeholder="Например: Собеседование на работу")
-        prompt=st.text_area("Задание или вопрос",placeholder="Например: Как сказать «Я могу начать завтра»?")
-        answer=st.text_input("Правильный ответ",placeholder="I can start tomorrow.")
-        explanation=st.text_area("Объяснение или перевод (необязательно)")
-        save=st.form_submit_button("Сохранить задание")
-    if save:
-        if topic.strip() and prompt.strip() and answer.strip():
-            with connect() as conn:
-                conn.execute("INSERT INTO custom_tasks(topic,prompt,answer,explanation) VALUES(?,?,?,?)",(topic.strip(),prompt.strip(),answer.strip(),explanation.strip()))
-            st.success("Задание сохранено.")
-        else: st.warning("Заполни тему, задание и правильный ответ.")
-    with connect() as conn:
-        topics=[x[0] for x in conn.execute("SELECT DISTINCT topic FROM custom_tasks ORDER BY topic").fetchall()]
-    if topics:
-        chosen=st.selectbox("Мои наборы заданий",topics)
-        with connect() as conn: tasks=conn.execute("SELECT id,prompt,answer,explanation FROM custom_tasks WHERE topic=? ORDER BY id",(chosen,)).fetchall()
-        st.markdown(f"### Тренировка: {chosen}")
-        if "custom_task_index" not in st.session_state: st.session_state.custom_task_index=0
-        st.session_state.custom_task_index%=len(tasks)
-        task=tasks[st.session_state.custom_task_index]
-        st.write(task[1])
-        response=st.text_input("Твой ответ",key=f"custom_answer_{task[0]}")
-        if st.button("Проверить задание"):
-            if response.strip().casefold()==task[2].strip().casefold(): st.success("Верно!")
-            else: st.error("Пока не совпало. Образец: "+task[2])
-            if task[3]: st.info(task[3])
-        if st.button("Следующее задание"):
-            st.session_state.custom_task_index+=1; st.rerun()
-        st.divider()
-        for tid,p,a,e in tasks:
-            with st.expander(p):
-                st.write("Ответ: "+a)
-                if e: st.caption(e)
-                if st.button("Удалить задание",key=f"taskdel{tid}"):
-                    with connect() as conn: conn.execute("DELETE FROM custom_tasks WHERE id=?",(tid,))
+                        st.error("Пока неверно. Правильный вариант: " + feedback[1])
+                    st.caption(current_en + " — " + current_ru)
+                if st.button("Следующее предложение →", type="primary", key=build_key + "_next"):
+                    st.session_state[build_key] += 1
+                    st.session_state.pop(order_key, None)
+                    st.session_state.pop(selected_key, None)
+                    st.session_state.pop(build_key + "_feedback", None)
                     st.rerun()
-    else:
-        st.info("Пока нет сохранённых заданий. Создай первое в форме выше.")
+        else:
+            legacy_topic_map = {
+                "В магазине": "В магазине", "На улице": "На улице",
+                "В транспорте": "В транспорте", "В ресторане": "В ресторане",
+                "Аренда жилья": "Аренда жилья", "У врача": "У врача",
+                "В аэропорту": "В аэропорту", "В гостинице": "В гостинице"
+            }
+            selected_topic = st.selectbox("Выбери конкретную ситуацию", legacy_topic_map.keys())
+            items = SITUATIONS[legacy_topic_map[selected_topic]]
+            for qi, (en, ru, reply, reply_ru) in enumerate(items):
+                with st.container(border=True):
+                    st.markdown(f"**Собеседник:** {en}")
+                    st.write(ru)
+                    if st.button("Показать пример ответа", key=f"legacy_situation_{selected_topic}_{qi}"):
+                        st.success(reply)
+                        st.write(reply_ru)
+    elif section == "Конструктор заданий":
+        st.subheader("Конструктор собственных заданий")
+        st.write("Создавай свои вопросы и ответы по грамматике или жизненным ситуациям, сохраняй их и тренируйся.")
+        with st.form("task_builder",clear_on_submit=True):
+            topic=st.text_input("Тема",placeholder="Например: Собеседование на работу")
+            prompt=st.text_area("Задание или вопрос",placeholder="Например: Как сказать «Я могу начать завтра»?")
+            answer=st.text_input("Правильный ответ",placeholder="I can start tomorrow.")
+            explanation=st.text_area("Объяснение или перевод (необязательно)")
+            save=st.form_submit_button("Сохранить задание")
+        if save:
+            if topic.strip() and prompt.strip() and answer.strip():
+                with connect() as conn:
+                    conn.execute("INSERT INTO custom_tasks(topic,prompt,answer,explanation) VALUES(?,?,?,?)",(topic.strip(),prompt.strip(),answer.strip(),explanation.strip()))
+                st.success("Задание сохранено.")
+            else: st.warning("Заполни тему, задание и правильный ответ.")
+        with connect() as conn:
+            topics=[x[0] for x in conn.execute("SELECT DISTINCT topic FROM custom_tasks ORDER BY topic").fetchall()]
+        if topics:
+            chosen=st.selectbox("Мои наборы заданий",topics)
+            with connect() as conn: tasks=conn.execute("SELECT id,prompt,answer,explanation FROM custom_tasks WHERE topic=? ORDER BY id",(chosen,)).fetchall()
+            st.markdown(f"### Тренировка: {chosen}")
+            if "custom_task_index" not in st.session_state: st.session_state.custom_task_index=0
+            st.session_state.custom_task_index%=len(tasks)
+            task=tasks[st.session_state.custom_task_index]
+            st.write(task[1])
+            response=st.text_input("Твой ответ",key=f"custom_answer_{task[0]}")
+            if st.button("Проверить задание"):
+                if response.strip().casefold()==task[2].strip().casefold(): st.success("Верно!")
+                else: st.error("Пока не совпало. Образец: "+task[2])
+                if task[3]: st.info(task[3])
+            if st.button("Следующее задание"):
+                st.session_state.custom_task_index+=1; st.rerun()
+            st.divider()
+            for tid,p,a,e in tasks:
+                with st.expander(p):
+                    st.write("Ответ: "+a)
+                    if e: st.caption(e)
+                    if st.button("Удалить задание",key=f"taskdel{tid}"):
+                        with connect() as conn: conn.execute("DELETE FROM custom_tasks WHERE id=?",(tid,))
+                        st.rerun()
+        else:
+            st.info("Пока нет сохранённых заданий. Создай первое в форме выше.")
 
 elif section == "Мой прогресс":
     st.subheader("Мой прогресс")
