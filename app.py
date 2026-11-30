@@ -155,6 +155,29 @@ div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal;
 @media (max-width: 700px) {
   .block-container { padding-left:1rem; padding-right:1rem; padding-top:1rem; }
   div[data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.5rem; }
+  .st-key-sentence_word_bank [data-testid="stHorizontalBlock"],
+  .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] {
+    flex-wrap:nowrap !important;
+    gap:.3rem !important;
+    align-items:stretch !important;
+  }
+  .st-key-sentence_word_bank [data-testid="column"],
+  .st-key-favorite_sentence_word_bank [data-testid="column"] {
+    min-width:0 !important;
+    flex:1 1 0 !important;
+    width:0 !important;
+  }
+  .st-key-sentence_word_bank .stButton > button,
+  .st-key-favorite_sentence_word_bank .stButton > button {
+    width:100% !important;
+    min-width:0 !important;
+    min-height:2.5rem !important;
+    padding:.35rem .15rem !important;
+    font-size:clamp(.78rem, 3.4vw, .95rem) !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+    line-height:1.15 !important;
+  }
   div[data-testid="stMultiSelect"] { width:100%; }
 }
 </style>
