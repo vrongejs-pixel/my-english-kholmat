@@ -371,6 +371,12 @@ B1_BANK = {
         ("Вопрос сотруднику", "The employee explained the process clearly, but I asked for written instructions as well.", "Сотрудник ясно объяснил процесс, но я также попросил письменные инструкции.", "Past Simple описывает разговор; as well означает «также».", "Would you mind explaining that charge on my statement?", "Не могли бы вы объяснить это списание в моей выписке?", "Would you mind + -ing — вежливая просьба.")
     ],
     "Поиск квартиры": [
+        ("Просмотр квартиры", "Before I agree to rent a flat, I always ask to see it in person and check the condition of the rooms.", "Прежде чем согласиться арендовать квартиру, я всегда прошу посмотреть её лично и проверить состояние комнат.", "Before вводит действие, которое происходит раньше; agree to do означает «согласиться сделать»; in person — лично.", "What would you check during a viewing?", "Что бы ты проверил во время просмотра квартиры?", "Would + глагол помогает говорить о возможных действиях в такой ситуации."),
+        ("Цена аренды", "I compare the monthly rent with my budget because I need to make sure that I can afford it every month.", "Я сравниваю ежемесячную аренду со своим бюджетом, потому что мне нужно убедиться, что я могу платить эту сумму каждый месяц.", "Compare A with B — сравнивать одно с другим; make sure — убедиться; afford — иметь финансовую возможность.", "How much of your monthly income would you spend on rent?", "Какую часть ежемесячного дохода ты бы тратил на аренду?", "Would spend задаёт гипотетический вопрос о возможном решении."),
+        ("Условия", "I would ask whether utilities are included, how long the contract lasts, and who is responsible for repairs.", "Я бы спросил, включены ли коммунальные услуги, как долго действует договор и кто отвечает за ремонт.", "Косвенные вопросы после ask строятся с обычным порядком слов; be responsible for означает «отвечать за».", "Which rental conditions would you clarify before moving in?", "Какие условия аренды ты бы уточнил перед переездом?", "Would clarify — гипотетическое действие; before moving in — до заселения."),
+        ("Договор", "I would read the rental agreement carefully and ask for an explanation if any clause was unclear.", "Я бы внимательно прочитал договор аренды и попросил объяснение, если бы какой-либо пункт был непонятен.", "Would + глагол описывает предполагаемое действие; if вводит условие; any clause — любой пункт договора.", "What would you do if you disagreed with a clause in the contract?", "Что бы ты сделал, если бы не согласился с пунктом договора?", "Second Conditional: would + глагол в главной части и Past Simple после if.")
+    ],
+    "Поиск квартиры": [
         ("Просмотр квартиры", "The flat looked smaller than it did in the photos, but the location was very convenient.", "Квартира выглядела меньше, чем на фотографиях, но расположение было очень удобным.", "Past Simple описывает впечатление; smaller than — сравнение.", "Could we arrange another time to view the apartment?", "Можем ли мы договориться о другом времени просмотра квартиры?", "Could we — вежливое предложение."),
         ("Цена аренды", "The rent is slightly higher than I expected, especially because utilities are not included.", "Аренда немного выше, чем я ожидал, особенно потому, что коммунальные услуги не включены.", "Higher than — сравнение; because вводит причину.", "Would the landlord consider a lower monthly rent?", "Рассмотрел бы арендодатель более низкую ежемесячную плату?", "Would consider — вежливый вопрос о возможном решении."),
         ("Условия", "Before I make a decision, I need to know whether pets are allowed and who pays for repairs.", "Прежде чем принять решение, мне нужно узнать, разрешены ли домашние животные и кто оплачивает ремонт.", "Before + Present Simple; whether и who вводят косвенные вопросы.", "Are there any extra costs that are not mentioned in the advert?", "Есть ли дополнительные расходы, которые не указаны в объявлении?", "Придаточная часть that are not mentioned уточняет costs."),
@@ -464,6 +470,46 @@ def ensure_tables():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(russian, english)
         )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS situation_trainer_review (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            situation TEXT NOT NULL, subtopic TEXT NOT NULL, level TEXT NOT NULL,
+            mode TEXT NOT NULL, prompt TEXT NOT NULL, expected TEXT NOT NULL,
+            due_date TEXT NOT NULL DEFAULT (date('now')),
+            interval_days INTEGER NOT NULL DEFAULT 1,
+            repetitions INTEGER NOT NULL DEFAULT 0,
+            last_answer TEXT DEFAULT '',
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(situation, subtopic, level, prompt, expected)
+        )""")
+
+
+def _schedule_situation_review(situation, subtopic, level, mode, prompt, expected, user_answer, is_correct):
+    """Schedule missed exercises for spaced repetition at 1, 3, 7 and 14 days."""
+    with sqlite3.connect(DB_PATH) as conn:
+        row = conn.execute(
+            """SELECT id, repetitions FROM situation_trainer_review
+               WHERE situation=? AND subtopic=? AND level=? AND prompt=? AND expected=?""",
+            (situation, subtopic, level, prompt, expected)
+        ).fetchone()
+        repetitions = (row[1] + 1 if is_correct else 0) if row else (1 if is_correct else 0)
+        intervals = [1, 3, 7, 14]
+        interval_days = intervals[min(repetitions, len(intervals)-1)]
+        values = (f"+{interval_days} days", interval_days, repetitions, user_answer)
+        if row:
+            conn.execute(
+                """UPDATE situation_trainer_review
+                   SET due_date=date('now', ?), interval_days=?, repetitions=?, last_answer=?,
+                       updated_at=CURRENT_TIMESTAMP WHERE id=?""",
+                (*values, row[0])
+            )
+        else:
+            conn.execute(
+                """INSERT INTO situation_trainer_review
+                   (situation,subtopic,level,mode,prompt,expected,due_date,interval_days,repetitions,last_answer)
+                   VALUES (?,?,?,?,?,?,date('now', ?),?,?,?)""",
+                (situation,subtopic,level,mode,prompt,expected,*values)
+            )
+
 
 def _make_sentence(situation, level, subtopic=None, question_only=False):
     # Strict key: situation + subtopic + level. Never use another subtopic as fallback.
@@ -914,6 +960,7 @@ def render_life_situation_trainer(save_result=None):
             ok = norm(assembled) == norm(current["en"])
             st.session_state[state+"_feedback"] = (ok, assembled)
             if save_result: save_result(current["en"], f"situation:{situation}:{level}:builder", assembled, ok)
+            _schedule_situation_review(situation, subtopic, level, "Сборка", current["ru"], current["en"], assembled, ok)
             with sqlite3.connect(DB_PATH) as conn:
                 conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
                     (situation,subtopic,level,"Сборка",current["ru"],current["en"],assembled,int(ok)))
@@ -993,6 +1040,7 @@ def render_life_situation_trainer(save_result=None):
             ok = bool(typed.strip()) and norm(typed) == norm(current["en"])
             st.session_state[state+"_typed_feedback"] = (ok,current["en"])
             if save_result and typed.strip(): save_result(current["en"], f"situation:{situation}:{level}:translation", typed, ok)
+            if typed.strip(): _schedule_situation_review(situation, subtopic, level, "Самостоятельный перевод", current["ru"], current["en"], typed, ok)
             with sqlite3.connect(DB_PATH) as conn:
                 conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
                     (situation,subtopic,level,"Самостоятельный перевод",current["ru"],current["en"],typed,int(ok)))
