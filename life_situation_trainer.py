@@ -919,7 +919,7 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
         return None
     return {"en": en, "ru": ru, "grammar": grammar}
 
-def _speak(text, key, label="🔊 Слушать"):
+def _speak(text, key, label="🔊 Слушать", rate=0.86):
     import json
     spoken = json.dumps(text)
     html = f"""
@@ -930,7 +930,7 @@ def _speak(text, key, label="🔊 Слушать"):
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance({spoken});
       utterance.lang = "en-GB";
-      utterance.rate = 0.86;
+      utterance.rate = {rate};
       window.speechSynthesis.speak(utterance);
     }});
     </script>
@@ -1254,7 +1254,7 @@ def render_life_situation_trainer(save_result=None):
     config = BANK[situation]
     subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
     level = st.selectbox("Уровень английского", ["A1","A2","B1","B2"], key="unified_level")
-    modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
+    modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Слушаю и записываю", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
     mode = st.radio("Режим тренировки", modes, horizontal=True, key="unified_mode")
     st.divider()
 
@@ -1339,7 +1339,18 @@ def render_life_situation_trainer(save_result=None):
             return
         q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
         study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
-        if mode == "Понимаю вопрос":
+        if mode == "Слушаю и записываю":
+            st.markdown("#### 🎧 Прослушай и запиши услышанное")
+            st.caption("Не смотри на английский текст. Сначала послушай фразу, затем запиши её по памяти.")
+            slow_col, normal_col = st.columns(2)
+            with slow_col:
+                _speak(q_en, "tts_listen_slow_" + state, "🐢 Медленно", rate=0.68)
+            with normal_col:
+                _speak(q_en, "tts_listen_normal_" + state, "▶️ Обычная скорость", rate=0.9)
+            st.caption("Можно прослушать несколько раз. Перевод и правильная запись появятся после проверки.")
+            expected = q_en
+            input_label = "Запиши услышанную английскую фразу"
+        elif mode == "Понимаю вопрос":
             st.markdown("#### Прочитай вопрос и переведи его")
             st.markdown(f"## {q_en}")
             _speak(q_en, "tts_question_understand")
@@ -1500,10 +1511,17 @@ def render_life_situation_trainer(save_result=None):
                 else:
                     st.warning("Напиши хотя бы короткий ответ.")
             elif feedback[0]:
-                st.success("Правильно!")
+                st.success("Правильно! Ты верно распознал фразу на слух.")
+                if mode == "Слушаю и записываю":
+                    st.markdown("**Ты услышал:** " + typed)
+                    st.markdown("**Правильная запись:** " + q_en)
+                    st.caption("Перевод: " + q_ru)
                 _speak(q_en, "tts_question_correct")
             else:
                 st.error("Пока есть ошибка. Правильный вариант: " + str(feedback[1]))
+                if mode == "Слушаю и записываю":
+                    st.caption("Перевод: " + q_ru)
+                    _speak(q_en, "tts_listen_reveal_" + state)
     else:
         st.markdown("#### Переведи самостоятельно")
         st.markdown(f"## {current['ru']}")
