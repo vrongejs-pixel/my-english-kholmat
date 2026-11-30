@@ -811,6 +811,62 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
 
 
 
+
+def _assess_pronunciation(audio_bytes, mime_type, target_text):
+    """Use Gemini audio understanding to estimate what was spoken; not a phonetic accent score."""
+    import base64
+    import json
+    import requests
+
+    api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
+    if not api_key or not audio_bytes:
+        return None
+    prompt = (
+        "You are a careful English pronunciation coach for a beginner. Listen to the "
+        "learner's audio and compare what you can hear with the target sentence. "
+        "Do not guess unclear words. Return JSON only with these keys: "
+        "transcript (string: what you actually hear, use [unclear] if needed), "
+        "match (boolean: the spoken words are substantially the target), "
+        "feedback_ru (string: short practical feedback in Russian), "
+        "difficult_words (string: up to three target words that may need practice), "
+        "confidence (string: high, medium, or low). "
+        "Do not claim to measure accent scientifically. If audio is unclear, say so "
+        "and set match to false.\nTarget sentence: " + target_text
+    )
+    try:
+        response = requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            json={
+                "contents": [{
+                    "parts": [
+                        {"text": prompt},
+                        {"inline_data": {
+                            "mime_type": mime_type or "audio/wav",
+                            "data": base64.b64encode(audio_bytes).decode("ascii"),
+                        }},
+                    ]
+                }],
+                "generationConfig": {
+                    "temperature": 0.1,
+                    "responseMimeType": "application/json",
+                },
+            },
+            timeout=60,
+        )
+        if response.status_code != 200:
+            return None
+        raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+        data = json.loads(raw)
+        if not isinstance(data.get("match"), bool):
+            return None
+        for field in ("transcript", "feedback_ru", "difficult_words", "confidence"):
+            if not isinstance(data.get(field), str):
+                return None
+        return data
+    except Exception:
+        return None
+
 def _assess_open_question(target_en, target_ru, learner_question, level):
     """Check whether the learner can ask a natural, situation-appropriate question."""
     import json
@@ -1254,7 +1310,7 @@ def render_life_situation_trainer(save_result=None):
     config = BANK[situation]
     subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
     level = st.selectbox("Уровень английского", ["A1","A2","B1","B2"], key="unified_level")
-    modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Слушаю и записываю", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
+    modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Слушаю и записываю", "Произношение", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
     mode = st.radio("Режим тренировки", modes, horizontal=True, key="unified_mode")
     st.divider()
 
@@ -1339,7 +1395,62 @@ def render_life_situation_trainer(save_result=None):
             return
         q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
         study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
-        if mode == "Слушаю и записываю":
+        if mode == "Произношение":
+            st.markdown("#### 🎙️ Произнеси фразу вслух")
+            st.markdown("### " + q_en)
+            st.caption(q_ru)
+            _speak(q_en, "tts_pronunciation_target_" + state, "🔊 Послушать образец", rate=0.82)
+            st.caption(
+                "Нажми на запись, произнеси предложение целиком и останови запись. "
+                "Система распознает услышанные слова и даст подсказки."
+            )
+            if hasattr(st, "audio_input"):
+                pronunciation_audio = st.audio_input("Записать произношение", key=state + "_pronunciation_audio")
+                if st.button("Проверить произношение", type="primary", key=state + "_pronunciation_check"):
+                    if pronunciation_audio is not None:
+                        pronunciation_result = _assess_pronunciation(
+                            pronunciation_audio.getvalue(),
+                            getattr(pronunciation_audio, "type", "audio/wav"),
+                            q_en,
+                        )
+                        st.session_state[state + "_pronunciation_result"] = pronunciation_result
+                        if pronunciation_result:
+                            with sqlite3.connect(DB_PATH) as conn:
+                                conn.execute(
+                                    "INSERT INTO situation_trainer_attempts "
+                                    "(situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) "
+                                    "VALUES (?,?,?,?,?,?,?,?)",
+                                    (
+                                        situation, subtopic, level, "Произношение",
+                                        q_en, q_en, pronunciation_result["transcript"],
+                                        int(pronunciation_result["match"]),
+                                    ),
+                                )
+                    else:
+                        st.session_state[state + "_pronunciation_result"] = None
+                        st.warning("Сначала запиши свою речь.")
+                pronunciation_result = st.session_state.get(state + "_pronunciation_result")
+                if pronunciation_result:
+                    (st.success if pronunciation_result["match"] else st.warning)(
+                        "Распознанная фраза близка к образцу."
+                        if pronunciation_result["match"]
+                        else "Распознанная фраза отличается от образца."
+                    )
+                    st.markdown("**Система услышала:** " + pronunciation_result["transcript"])
+                    st.caption(pronunciation_result["feedback_ru"])
+                    if pronunciation_result["difficult_words"].strip():
+                        st.caption("Слова для тренировки: " + pronunciation_result["difficult_words"])
+                    st.caption("Уверенность распознавания: " + pronunciation_result["confidence"])
+                    st.info(
+                        "Это ориентировочная проверка по распознанной речи, "
+                        "а не лабораторная оценка акцента или фонетики."
+                    )
+                elif pronunciation_result is None and state + "_pronunciation_result" in st.session_state:
+                    st.warning("Не удалось разобрать запись. Попробуй записать фразу ещё раз.")
+            else:
+                st.warning("Для записи речи нужна более новая версия Streamlit с поддержкой audio_input.")
+            return
+        elif mode == "Слушаю и записываю":
             st.markdown("#### 🎧 Прослушай и запиши услышанное")
             st.caption("Не смотри на английский текст. Сначала послушай фразу, затем запиши её по памяти.")
             slow_col, normal_col = st.columns(2)
