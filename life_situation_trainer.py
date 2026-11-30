@@ -235,6 +235,68 @@ BANK = {
     }
 }
 
+WORD_TRANSLATIONS = {
+    "i":"я", "you":"ты / вы", "he":"он", "she":"она", "we":"мы", "they":"они",
+    "my":"мой / моя / мои", "your":"твой / ваш", "his":"его", "her":"её", "our":"наш",
+    "am":"форма «быть» с I", "is":"форма «быть» с he / she / it", "are":"форма «быть» с you / we / they",
+    "a":"слово перед одним предметом; обычно отдельно не переводится", "an":"слово перед одним предметом; обычно отдельно не переводится",
+    "the":"слово перед конкретным предметом; часто отдельно не переводится",
+    "can":"могу / умею", "could":"мог бы / могли бы", "will":"буду; показатель будущего", "would":"бы; вежливая форма",
+    "do":"вспомогательное слово для вопросов и отрицаний", "does":"вспомогательное слово для вопросов с he / she / it",
+    "did":"вспомогательное слово для вопросов и отрицаний в прошлом", "not":"не", "to":"частица перед глаголом; также «к»", 
+    "in":"в", "at":"в / у", "on":"на", "for":"для", "from":"из / от", "with":"с", "and":"и", "or":"или",
+    "of":"из / о / принадлежность", "about":"о / об", "because":"потому что", "what":"что / какой", "where":"где / куда",
+    "when":"когда", "why":"почему", "who":"кто", "how":"как", "which":"который / какой",
+    "name":"имя", "old":"лет (в возрасте); старый", "years":"годы / лет", "year":"год", "live":"жить", "lives":"живёт",
+    "from":"из", "people":"люди / человек", "family":"семья", "have":"иметь; у меня есть", "has":"имеет / у него есть",
+    "children":"дети", "child":"ребёнок", "married":"женат / замужем", "eyes":"глаза", "eye":"глаз",
+    "colour":"цвет", "color":"цвет", "hair":"волосы", "black":"чёрный", "brown":"коричневый / карий",
+    "blue":"синий / голубой", "green":"зелёный", "grey":"серый", "gray":"серый", "hazel":"ореховый",
+    "head":"голова", "nose":"нос", "mouth":"рот", "hand":"рука / кисть", "hands":"руки / кисти",
+    "leg":"нога", "legs":"ноги", "feet":"ступни", "ears":"уши", "these":"эти", "are":"есть / являются",
+    "drive":"водить машину", "driving":"вождение", "car":"машина", "cook":"готовить", "cooking":"приготовление еды",
+    "use":"использовать / пользоваться", "computer":"компьютер", "make":"делать / создавать", "videos":"видео",
+    "speak":"говорить", "speaks":"говорит", "language":"язык", "languages":"языки", "work":"работать / работа",
+    "works":"работает", "job":"работа", "driver":"водитель", "teacher":"учитель", "builder":"строитель",
+    "free":"свободный", "time":"время", "like":"нравиться / любить", "reading":"чтение", "walking":"прогулка",
+    "watching":"просмотр", "films":"фильмы", "learning":"изучение / учёба", "want":"хотеть", "improve":"улучшать",
+    "english":"английский язык", "good":"хороший / хорошо", "person":"человек", "tall":"высокий", "short":"невысокий / короткий",
+    "average":"средний", "height":"рост", "there":"там; в конструкции there are — есть", "are":"форма «быть»",
+    "many":"много / сколько", "much":"много / сколько", "some":"немного / несколько", "very":"очень",
+    "please":"пожалуйста", "me":"меня / мне", "it":"это / его / её", "this":"это / этот", "that":"то / тот",
+    "myself":"сам / себя", "as":"в качестве / как", "a":"неопределённый артикль", "full-time":"полный рабочий день",
+    "part-time":"неполный рабочий день", "permanent":"постоянный", "looking":"ищу / ищущий", "look":"смотреть / искать",
+    "look for":"искать", "experience":"опыт", "salary":"зарплата", "start":"начинать", "tomorrow":"завтра",
+    "next":"следующий", "week":"неделя", "position":"должность", "available":"доступный / свободный",
+    "apply":"подавать заявку", "shift":"смена", "time":"время", "help":"помощь / помогать", "task":"задание",
+    "finished":"закончил", "show":"показывать", "tell":"говорить / рассказывать", "should":"следует / нужно",
+    "manager":"руководитель", "colleague":"коллега", "team":"команда", "eight":"восемь", "nine":"девять",
+    "seven":"семь", "today":"сегодня", "tonight":"сегодня вечером", "tomorrow":"завтра", "later":"позже",
+    "meet":"встречаться", "call":"звонить", "coffee":"кофе", "walk":"гулять / идти пешком", "park":"парк",
+    "sunny":"солнечный", "warm":"тёплый", "cloudy":"облачный", "bus":"автобус", "stop":"остановка",
+    "station":"станция / вокзал", "bank":"банк", "hospital":"больница", "left":"лево / налево", "right":"право / направо",
+    "straight":"прямо", "far":"далеко", "ticket":"билет", "airport":"аэропорт", "city":"город", "centre":"центр",
+    "center":"центр", "menu":"меню", "bill":"счёт", "food":"еда", "water":"вода", "tea":"чай",
+    "passport":"паспорт", "boarding":"посадка", "luggage":"багаж", "room":"комната / номер", "key":"ключ",
+    "breakfast":"завтрак", "doctor":"врач", "headache":"головная боль", "feel":"чувствовать себя", "well":"хорошо",
+    "problem":"проблема", "need":"нужно / нуждаться", "see":"видеть / обратиться к", "phone":"телефон",
+    "shirt":"рубашка", "shoes":"обувь", "bag":"сумка", "larger":"больше", "size":"размер", "return":"возвращать",
+    "item":"товар / предмет", "card":"карта", "pay":"платить", "account":"счёт", "money":"деньги",
+    "transfer":"переводить", "cash":"наличные", "machine":"аппарат", "apartment":"квартира", "rent":"аренда",
+    "bills":"счета / коммунальные платежи", "included":"включён", "house":"дом", "flat":"квартира"
+}
+
+def _current_sentence_vocabulary(sentence):
+    words = re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)?", sentence)
+    result = []
+    seen = set()
+    for word in words:
+        key = word.casefold()
+        if key not in seen:
+            seen.add(key)
+            result.append((word, WORD_TRANSLATIONS.get(key, "слово из этого предложения")))
+    return result
+
 def ensure_tables():
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute("""CREATE TABLE IF NOT EXISTS situation_trainer_attempts (
@@ -447,18 +509,12 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока есть ошибки. Правильный вариант: " + feedback[1])
             _speak(current["en"], "tts_translation")
 
-    with st.expander("📚 Открыть словарь по этой ситуации"):
-        entries = []
-        for _,_,_,options in config["items"]:
-            entries.extend(options)
-        seen = set()
-        for english,russian in entries:
-            if english not in seen:
-                seen.add(english)
-                st.markdown(f"**{english}** — {russian}")
-                _speak(english, "tts_vocab_"+str(len(seen)), "🔊 Прослушать")
-        if not seen:
-            st.info("Для этой подтемы пока используются готовые выражения. Их произношение доступно после проверки ответа.")
+    with st.expander("📚 Слова именно из этого предложения"):
+        vocabulary = _current_sentence_vocabulary(current["en"])
+        st.caption("Здесь только те английские слова, из которых составлено текущее задание. Посмотри перевод, закрой словарь и попробуй собрать фразу по памяти.")
+        for index, (english, russian) in enumerate(vocabulary, start=1):
+            st.markdown(f"**{english}** — {russian}")
+            _speak(english, "tts_current_vocab_"+str(index), "🔊 Прослушать слово")
     with st.expander("📖 Разбор грамматики простыми словами"):
         _grammar_explanation(current)
 
