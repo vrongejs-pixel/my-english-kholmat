@@ -923,6 +923,9 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
+        if level != "B1":
+            st.info("Проверенные вопросы для этой подтемы сейчас доступны на уровне B1. Для остальных уровней не подставляем более сложный вопрос.")
+            return
         qkey = state + "_question"
         if qkey not in st.session_state:
             st.session_state[qkey] = _make_sentence(situation, level, subtopic, question_only=True)
