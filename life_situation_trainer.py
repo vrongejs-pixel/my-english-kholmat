@@ -305,9 +305,24 @@ def ensure_tables():
             prompt TEXT NOT NULL, expected TEXT NOT NULL, user_answer TEXT NOT NULL,
             is_correct INTEGER NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS situation_trainer_notes (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, situation TEXT NOT NULL,
+            subtopic TEXT NOT NULL, level TEXT NOT NULL, mode TEXT NOT NULL,
+            prompt TEXT NOT NULL, expected TEXT NOT NULL, grammar TEXT DEFAULT '',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(situation, subtopic, level, mode, prompt, expected)
+        )""")
 
 def _make_sentence(situation, level):
-    template = random.choice(BANK[situation]["items"])
+    # Не показываем одно и то же задание снова, пока есть другие варианты.
+    history_key = f"_sentence_history_{situation}_{level}"
+    history = st.session_state.get(history_key, [])
+    template_pool = BANK[situation]["items"]
+    candidates = [item for item in template_pool if item[0] not in history]
+    if not candidates:
+        history = []
+        candidates = template_pool
+    template = random.choice(candidates)
     en_template, ru_template, grammar, options = template
     values = {}
     fields = re.findall(r"\{([a-z_]+)\}", en_template)
@@ -327,6 +342,8 @@ def _make_sentence(situation, level):
         extra = additions[level]
         en += extra[0]
         ru += extra[1]
+    history.append(en_template)
+    st.session_state[history_key] = history[-min(12, len(template_pool)):]
     return {"en":en, "ru":ru, "grammar":grammar}
 
 def _speak(text, key, label="🔊 Слушать"):
@@ -477,6 +494,8 @@ def render_life_situation_trainer(save_result=None):
     if state not in st.session_state:
         st.session_state[state] = _make_sentence(situation, level)
     current = st.session_state[state]
+    study_sentence = current
+    note_mode = mode
     st.markdown(f"### {situation} · {subtopic}")
     st.caption(f"Уровень {level} · {mode}")
 
@@ -530,6 +549,7 @@ def render_life_situation_trainer(save_result=None):
             if qkey not in st.session_state:
                 st.session_state[qkey] = random.choice(questions)
             q_en, q_ru, q_grammar, _ = st.session_state[qkey]
+            study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
             if mode == "Понимаю вопрос":
                 st.markdown("#### Прочитай вопрос и переведи его")
                 st.markdown(f"## {q_en}")
@@ -596,14 +616,61 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока есть ошибки. Правильный вариант: " + feedback[1])
             _speak(current["en"], "tts_translation")
 
-    with st.expander("📚 Слова именно из этого предложения"):
-        vocabulary = _current_sentence_vocabulary(current["en"])
+    with st.expander("📚 Слова именно из этого задания"):
+        vocabulary = _current_sentence_vocabulary(study_sentence["en"])
         st.caption("Здесь только те английские слова, из которых составлено текущее задание. Посмотри перевод, закрой словарь и попробуй собрать фразу по памяти.")
         for index, (english, russian) in enumerate(vocabulary, start=1):
             st.markdown(f"**{english}** — {russian}")
             _speak(english, "tts_current_vocab_"+str(index), "🔊 Прослушать слово")
     with st.expander("📖 Разбор грамматики простыми словами"):
-        _grammar_explanation(current)
+        _grammar_explanation(study_sentence)
+
+    # Личная заметка: сохраняем именно то предложение или вопрос, который сейчас изучается.
+    note_prompt = study_sentence["ru"]
+    note_expected = study_sentence["en"]
+    if mode == "Отвечаю своими словами":
+        note_prompt = q_en + " — " + q_ru
+        note_expected = "Ответь на английском своими словами: " + q_en
+    if st.button("⭐ Добавить это задание в заметки", key=state+"_save_note"):
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.execute("""INSERT OR IGNORE INTO situation_trainer_notes
+                (situation,subtopic,level,mode,prompt,expected,grammar)
+                VALUES (?,?,?,?,?,?,?)""",
+                (situation,subtopic,level,mode,note_prompt,note_expected,study_sentence.get("grammar","")))
+        st.success("Сохранено в твоих заметках!")
+
+    with st.expander("📝 Мои заметки — повторить сохранённые задания"):
+        with sqlite3.connect(DB_PATH) as conn:
+            saved_notes = conn.execute("""SELECT id,situation,subtopic,level,mode,prompt,expected,grammar
+                FROM situation_trainer_notes ORDER BY id DESC""").fetchall()
+        if not saved_notes:
+            st.info("Здесь пока пусто. Нажми «Добавить это задание в заметки», чтобы сохранить трудное или важное место.")
+        else:
+            note_labels = {
+                row[0]: f"{row[1]} · {row[2]} · {row[5][:65]}"
+                for row in saved_notes
+            }
+            chosen_note_id = st.selectbox("Выбери задание для повторения",
+                [row[0] for row in saved_notes],
+                format_func=lambda note_id: note_labels[note_id],
+                key=state+"_note_choice")
+            selected_note = next(row for row in saved_notes if row[0] == chosen_note_id)
+            st.caption(f"{selected_note[1]} · {selected_note[2]} · уровень {selected_note[3]}")
+            st.markdown(f"**Задание:** {selected_note[5]}")
+            repeat_answer = st.text_input("Вспомни английский вариант и напиши его здесь",
+                key=state+f"_note_answer_{chosen_note_id}")
+            if st.button("Проверить заметку", key=state+"_note_check"):
+                clean = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+                if clean(repeat_answer) == clean(selected_note[6]):
+                    st.success("Верно! Ты вспомнил предложение.")
+                else:
+                    st.error("Попробуй ещё раз. Правильный вариант: " + selected_note[6])
+                if selected_note[7]:
+                    st.caption("Подсказка по грамматике: " + selected_note[7])
+            if st.button("Удалить выбранную заметку", key=state+"_note_delete"):
+                with sqlite3.connect(DB_PATH) as conn:
+                    conn.execute("DELETE FROM situation_trainer_notes WHERE id=?", (chosen_note_id,))
+                st.rerun()
 
     if st.button("Следующее новое предложение →", type="primary", key=state+"_next"):
         st.session_state[state] = _make_sentence(situation, level)
