@@ -208,25 +208,25 @@ CURRICULUM = {
         ("Скажи, что сегодня холодно и ветрено.", "It's cold and windy today.", "It's — it is; windy — ветрено.", "It's cold and windy today?", "Скажи, что сегодня холодно и ветрено?", "It's — it is; windy — ветрено.")
     ],
     ("На прогулке", "Планы на прогулку", "A2"): [
-        ("Сформулируй прогуляться в парке после обеда.", "Let's go for a walk in the park after lunch.", "Let's — давай; go for a walk — пойти прогуляться.", "Let's go for a walk in the park after lunch?", "Предложи прогуляться в парке после обеда?", "Let's — давай; go for a walk — пойти прогуляться.")
+        ("Предложи прогуляться в парке после обеда и уточни, сколько времени у друга есть.", "Shall we go for a walk in the park after lunch? We could stay for about an hour if you have time.", "Shall we — предложение. Could — возможность. For about an hour — примерно на час. If you have time — если у тебя есть время.", "Which route would you prefer to take through the park?", "По какому маршруту ты предпочёл бы пройти через парк?", "Would prefer — предпочёл бы; route — маршрут."),
     ],
     ("Знакомство", "Первое знакомство", "A1"): [
         ("Поздоровайся и представься новому знакомому.", "Hi, I'm Kholmat. Nice to meet you.", "Nice to meet you — приятно познакомиться.", "Hi, I'm Kholmat?", "Поздоровайся и представься новому знакомому?", "Nice to meet you — приятно познакомиться.")
     ],
     ("Знакомство", "Работа и интересы", "A2"): [
-        ("Сформулируй, что делаешь видео и работаешь водителем такси.", "I make videos and work as a taxi driver.", "Make videos — делаю видео; work as — работать кем-либо.", "I make videos and work as a taxi driver?", "Скажи, что делаешь видео и работаешь водителем такси?", "Make videos — делаю видео; work as — работать кем-либо.")
+        ("Расскажи новому знакомому о своей работе и объясни, почему тебе нравится создавать видео.", "I work as a taxi driver, and I also create videos because I enjoy sharing interesting stories.", "Work as — работать кем-то. Also — также. Because вводит причину. Enjoy + -ing: enjoy sharing.", "What kind of videos do you usually make?", "Какие видео ты обычно создаёшь?", "What kind of — какого типа; usually указывает на привычное действие."),
     ],
     ("На стройке", "Безопасность", "A1"): [
         ("Скажи, что нужно надеть защитный шлем.", "I need to wear a hard hat.", "Need to — нужно; hard hat — защитная каска.", "I need to wear a hard hat?", "Скажи, что нужно надеть защитный шлем?", "Need to — нужно; hard hat — защитная каска.")
     ],
     ("На стройке", "Задания", "A2"): [
-        ("Сформулируй, какую часть стены нужно покрасить.", "Which part of the wall should I paint?", "Which part — какую часть; should I — мне следует.", "Which part of the wall should I paint?", "Спроси, какую часть стены нужно покрасить?", "Which part — какую часть; should I — мне следует.")
+        ("Уточни у прораба, какую часть стены нужно покрасить, и спроси, какой цвет использовать.", "Could you show me which section of the wall needs painting and tell me what colour I should use?", "Could you show me — вежливая просьба. Which section — какая часть. Needs painting — нуждается в покраске.", "Have you finished preparing the surface, or do you need more time?", "Ты закончил подготавливать поверхность или тебе нужно ещё время?", "Have you finished — Present Perfect; preparing — после finish используется -ing."),
     ],
     ("Покупка одежды", "Размер", "A1"): [
         ("Спроси, есть ли эта рубашка в большем размере.", "Do you have this shirt in a larger size?", "Do you have — есть ли у вас. Larger — сравнительная форма от large, «больше». In a larger size — в большем размере.", "What size do you need?", "Какой размер вам нужен?", "What size — какой размер; do you need — вам нужен.")
     ],
     ("Покупка одежды", "Примерка", "A2"): [
-        ("Сформулируй, где примерочная.", "Where is the fitting room?", "Fitting room — примерочная.", "Where is the fitting room?", "Спроси, где примерочная?", "Fitting room — примерочная.")
+        ("Спроси, где примерочная, и уточни, можно ли взять туда два размера.", "Could you tell me where the fitting rooms are? I'd like to try this jacket in two different sizes.", "Could you tell me — вежливая просьба. Fitting rooms — примерочные. Try on — примерить; sizes — размеры.", "Would you like to try it on before you decide?", "Хотите примерить это, прежде чем решите?", "Would you like to — вежливое предложение; before you decide — прежде чем решите."),
     ],
     ("На работе", "Разговор с начальником", "A1"): [
         ("Скажи начальнику, что хочешь уточнить сегодняшнее задание.", "I'd like to check what I should do first.", "I'd like to — вежливое «я хотел бы». What I should do — что мне следует сделать; в косвенном вопросе обычный порядок слов.", "What should I do first?", "Что мне сначала сделать?", "Should — следует/нужно; в вопросе ставится перед I.")
@@ -370,28 +370,28 @@ CURRICULUM = {
         ("Предложи прогуляться в парке после обеда.", "Let's go for a walk in the park after lunch.", "Let's — давай; go for a walk — пойти прогуляться.", "Let's go for a walk in the park after lunch?", "Предложи прогуляться в парке после обеда?", "Let's — давай; go for a walk — пойти прогуляться.")
     ],
     ("На прогулке", "Погода", "A2"): [
-        ("Сформулируй, что сегодня холодно и ветрено.", "It's cold and windy today.", "It's — it is; windy — ветрено.", "It's cold and windy today?", "Скажи, что сегодня холодно и ветрено?", "It's — it is; windy — ветрено.")
+        ("Опиши погоду и объясни, почему ты предпочитаешь гулять в такую погоду или оставаться дома.", "It's quite cold and windy today, so I'd rather take a short walk and then go somewhere warm.", "Quite — довольно. So вводит следствие. I'd rather — я бы предпочёл; после rather используется начальная форма глагола.", "Do you think the weather will improve later?", "Как думаешь, погода позже улучшится?", "Will improve — Future Simple для прогноза; later — позже."),
     ],
     ("На прогулке", "Парк и город", "A1"): [
         ("Спроси, где находится вход в парк.", "Where is the entrance to the park?", "Entrance — вход; to the park — в парк.", "Where is the entrance to the park?", "Спроси, где находится вход в парк?", "Entrance — вход; to the park — в парк.")
     ],
     ("На прогулке", "Парк и город", "A2"): [
-        ("Сформулируй, где находится вход в парк.", "Where is the entrance to the park?", "Entrance — вход; to the park — в парк.", "Where is the entrance to the park?", "Спроси, где находится вход в парк?", "Entrance — вход; to the park — в парк.")
+        ("Уточни, где вход в парк, и спроси, есть ли рядом удобная парковка.", "Could you tell me where the main entrance to the park is? Is there a car park nearby?", "Main entrance — главный вход. Косвенный вопрос: where the entrance is. Nearby — поблизости.", "Are you planning to walk around the lake as well?", "Ты также планируешь прогуляться вокруг озера?", "Are you planning — Present Continuous о планах; as well — тоже."),
     ],
     ("На прогулке", "Встреча", "A1"): [
         ("Скажи, что уже пришёл и ждёшь у главного входа.", "I'm here. I'm waiting by the main entrance.", "I'm waiting — я жду; by — возле; main entrance — главный вход.", "I'm here?", "Скажи, что уже пришёл и ждёшь у главного входа?", "I'm waiting — я жду; by — возле; main entrance — главный вход.")
     ],
     ("На прогулке", "Встреча", "A2"): [
-        ("Сформулируй, что уже пришёл и ждёшь у главного входа.", "I'm here. I'm waiting by the main entrance.", "I'm waiting — я жду; by — возле; main entrance — главный вход.", "I'm here?", "Скажи, что уже пришёл и ждёшь у главного входа?", "I'm waiting — я жду; by — возле; main entrance — главный вход.")
+        ("Напиши другу, что уже пришёл, ждёшь у главного входа и уточни, скоро ли он будет.", "I've arrived and I'm waiting by the main entrance. Let me know when you're getting close.", "I've arrived — Present Perfect, результат к настоящему моменту. By the entrance — у входа. Getting close — приближаться.", "Sorry, I'm running about ten minutes late. Can you wait?", "Извини, я опаздываю примерно на десять минут. Можешь подождать?", "Running late — опаздывать; about ten minutes — примерно на десять минут."),
     ],
     ("Знакомство", "Первое знакомство", "A2"): [
-        ("Сформулируй и представься новому знакомому.", "Hi, I'm Kholmat. Nice to meet you.", "Nice to meet you — приятно познакомиться.", "Hi, I'm Kholmat?", "Поздоровайся и представься новому знакомому?", "Nice to meet you — приятно познакомиться.")
+        ("Представься новому знакомому и добавь, чем занимаешься в свободное время.", "Hi, I'm Kholmat. It's nice to meet you. I make videos in my free time.", "It's nice to meet you — приятно познакомиться. In my free time — в свободное время.", "What brought you here, and what do you do?", "Что привело тебя сюда и чем ты занимаешься?", "What brought you here — что привело тебя сюда; what do you do — чем занимаешься."),
     ],
     ("Знакомство", "Имя и страна", "A1"): [
         ("Скажи своё имя и страну.", "My name is Kholmat, and I'm from Uzbekistan.", "My name is — меня зовут; I'm from — я из.", "My name is Kholmat, and I'm from Uzbekistan?", "Скажи своё имя и страну?", "My name is — меня зовут; I'm from — я из.")
     ],
     ("Знакомство", "Имя и страна", "A2"): [
-        ("Сформулируй своё имя и страну.", "My name is Kholmat, and I'm from Uzbekistan.", "My name is — меня зовут; I'm from — я из.", "My name is Kholmat, and I'm from Uzbekistan?", "Скажи своё имя и страну?", "My name is — меня зовут; I'm from — я из.")
+        ("Назови своё имя и страну, а затем спроси нового знакомого, откуда он приехал.", "My name is Kholmat, and I'm from Uzbekistan. Where are you originally from?", "Originally — изначально/родом. Where are you from — откуда ты родом.", "Have you lived here for a long time?", "Ты давно здесь живёшь?", "Have you lived — Present Perfect для периода, который продолжается до настоящего; for a long time — долго."),
     ],
     ("Знакомство", "Работа и интересы", "A1"): [
         ("Скажи, что делаешь видео и работаешь водителем такси.", "I make videos and work as a taxi driver.", "Make videos — делаю видео; work as — работать кем-либо.", "I make videos and work as a taxi driver?", "Скажи, что делаешь видео и работаешь водителем такси?", "Make videos — делаю видео; work as — работать кем-либо.")
@@ -400,7 +400,7 @@ CURRICULUM = {
         ("Вежливо спроси, откуда человек приехал.", "May I ask where you're from?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.", "May I ask where you're from?", "Вежливо спроси, откуда человек приехал?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.")
     ],
     ("Знакомство", "Вежливые вопросы", "A2"): [
-        ("Вежливо спроси, откуда человек приехал.", "May I ask where you're from?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.", "May I ask where you're from?", "Вежливо спроси, откуда человек приехал?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.")
+        ("Вежливо спроси, откуда человек приехал, и поинтересуйся, давно ли он здесь живёт.", "May I ask where you're from? Have you been living here long?", "May I ask — вежливое вступление. Have you been living — Present Perfect Continuous для продолжающегося периода.", "What do you like most about living here?", "Что тебе больше всего нравится в жизни здесь?", "What ... most — что больше всего; living here — жизнь здесь."),
     ],
     ("В аэропорту", "Регистрация", "A2"): [
         ("Обратись к сотруднику, скажи, что хочешь зарегистрироваться на рейс, и уточни, где оставить багаж.", "I'd like to check in for my flight to London. Could you tell me where to drop off my luggage?", "I'd like to — вежливая форма просьбы. Check in — зарегистрироваться. Drop off luggage — сдать багаж.", "Where are you flying today, and do you have any bags to check in?", "Куда вы сегодня летите и есть ли у вас багаж для регистрации?", "Where are you flying — вопрос о направлении; bags to check in — багаж, который нужно сдать."),
@@ -409,13 +409,13 @@ CURRICULUM = {
         ("Передай паспорт сотруднику.", "Here's my passport.", "Here's — вот; passport — паспорт.", "Here's my passport?", "Передай паспорт сотруднику?", "Here's — вот; passport — паспорт.")
     ],
     ("В аэропорту", "Паспортный контроль", "A2"): [
-        ("Сформулируй паспорт сотруднику.", "Here's my passport.", "Here's — вот; passport — паспорт.", "Here's my passport?", "Передай паспорт сотруднику?", "Here's — вот; passport — паспорт.")
+        ("Передай паспорт сотруднику и объясни, что приехал в гости на две недели.", "Here is my passport. I'm visiting for two weeks, and I'm staying with a friend.", "Here is — вот. I'm visiting — временная ситуация. For two weeks — на две недели.", "How long are you planning to stay in the country?", "Как долго вы планируете оставаться в стране?", "How long — как долго; are you planning — вопрос о планах."),
     ],
     ("В аэропорту", "Посадка", "A1"): [
         ("Спроси, началась ли посадка на твой рейс.", "Has boarding started for my flight?", "Has ... started — началось ли; boarding — посадка.", "Has boarding started for my flight?", "Спроси, началась ли посадка на твой рейс?", "Has ... started — началось ли; boarding — посадка.")
     ],
     ("В аэропорту", "Посадка", "A2"): [
-        ("Сформулируй, началась ли посадка на твой рейс.", "Has boarding started for my flight?", "Has ... started — началось ли; boarding — посадка.", "Has boarding started for my flight?", "Спроси, началась ли посадка на твой рейс?", "Has ... started — началось ли; boarding — посадка.")
+        ("Уточни, началась ли посадка на твой рейс, и спроси, через какой выход идти.", "Has boarding started for flight 204? Could you tell me which gate I should go to?", "Has boarding started — Present Perfect о событии к настоящему моменту. Which gate — какой выход. Should go to — куда следует идти.", "May I see your boarding pass, please?", "Можно посмотреть ваш посадочный талон?", "May I — вежливая просьба; boarding pass — посадочный талон."),
     ],
     ("В аэропорту", "Багаж", "A1"): [
         ("Спроси, где получить зарегистрированный багаж.", "Where can I collect my checked luggage?", "Collect — получить; checked luggage — зарегистрированный багаж.", "Where can I collect my checked luggage?", "Спроси, где получить зарегистрированный багаж?", "Collect — получить; checked luggage — зарегистрированный багаж.")
@@ -427,7 +427,7 @@ CURRICULUM = {
         ("Забронируй номер на две ночи.", "I'd like to book a room for two nights.", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.", "I'd like to book a room for two nights?", "Забронируй номер на две ночи?", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.")
     ],
     ("В гостинице", "Бронирование", "A2"): [
-        ("Сформулируй номер на две ночи.", "I'd like to book a room for two nights.", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.", "I'd like to book a room for two nights?", "Забронируй номер на две ночи?", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.")
+        ("Забронируй номер на две ночи и уточни, включён ли завтрак в стоимость.", "I'd like to book a double room for two nights. Could you confirm whether breakfast is included?", "Double room — двухместный номер. Confirm whether — подтвердить, включено ли. Косвенный вопрос с прямым порядком слов.", "Would you prefer a room with a view or a quieter room?", "Вы предпочли бы номер с видом или более тихий номер?", "Would prefer — предпочли бы; quieter — сравнительная степень от quiet."),
     ],
     ("В гостинице", "Услуги гостиницы", "A1"): [
         ("Спроси, есть ли в отеле бесплатный Wi-Fi.", "Is Wi-Fi free at the hotel?", "Is ... free — бесплатно ли.", "Is Wi-Fi free at the hotel?", "Спроси, есть ли в отеле бесплатный Wi-Fi?", "Is ... free — бесплатно ли.")
@@ -442,7 +442,7 @@ CURRICULUM = {
         ("Скажи, что вернёшься домой после работы.", "I'll be home after work.", "I'll be — I will be; after work — после работы.", "I'll be home after work?", "Скажи, что вернёшься домой после работы?", "I'll be — I will be; after work — после работы.")
     ],
     ("С семьёй", "Дома", "A2"): [
-        ("Сформулируй, что вернёшься домой после работы.", "I'll be home after work.", "I'll be — I will be; after work — после работы.", "I'll be home after work?", "Скажи, что вернёшься домой после работы?", "I'll be — I will be; after work — после работы.")
+        ("Сообщи семье, что вернёшься домой после работы, но можешь немного задержаться из-за пробок.", "I'll be home after work, although I might be a little late because of the traffic.", "Although — хотя. Might — возможно. Because of — из-за; после него существительное.", "What time do you think you'll get home?", "Как думаешь, во сколько ты будешь дома?", "Do you think you'll — вопрос о предположении; get home — добраться домой."),
     ],
     ("С семьёй", "С детьми", "A1"): [
         ("Скажи ребёнку, что пора делать домашнее задание.", "It's time to do your homework.", "It's time to — пора; homework — домашнее задание.", "It's time to do your homework?", "Скажи ребёнку, что пора делать домашнее задание?", "It's time to — пора; homework — домашнее задание.")
@@ -502,7 +502,7 @@ CURRICULUM = {
         ("Спроси, какую часть стены нужно покрасить.", "Which part of the wall should I paint?", "Which part — какую часть; should I — мне следует.", "Which part of the wall should I paint?", "Спроси, какую часть стены нужно покрасить?", "Which part — какую часть; should I — мне следует.")
     ],
     ("На стройке", "Безопасность", "A2"): [
-        ("Сформулируй, что нужно надеть защитный шлем.", "I need to wear a hard hat.", "Need to — нужно; hard hat — защитная каска.", "I need to wear a hard hat?", "Скажи, что нужно надеть защитный шлем?", "Need to — нужно; hard hat — защитная каска.")
+        ("Объясни коллеге, что перед началом работы нужно надеть каску и другую защиту.", "Before we start work, we need to put on our hard hats and safety equipment.", "Before — до того как. Need to — нужно. Put on — надеть. Safety equipment — защитное оборудование.", "Have you checked that everyone is wearing the required safety gear?", "Ты проверил, что все надели необходимые средства защиты?", "Have you checked — Present Perfect; everyone is wearing — все сейчас носят; safety gear — средства защиты."),
     ],
     ("На стройке", "Общение с бригадой", "A1"): [
         ("Поздоровайся с бригадой и спроси, с чего начать.", "Morning, everyone. What should I start with?", "Everyone — все; what should I — что мне следует.", "Morning, everyone?", "Поздоровайся с бригадой и спроси, с чего начать?", "Everyone — все; what should I — что мне следует.")
