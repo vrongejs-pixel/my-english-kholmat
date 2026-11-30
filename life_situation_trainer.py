@@ -809,6 +809,7 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
             "en": question_en if question_only else model_en,
             "ru": question_ru if question_only else prompt_ru,
             "grammar": question_note if question_only else grammar,
+            "_lesson": lesson,
         }
 
     if level == "B1":
@@ -1207,7 +1208,7 @@ def render_life_situation_trainer(save_result=None):
     with st.expander("⭐ Мои предложения — избранное", expanded=False):
         _render_personal_sentence_favorites()
 
-    state = f"unified_{situation}_{subtopic}_{level}"
+    state = f"unified_v2_{situation}_{subtopic}_{level}"  # reset stale low-quality exercises from old sessions
     if state not in st.session_state:
         st.session_state[state] = _make_sentence(situation, level, subtopic)
     current = st.session_state[state]
@@ -1220,7 +1221,7 @@ def render_life_situation_trainer(save_result=None):
     st.markdown(f"### {situation} · {subtopic}")
     st.caption(f"Уровень {level} · {mode}")
     if level in ("A1", "A2"):
-        dialogue = get_dialogue(situation, subtopic, level)
+        dialogue = get_dialogue(situation, subtopic, level, lesson=current.get("_lesson"))
         if dialogue:
             with st.expander("🗣️ Мини-диалог этой ситуации", expanded=False):
                 for turn in dialogue:
