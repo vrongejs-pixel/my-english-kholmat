@@ -123,8 +123,8 @@ This section records implemented coverage; it is not a claim that the full A1–
 
 ### Current coverage snapshot
 
-The initial A1/A2 bank has 72 lesson records across 21 situations (36 A1 and 36 A2 keyed records). This is initial sample coverage, not complete coverage of every one of the 95 subtopics. Missing keys must show a preparation message rather than unrelated content.
+The A1/A2 bank now has 190 keyed lesson records: one A1 and one A2 entry for each of the 95 subtopics across 21 situations. Each entry has a task, model answer, grammar note, conversational question, Russian translation and question note. This is complete structural coverage, but one example per level and subtopic is a first curriculum pass; deeper lesson sequences and additional varied practice still need to be authored.
 
 ### Validation
 
-The repository includes automated structural tests and a GitHub Actions workflow for Python compilation and curriculum checks. A passing workflow is required before describing the code as validated. The Streamlit UI must also be smoke-tested in its deployed environment.
+The repository includes automated structural tests for all 190 A1/A2 keys, dialogue retrieval, and Python compilation through GitHub Actions. A passing workflow is required before describing the code as validated. The Streamlit UI must also be smoke-tested in its deployed environment.
