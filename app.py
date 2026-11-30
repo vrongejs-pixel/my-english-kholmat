@@ -130,9 +130,19 @@ st.markdown("""
 [data-testid="stSidebar"] { background:linear-gradient(180deg,#10294f 0%,#173b75 100%); }
 [data-testid="stSidebar"] * { color:#f4f8ff !important; }
 [data-testid="stSidebar"] [data-testid="stRadio"] label { padding:.35rem .55rem; border-radius:.55rem; }
-.stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stWidgetLabel"] { color:#243247; }
-.stApp h1 { color:#15345f !important; letter-spacing:-.04em; font-weight:800; }
-.stApp h2, .stApp h3, .stApp h4 { color:#183b68 !important; font-weight:750; }
+.stApp, .stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stWidgetLabel"] { color:#243247 !important; }
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp [data-testid="stMarkdownContainer"] h1, .stApp [data-testid="stMarkdownContainer"] h2, .stApp [data-testid="stMarkdownContainer"] h3 { color:#183b68 !important; font-weight:750; }
+.stApp h1 { letter-spacing:-.04em; font-weight:800; }
+.stApp [data-testid="stAlert"] p { color:inherit !important; }
+.stApp [class*="st-key-nav_home"] button { background:#dceaff !important; border-color:#bcd5ff !important; color:#17427d !important; }
+.stApp [class*="st-key-nav_cards"] button { background:#e1f5e9 !important; border-color:#b8e5c8 !important; color:#17643b !important; }
+.stApp [class*="st-key-nav_catalog"] button { background:#dff4f7 !important; border-color:#b6e5eb !important; color:#155d69 !important; }
+.stApp [class*="st-key-nav_decks"] button { background:#fff0dc !important; border-color:#f5d6a8 !important; color:#80500f !important; }
+.stApp [class*="st-key-nav_test"] button { background:#ffe7e8 !important; border-color:#f5c4c7 !important; color:#8d3038 !important; }
+.stApp [class*="st-key-nav_grammar"] button { background:#eee7ff !important; border-color:#d6c7ff !important; color:#553a91 !important; }
+.stApp [class*="st-key-nav_life"] button { background:#e1f4ed !important; border-color:#b9e5d4 !important; color:#17644c !important; }
+.stApp [class*="st-key-nav_builder"] button { background:#e5edff !important; border-color:#c3d3ff !important; color:#244e9a !important; }
+.stApp [class*="st-key-nav_progress"] button { background:#fff0f6 !important; border-color:#f4c9dd !important; color:#873b64 !important; }
 .block-container { max-width:1240px; padding-top:1.5rem; padding-bottom:3rem; }
 div[data-testid="stMetric"] { background:#fff; border:1px solid #e4eaf3; border-radius:16px; padding:16px; box-shadow:0 3px 14px rgba(22,48,87,.05); }
 .stButton > button { border-radius:11px; min-height:2.65rem; font-weight:650; border:1px solid #d8e2f0; }
@@ -527,19 +537,33 @@ if st.session_state.get("nav_choice") != st.session_state.section:
 if st.session_state.get("nav_mobile") != st.session_state.section:
     st.session_state.nav_mobile = st.session_state.section
 
-# На телефоне боковое меню Streamlit скрывается, поэтому даём отдельный
-# видимый список разделов прямо в основной части страницы.
-st.selectbox("📱 Перейти в раздел", sections, key="nav_mobile", on_change=navigate_mobile)
+# Цветная навигация: удобные крупные кнопки для смартфона.
 st.sidebar.radio("Разделы", sections, key="nav_choice", on_change=navigate, index=sections.index(st.session_state.section))
+nav_items = [
+    ("🏠 Главная","Главная","nav_home"),
+    ("📚 Карточки слов","Карточки слов","nav_cards"),
+    ("📖 Словарь","Словарный каталог","nav_catalog"),
+    ("🎨 Мои сборники","Мои сборники","nav_decks"),
+    ("✍️ Проверка слов","Проверка слов","nav_test"),
+    ("🧩 Грамматика","Грамматика","nav_grammar"),
+    ("💬 Жизненные ситуации","Жизненные ситуации","nav_life"),
+    ("🔤 Конструктор","Конструктор заданий","nav_builder"),
+    ("🏆 Мой прогресс","Мой прогресс","nav_progress"),
+]
+st.markdown("#### 📱 Учебные разделы")
+nav_cols = st.columns(2)
+for i, (label, target, key) in enumerate(nav_items):
+    with nav_cols[i % 2]:
+        st.button(label, key=key, use_container_width=True,
+                  type="primary" if st.session_state.section == target else "secondary",
+                  on_click=lambda destination=target: setattr(st.session_state, "section", destination))
 section = st.session_state.section
 
 if section == "Главная":
     st.subheader("Твой учебный маршрут")
     st.write("Проходи обучение по порядку: слова → письменная проверка → грамматика → практика реальных разговоров.")
-    cols=st.columns(4)
-    for c,t in zip(cols,["Карточки слов","Грамматика","Жизненные ситуации","Конструктор заданий"]):
-        c.markdown("#### "+t)
-    st.button("Начать с карточек", type="primary", on_click=lambda: setattr(st.session_state,"section","Карточки слов"))
+    st.button("🚀 Начать обучение с карточек", type="primary", use_container_width=True,
+              on_click=lambda: setattr(st.session_state,"section","Карточки слов"))
     st.info("Твои результаты и собственные материалы будут сохраняться в базе приложения. На бесплатном Streamlit Cloud локальная база может сбрасываться при пересоздании приложения; для надёжного хранения подключим облачную базу отдельно.")
 
 elif section == "Карточки слов":
