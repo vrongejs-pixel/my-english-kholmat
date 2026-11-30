@@ -23,7 +23,7 @@ CURRICULUM = {
         ("Скажи, какого цвета у тебя глаза.", "I have brown eyes.", "I have — у меня есть. Brown стоит перед eyes, потому что в английском признак обычно ставится перед предметом.", "What colour are your eyes?", "Какого цвета у тебя глаза?", "What colour — какого цвета; are — форма be для множественного числа eyes.")
     ],
     ("О себе", "Части тела", "A1"): [
-        ("Скажи, что у тебя две руки.", "I have two hands.", "I have — у меня есть; two — два. Для двух и более предметов используем множественное число: hand → hands.", "How many hands do you have?", "Сколько у тебя рук?", "How many — сколько (для предметов, которые можно посчитать); do you have — у тебя есть.")
+        ("Скажи, что после долгой поездки у тебя устают руки.", "My hands get tired after a long drive.", "My hands — мои руки. Get tired означает «уставать». After показывает, после какого действия это происходит.", "Do your hands get tired after driving?", "У тебя устают руки после вождения?", "Do помогает задать вопрос в Present Simple; после do используем get, а не gets.")
     ],
     ("О себе", "Навыки и умения", "A1"): [
         ("Скажи, что ты умеешь водить машину.", "I can drive a car.", "Can означает «могу/умею». После can глагол всегда остаётся в простой форме: can drive, не can drives.", "Can you drive a car?", "Ты умеешь водить машину?", "Can ставится в начало вопроса; после you идёт drive.")
@@ -59,7 +59,7 @@ CURRICULUM = {
         ("Скажи, что ты похож на одного из родителей.", "I look a bit like my father, especially around the eyes.", "Look like означает «быть похожим». A bit — немного; especially — особенно.", "Who do you look like in your family?", "На кого ты похож в семье?", "Who — на кого; do помогает задать вопрос; look like — быть похожим.")
     ],
     ("О себе", "Части тела", "A2"): [
-        ("Расскажи, что ты стараешься поддерживать себя в хорошей форме.", "I try to keep fit by walking regularly.", "Try to + глагол — стараться что-то делать. By + действие с -ing объясняет, каким способом.", "What do you do to stay healthy?", "Что ты делаешь, чтобы оставаться здоровым?", "To stay показывает цель: чтобы оставаться.")
+        ("Объясни, почему ты делаешь короткие перерывы во время долгой поездки.", "I take short breaks during long drives because sitting for hours makes me tired.", "Take a break — делать перерыв. Because вводит причину. Makes me tired — заставляет меня уставать.", "How often do you take a break when you drive?", "Как часто ты делаешь перерыв, когда водишь машину?", "How often спрашивает о частоте; when вводит ситуацию, в которой происходит действие.")
     ],
     ("О себе", "Навыки и умения", "A2"): [
         ("Скажи, что ты умеешь создавать видео и пользоваться компьютером.", "I can create videos and use a computer confidently.", "Can относится к обоим действиям: can create and use. Confidently — уверенно.", "Which skills would you like to improve?", "Какие навыки ты хотел бы улучшить?", "Would like to — хотел бы; после to ставим глагол.")
@@ -587,11 +587,18 @@ CURRICULUM = {
 
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
+    # Reject generic filler: exercises must teach a useful, situation-specific phrase.
+    pool = [
+        lesson for lesson in pool
+        if "I have a question about" not in lesson[1]
+        and "Could you tell me a little more about" not in lesson[1]
+    ]
     return random.choice(pool) if pool else None
 
-def get_dialogue(situation, subtopic, level):
-    """Return a short, strictly lesson-matched two-turn role-play."""
-    lesson = get_lesson(situation, subtopic, level)
+def get_dialogue(situation, subtopic, level, lesson=None):
+    """Build the dialogue from the exact lesson currently shown in the exercise."""
+    if lesson is None:
+        lesson = get_lesson(situation, subtopic, level)
     if not lesson:
         return None
     prompt_ru, model_en, grammar, question_en, question_ru, question_note = lesson
