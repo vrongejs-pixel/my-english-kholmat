@@ -768,7 +768,11 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
         "model wording. Be forgiving of minor errors if meaning is clear, but identify "
         "important grammar or vocabulary errors. Return JSON only with keys: "
         "understood (boolean), corrected (string), explanation_ru (string), "
-        "reply_tip_ru (string). Use simple Russian. Do not invent what the learner meant.\n"
+        "reply_tip_ru (string), follow_up_question_en (string), and "
+        "follow_up_question_ru (string). Use simple Russian. Do not invent what the "
+        "learner meant. Create one short, natural follow-up question that continues "
+        "the same real-life conversation at the learner's CEFR level. The follow-up "
+        "must relate to the learner's actual answer, not introduce unrelated facts.\n"
         f"CEFR level: {level}\nQuestion: {question_en}\nQuestion meaning: {question_ru}\n"
         f"Learner answer: {answer_en}"
     )
@@ -786,9 +790,14 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
         data = json.loads(raw)
         if not isinstance(data.get("understood"), bool):
             return None
-        for field in ("corrected", "explanation_ru", "reply_tip_ru"):
+        for field in (
+            "corrected", "explanation_ru", "reply_tip_ru",
+            "follow_up_question_en", "follow_up_question_ru",
+        ):
             if not isinstance(data.get(field), str):
                 return None
+        if not data["follow_up_question_en"].strip() or not data["follow_up_question_ru"].strip():
+            return None
         return data
     except Exception:
         return None
@@ -1343,6 +1352,56 @@ def render_life_situation_trainer(save_result=None):
                         st.markdown("**Более естественный вариант:** " + assessment["corrected"])
                         st.caption(assessment["explanation_ru"])
                         st.caption(assessment["reply_tip_ru"])
+                        st.divider()
+                        st.markdown("**🗣️ Продолжим разговор**")
+                        follow_up_en = assessment["follow_up_question_en"]
+                        follow_up_ru = assessment["follow_up_question_ru"]
+                        st.markdown("### " + follow_up_en)
+                        st.caption(follow_up_ru)
+                        _speak(follow_up_en, "tts_follow_up_" + state)
+                        follow_up_key = state + "_follow_up_input"
+                        follow_up_answer = st.text_input(
+                            "Ответь на следующий вопрос по-английски",
+                            key=follow_up_key,
+                        )
+                        if st.button("Проверить ответ в диалоге", key=state + "_follow_up_check"):
+                            follow_up_assessment = (
+                                _assess_open_answer(
+                                    follow_up_en, follow_up_ru, follow_up_answer, level
+                                )
+                                if follow_up_answer.strip() else None
+                            )
+                            st.session_state[state + "_follow_up_assessment"] = follow_up_assessment
+                            if follow_up_assessment:
+                                with sqlite3.connect(DB_PATH) as conn:
+                                    conn.execute(
+                                        "INSERT INTO situation_trainer_attempts "
+                                        "(situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) "
+                                        "VALUES (?,?,?,?,?,?,?,?)",
+                                        (
+                                            situation, subtopic, level, "Продолжение диалога",
+                                            follow_up_en, follow_up_assessment["corrected"],
+                                            follow_up_answer,
+                                            int(follow_up_assessment["understood"]),
+                                        ),
+                                    )
+                        follow_up_result = st.session_state.get(state + "_follow_up_assessment")
+                        if follow_up_result is not None:
+                            if follow_up_result:
+                                (st.success if follow_up_result["understood"] else st.warning)(
+                                    "Ответ подходит по смыслу." if follow_up_result["understood"]
+                                    else "Попробуй улучшить ответ."
+                                )
+                                st.markdown(
+                                    "**Более естественный вариант:** "
+                                    + follow_up_result["corrected"]
+                                )
+                                st.caption(follow_up_result["explanation_ru"])
+                            else:
+                                st.warning(
+                                    "Проверка продолжения сейчас недоступна. "
+                                    "Попробуй ещё раз позже."
+                                )
                     else:
                         st.warning("Проверка смысла сейчас недоступна. Ответ не оценён; попробуй ещё раз позже.")
                 else:
