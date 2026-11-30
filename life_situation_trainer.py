@@ -306,7 +306,8 @@ def render_life_situation_trainer(save_result=None):
     config = BANK[situation]
     subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
     level = st.selectbox("Уровень английского", ["A1","A2","B1","B2"], key="unified_level")
-    mode = st.radio("Режим тренировки", ["Собираю предложение из слов","Перевожу самостоятельно"], horizontal=True, key="unified_mode")
+    modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
+    mode = st.radio("Режим тренировки", modes, horizontal=True, key="unified_mode")
     st.divider()
 
     state = f"unified_{situation}_{subtopic}_{level}"
@@ -357,6 +358,62 @@ def render_life_situation_trainer(save_result=None):
             if feedback[0]: st.success("Правильно! Ты собрал предложение.")
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
+    elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
+        questions = [item for item in config["items"] if item[0].strip().endswith("?")]
+        if not questions:
+            st.info("В этой ситуации пока нет готовых вопросов. Выбери другой режим или ситуацию.")
+        else:
+            qkey = state + "_question"
+            if qkey not in st.session_state:
+                st.session_state[qkey] = random.choice(questions)
+            q_en, q_ru, q_grammar, _ = st.session_state[qkey]
+            if mode == "Понимаю вопрос":
+                st.markdown("#### Прочитай вопрос и переведи его")
+                st.markdown(f"## {q_en}")
+                _speak(q_en, "tts_question_understand")
+                st.caption("Напиши значение этого вопроса по-русски.")
+                expected = q_ru
+                input_label = "Перевод вопроса"
+            elif mode == "Сам задаю вопрос":
+                st.markdown("#### Составь вопрос на английском")
+                st.markdown(f"## {q_ru}")
+                st.caption("Напиши вопрос по-английски.")
+                expected = q_en
+                input_label = "Твой английский вопрос"
+            else:
+                st.markdown("#### Ответь собеседнику")
+                st.markdown(f"## {q_en}")
+                st.caption(q_ru)
+                _speak(q_en, "tts_question_to_answer")
+                st.write("Напиши свой ответ на английском. Можно ответить по-своему.")
+                expected = None
+                input_label = "Твой ответ на английском"
+            typed = st.text_input(input_label, key=state+"_question_input")
+            if st.button("Проверить", type="primary", key=state+"_question_check"):
+                if mode == "Отвечаю своими словами":
+                    ok = bool(typed.strip())
+                else:
+                    norm = lambda value: " ".join(re.findall(r"[a-zа-яё0-9]+", value.casefold()))
+                    ok = bool(typed.strip()) and norm(typed) == norm(expected)
+                st.session_state[state+"_question_feedback"] = (ok, expected)
+                if save_result and typed.strip():
+                    save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
+                with sqlite3.connect(DB_PATH) as conn:
+                    conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                        (situation,subtopic,level,mode,q_en,expected or "Свободный ответ",typed,int(ok)))
+            feedback = st.session_state.get(state+"_question_feedback")
+            if feedback:
+                if mode == "Отвечаю своими словами":
+                    if feedback[0]:
+                        st.success("Ответ записан. Старайся отвечать полной фразой.")
+                        _speak(typed, "tts_user_answer")
+                    else:
+                        st.warning("Напиши хотя бы короткий ответ.")
+                elif feedback[0]:
+                    st.success("Правильно!")
+                    _speak(q_en, "tts_question_correct")
+                else:
+                    st.error("Пока есть ошибка. Правильный вариант: " + str(feedback[1]))
     else:
         st.markdown("#### Переведи самостоятельно")
         st.markdown(f"## {current['ru']}")
@@ -393,7 +450,7 @@ def render_life_situation_trainer(save_result=None):
 
     if st.button("Следующее новое предложение →", type="primary", key=state+"_next"):
         st.session_state[state] = _make_sentence(situation, level)
-        for suffix in ["_order","_picked","_feedback","_typed_feedback","_typed"]:
+        for suffix in ["_order","_picked","_feedback","_typed_feedback","_typed","_question","_question_input","_question_feedback"]:
             st.session_state.pop(state+suffix, None)
         st.rerun()
 
