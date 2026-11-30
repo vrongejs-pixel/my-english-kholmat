@@ -280,19 +280,19 @@ CURRICULUM = {
         ("Спроси, где найти нужный товар.", "Excuse me, where can I find the rice?", "Excuse me — вежливое обращение. Where can I find — где я могу найти.", "Excuse me, where can I find the rice?", "Спроси, где найти нужный товар?", "Excuse me — вежливое обращение. Where can I find — где я могу найти.")
     ],
     ("В магазине", "Поиск товара", "A2"): [
-        ("Сформулируй, где найти нужный товар.", "Excuse me, where can I find the rice?", "Excuse me — вежливое обращение. Where can I find — где я могу найти.", "Excuse me, where can I find the rice?", "Спроси, где найти нужный товар?", "Excuse me — вежливое обращение. Where can I find — где я могу найти.")
+        ("Спроси, где найти рис, и уточни, в каком отделе находятся крупы.", "Excuse me, could you tell me where I can find the rice? Is it in the rice and pasta aisle?", "Could you tell me — вежливая просьба. Where I can find — косвенный вопрос. Aisle — проход/ряд в магазине.", "Are you looking for anything else while you're here?", "Вы ищете что-нибудь ещё, пока вы здесь?", "Are you looking for — Present Continuous для действия сейчас; anything else — что-нибудь ещё."),
     ],
     ("В магазине", "Размер и цвет", "A1"): [
         ("Спроси, есть ли эта вещь другого цвета.", "Do you have this in blue?", "Do you have — есть ли у вас; in blue — синего цвета.", "Do you have this in blue?", "Спроси, есть ли эта вещь другого цвета?", "Do you have — есть ли у вас; in blue — синего цвета.")
     ],
     ("В магазине", "Размер и цвет", "A2"): [
-        ("Сформулируй, есть ли эта вещь другого цвета.", "Do you have this in blue?", "Do you have — есть ли у вас; in blue — синего цвета.", "Do you have this in blue?", "Спроси, есть ли эта вещь другого цвета?", "Do you have — есть ли у вас; in blue — синего цвета.")
+        ("Уточни, есть ли эта вещь в синем цвете, и спроси, можно ли посмотреть другие варианты.", "Do you have this in blue? If not, could I see which other colours are available?", "If not — если нет. Could I see — вежливая просьба. Available — доступные в наличии.", "Would you like to try a different colour?", "Хотите примерить вещь другого цвета?", "Would you like to — вежливое предложение; try — попробовать/примерить."),
     ],
     ("В магазине", "Возврат товара", "A1"): [
         ("Скажи, что хочешь вернуть товар, потому что он не работает.", "I'd like to return this because it doesn't work.", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.", "I'd like to return this because it doesn't work?", "Скажи, что хочешь вернуть товар, потому что он не работает?", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.")
     ],
     ("В магазине", "Возврат товара", "A2"): [
-        ("Сформулируй, что хочешь вернуть товар, потому что он не работает.", "I'd like to return this because it doesn't work.", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.", "I'd like to return this because it doesn't work?", "Скажи, что хочешь вернуть товар, потому что он не работает?", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.")
+        ("Объясни продавцу, что хочешь вернуть товар, потому что он не работает, и уточни, нужен ли чек.", "I'd like to return this item because it doesn't work. Do you need to see the receipt?", "Return an item — вернуть товар. Because вводит причину. Receipt — чек. Do you need — вопрос о необходимости.", "Could you show me what is wrong with the item?", "Не могли бы вы показать, что именно не так с товаром?", "What is wrong with — что не так с; could you — вежливая просьба."),
     ],
     ("На улице", "Как найти дорогу", "A2"): [
         ("Спроси прохожего, как пройти к ближайшей автобусной остановке, и уточни, далеко ли она.", "Could you tell me how to get to the nearest bus stop? Is it within walking distance?", "Could you tell me — вежливая просьба. How to get to — как добраться до. Within walking distance — в пешей доступности.", "Is there a bus stop near here, or do I need to walk further?", "Здесь поблизости есть автобусная остановка или мне нужно пройти дальше?", "Is there — есть ли; near here — поблизости; do I need to — нужно ли мне. Вопрос уточняет маршрут."),
@@ -301,7 +301,7 @@ CURRICULUM = {
         ("Вежливо попроси прохожего помочь найти адрес.", "Excuse me, could you help me find this address?", "Excuse me — извините; could you help me — не могли бы вы помочь.", "Excuse me, could you help me find this address?", "Вежливо попроси прохожего помочь найти адрес?", "Excuse me — извините; could you help me — не могли бы вы помочь.")
     ],
     ("На улице", "Вопрос прохожему", "A2"): [
-        ("Вежливо попроси прохожего помочь найти адрес.", "Excuse me, could you help me find this address?", "Excuse me — извините; could you help me — не могли бы вы помочь.", "Excuse me, could you help me find this address?", "Вежливо попроси прохожего помочь найти адрес?", "Excuse me — извините; could you help me — не могли бы вы помочь.")
+        ("Попроси прохожего помочь найти адрес и уточни, правильно ли ты идёшь.", "Could you help me find this address? Am I walking in the right direction?", "Could you help me — вежливая просьба. In the right direction — в правильном направлении.", "Do you have the address written down?", "У вас адрес записан?", "Do you have — вопрос о наличии; written down — записанный."),
     ],
     ("На улице", "Ориентиры", "A1"): [
         ("Спроси, находится ли банк рядом с супермаркетом.", "Is the bank near the supermarket?", "Is ... near — находится ли рядом.", "Is the bank near the supermarket?", "Спроси, находится ли банк рядом с супермаркетом?", "Is ... near — находится ли рядом.")
@@ -310,7 +310,7 @@ CURRICULUM = {
         ("Попроси вызвать помощь.", "Please, could you call for help?", "Could you — вежливая просьба; call for help — вызвать помощь.", "Please, could you call for help?", "Попроси вызвать помощь?", "Could you — вежливая просьба; call for help — вызвать помощь.")
     ],
     ("На улице", "Помощь на улице", "A2"): [
-        ("Сформулируй вызвать помощь.", "Please, could you call for help?", "Could you — вежливая просьба; call for help — вызвать помощь.", "Please, could you call for help?", "Попроси вызвать помощь?", "Could you — вежливая просьба; call for help — вызвать помощь.")
+        ("Попроси прохожего вызвать помощь и объясни, что человеку рядом стало плохо.", "Could you call for help, please? Someone nearby isn't feeling well.", "Call for help — вызвать помощь. Someone nearby — кто-то поблизости. Isn't feeling well — плохо себя чувствует.", "Is anyone hurt, or do you need an ambulance?", "Кто-нибудь пострадал или вам нужна скорая помощь?", "Is anyone hurt — вопрос о состоянии; do you need — вопрос о необходимости."),
     ],
     ("На транспорте", "Автобус и остановка", "A2"): [
         ("Уточни у водителя, останавливается ли автобус возле центра города, и сколько ехать.", "Does this bus stop near the city centre? How long does it usually take to get there?", "Does this bus stop — вопрос в Present Simple. How long does it take — сколько времени занимает. Usually — обычно.", "Would you mind telling me when I should get off for the city centre?", "Не могли бы вы сказать, когда мне выходить, чтобы попасть в центр города?", "Would you mind telling me — очень вежливая просьба; get off — выходить из транспорта."),
@@ -319,7 +319,7 @@ CURRICULUM = {
         ("Попроси билет до центра города.", "A ticket to the city centre, please.", "A ticket to — билет до; please — пожалуйста.", "A ticket to the city centre, please?", "Попроси билет до центра города?", "A ticket to — билет до; please — пожалуйста.")
     ],
     ("На транспорте", "Покупка билета", "A2"): [
-        ("Сформулируй билет до центра города.", "A ticket to the city centre, please.", "A ticket to — билет до; please — пожалуйста.", "A ticket to the city centre, please?", "Попроси билет до центра города?", "A ticket to — билет до; please — пожалуйста.")
+        ("Купи билет до центра города и уточни, нужно ли делать пересадку.", "Could I have a ticket to the city centre, please? Do I need to change buses?", "Could I have — вежливая просьба. Change buses — пересесть на другой автобус.", "Would you like a single or a return ticket?", "Вам билет в одну сторону или туда и обратно?", "Would you like — вежливый вопрос о выборе; single/return ticket — билет в одну сторону/туда и обратно."),
     ],
     ("На транспорте", "Маршрут", "A1"): [
         ("Спроси, какой автобус идёт до вокзала.", "Which bus goes to the station?", "Which bus — какой автобус; goes to — идёт до.", "Which bus goes to the station?", "Спроси, какой автобус идёт до вокзала?", "Which bus — какой автобус; goes to — идёт до.")
@@ -328,13 +328,13 @@ CURRICULUM = {
         ("Спроси, с какой платформы отправляется поезд.", "Which platform does the train leave from?", "Which platform — какая платформа; leave from — отправляться с.", "Which platform does the train leave from?", "Спроси, с какой платформы отправляется поезд?", "Which platform — какая платформа; leave from — отправляться с.")
     ],
     ("На транспорте", "Поезд и метро", "A2"): [
-        ("Сформулируй, с какой платформы отправляется поезд.", "Which platform does the train leave from?", "Which platform — какая платформа; leave from — отправляться с.", "Which platform does the train leave from?", "Спроси, с какой платформы отправляется поезд?", "Which platform — какая платформа; leave from — отправляться с.")
+        ("Уточни, с какой платформы отправляется поезд, и спроси, где проверить номер платформы.", "Which platform does the train leave from? Where can I check if the platform changes?", "Leave from — отправляться с. If the platform changes — если платформа изменится. Check — проверить.", "Is this the correct platform for the train to Manchester?", "Это правильная платформа для поезда до Манчестера?", "Correct platform — правильная платформа; for the train to — для поезда до."),
     ],
     ("С другом", "Планы", "A1"): [
         ("Скажи другу, что свободен в субботу.", "I'm free on Saturday. What shall we do?", "I'm free — я свободен; shall we — давай/может, мы.", "I'm free on Saturday?", "Скажи другу, что свободен в субботу?", "I'm free — я свободен; shall we — давай/может, мы.")
     ],
     ("С другом", "Планы", "A2"): [
-        ("Сформулируй другу, что свободен в субботу.", "I'm free on Saturday. What shall we do?", "I'm free — я свободен; shall we — давай/может, мы.", "I'm free on Saturday?", "Скажи другу, что свободен в субботу?", "I'm free — я свободен; shall we — давай/может, мы.")
+        ("Скажи другу, что свободен в субботу, и предложи вместе выбрать занятие.", "I'm free on Saturday, so we could go somewhere together. What would you feel like doing?", "So — поэтому. Could — предложение. Feel like doing — хотеть/быть настроенным что-то сделать.", "Have you made any plans for Saturday yet?", "Ты уже строил планы на субботу?", "Have you made — Present Perfect; yet — уже/пока ещё."),
     ],
     ("С другом", "Повседневный разговор", "A1"): [
         ("Спроси друга, как прошёл его день.", "How was your day?", "How was — как прошёл; your day — твой день.", "How was your day?", "Спроси друга, как прошёл его день?", "How was — как прошёл; your day — твой день.")
@@ -346,25 +346,25 @@ CURRICULUM = {
         ("Предложи вместе сходить в магазин.", "Shall we go to the shop together?", "Shall we — предложение сделать что-то вместе; together — вместе.", "Shall we go to the shop together?", "Предложи вместе сходить в магазин?", "Shall we — предложение сделать что-то вместе; together — вместе.")
     ],
     ("С другом", "Совместные дела", "A2"): [
-        ("Сформулируй вместе сходить в магазин.", "Shall we go to the shop together?", "Shall we — предложение сделать что-то вместе; together — вместе.", "Shall we go to the shop together?", "Предложи вместе сходить в магазин?", "Shall we — предложение сделать что-то вместе; together — вместе.")
+        ("Предложи другу вместе сходить в магазин и спроси, когда ему удобно.", "Shall we go to the shop together later? Let me know what time would suit you.", "Shall we — предложение совместного действия. Later — позже. Would suit you — тебе подошло бы.", "Do you need anything from the shop?", "Тебе что-нибудь нужно из магазина?", "Do you need — вопрос о необходимости; anything — что-нибудь."),
     ],
     ("В ресторане", "Напитки", "A1"): [
         ("Закажи стакан воды без льда.", "Could I have a glass of water without ice, please?", "Could I have — вежливый заказ; without ice — без льда.", "Could I have a glass of water without ice, please?", "Закажи стакан воды без льда?", "Could I have — вежливый заказ; without ice — без льда.")
     ],
     ("В ресторане", "Напитки", "A2"): [
-        ("Сформулируй стакан воды без льда.", "Could I have a glass of water without ice, please?", "Could I have — вежливый заказ; without ice — без льда.", "Could I have a glass of water without ice, please?", "Закажи стакан воды без льда?", "Could I have — вежливый заказ; without ice — без льда.")
+        ("Закажи стакан воды без льда и уточни, можно ли принести её вместе с едой.", "Could I have a glass of water without ice, please? Could you bring it with the food?", "Could I have — вежливый заказ. Without ice — без льда. Bring it with — принести вместе с.", "Would you like still or sparkling water?", "Вы хотите негазированную или газированную воду?", "Would you like — вежливый вопрос о предпочтении; still/sparkling — негазированная/газированная."),
     ],
     ("В ресторане", "Просьба к официанту", "A1"): [
         ("Попроси официанта принести меню.", "Could we have the menu, please?", "Could we have — вежливая просьба; menu — меню.", "Could we have the menu, please?", "Попроси официанта принести меню?", "Could we have — вежливая просьба; menu — меню.")
     ],
     ("В ресторане", "Просьба к официанту", "A2"): [
-        ("Сформулируй официанта принести меню.", "Could we have the menu, please?", "Could we have — вежливая просьба; menu — меню.", "Could we have the menu, please?", "Попроси официанта принести меню?", "Could we have — вежливая просьба; menu — меню.")
+        ("Попроси официанта принести меню и уточни, есть ли сегодня специальное блюдо.", "Could we have the menu, please? Also, is there a special dish today?", "Could we have — вежливая просьба. Also — также. Special dish — специальное блюдо дня.", "Are you ready to order, or would you like a few more minutes?", "Вы готовы сделать заказ или вам нужно ещё несколько минут?", "Would you like — вежливая форма; a few more minutes — ещё несколько минут."),
     ],
     ("В ресторане", "Оплата счёта", "A1"): [
         ("Попроси счёт.", "Could we have the bill, please?", "Could we have — не могли бы вы принести; bill — счёт.", "Could we have the bill, please?", "Попроси счёт?", "Could we have — не могли бы вы принести; bill — счёт.")
     ],
     ("В ресторане", "Оплата счёта", "A2"): [
-        ("Сформулируй счёт.", "Could we have the bill, please?", "Could we have — не могли бы вы принести; bill — счёт.", "Could we have the bill, please?", "Попроси счёт?", "Could we have — не могли бы вы принести; bill — счёт.")
+        ("Попроси счёт и уточни, можно ли разделить оплату на две карты.", "Could we have the bill, please? Would it be possible to split the payment between two cards?", "Could we have — вежливая просьба. Split the payment — разделить оплату. Between two cards — на две карты.", "Would you like to pay together or separately?", "Вы хотите оплатить вместе или отдельно?", "Would you like to — вежливый вопрос о предпочтении; separately — отдельно."),
     ],
     ("На прогулке", "Планы на прогулку", "A1"): [
         ("Предложи прогуляться в парке после обеда.", "Let's go for a walk in the park after lunch.", "Let's — давай; go for a walk — пойти прогуляться.", "Let's go for a walk in the park after lunch?", "Предложи прогуляться в парке после обеда?", "Let's — давай; go for a walk — пойти прогуляться.")
