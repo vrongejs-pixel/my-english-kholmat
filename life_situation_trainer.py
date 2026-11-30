@@ -465,10 +465,35 @@ def ensure_tables():
             UNIQUE(russian, english)
         )""")
 
-def _make_sentence(situation, level):
-    # ВАЖНО: не склеиваем случайные фразы ради видимости более высокого уровня.
-    # Пока для уровней используется только цельное, проверенное предложение из банка.
-    # Отдельные банки B1/B2 будут подключаться как самостоятельные учебные материалы.
+def _make_sentence(situation, level, subtopic=None, question_only=False):
+    # Для B1 берём только цельные задания из отдельного тематического банка.
+    # Случайные приписки и перемешивание разных подтем запрещены.
+    if level == "B1":
+        pool = [item for item in B1_BANK.get(situation, []) if item[0] == subtopic]
+        if not pool:
+            pool = B1_BANK.get(situation, [])
+        if not pool:
+            raise ValueError(f"Для ситуации «{situation}» пока нет проверенных заданий B1.")
+        history_key = f"_b1_history_{situation}_{subtopic}_{'q' if question_only else 's'}"
+        history = st.session_state.get(history_key, [])
+        candidates = []
+        for item in pool:
+            text_value = item[4] if question_only else item[1]
+            if text_value not in history:
+                candidates.append(item)
+        if not candidates:
+            history = []
+            candidates = pool
+        item = random.choice(candidates)
+        if question_only:
+            en, ru, grammar = item[4], item[5], item[6]
+        else:
+            en, ru, grammar = item[1], item[2], item[3]
+        history.append(en)
+        st.session_state[history_key] = history[-min(8, len(pool)):]
+        return {"en":en, "ru":ru, "grammar":grammar}
+
+    # Для остальных уровней сохраняем существующий учебный банк без искусственных добавлений.
     history_key = f"_sentence_history_{situation}_{level}"
     history = st.session_state.get(history_key, [])
     template_pool = BANK[situation]["items"]
@@ -835,7 +860,7 @@ def render_life_situation_trainer(save_result=None):
 
     state = f"unified_{situation}_{subtopic}_{level}"
     if state not in st.session_state:
-        st.session_state[state] = _make_sentence(situation, level)
+        st.session_state[state] = _make_sentence(situation, level, subtopic)
     current = st.session_state[state]
     study_sentence = current
     note_mode = mode
@@ -886,14 +911,25 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
-        questions = [item for item in config["items"] if item[0].strip().endswith("?")]
-        if not questions:
-            st.info("В этой ситуации пока нет готовых вопросов. Выбери другой режим или ситуацию.")
-        else:
+        if level == "B1":
             qkey = state + "_question"
             if qkey not in st.session_state:
-                st.session_state[qkey] = random.choice(questions)
-            q_en, q_ru, q_grammar, _ = st.session_state[qkey]
+                st.session_state[qkey] = _make_sentence(situation, level, subtopic, question_only=True)
+            q_data = st.session_state[qkey]
+            q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
+            questions = [q_data]
+        else:
+            questions = [item for item in config["items"] if item[0].strip().endswith("?")]
+            if not questions:
+                st.info("В этой ситуации пока нет готовых вопросов. Выбери другой режим или ситуацию.")
+            else:
+                qkey = state + "_question"
+                if qkey not in st.session_state:
+                    st.session_state[qkey] = random.choice(questions)
+                q_en, q_ru, q_grammar, _ = st.session_state[qkey]
+            if questions:
+                study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
+        if level == "B1":
             study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
             if mode == "Понимаю вопрос":
                 st.markdown("#### Прочитай вопрос и переведи его")
