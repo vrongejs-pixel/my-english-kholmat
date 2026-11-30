@@ -312,6 +312,15 @@ def ensure_tables():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP,
             UNIQUE(situation, subtopic, level, mode, prompt, expected)
         )""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS personal_sentence_favorites (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            russian TEXT NOT NULL,
+            english TEXT NOT NULL,
+            grammar TEXT DEFAULT '',
+            level TEXT NOT NULL DEFAULT 'A1',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            UNIQUE(russian, english)
+        )""")
 
 def _make_sentence(situation, level):
     # Не показываем одно и то же задание снова, пока есть другие варианты.
@@ -478,6 +487,156 @@ def _grammar_explanation(sentence):
     st.markdown("#### 4. Главное, что нужно запомнить")
     st.write("Не пытайся переводить английское предложение слово за словом в русском порядке. Запоминай порядок слов и роль каждого слова. Затем прочитай английское предложение вслух и попробуй составить похожий пример.")
 
+def _translate_personal_sentence(russian, level):
+    """Переводит личное русское предложение через уже подключённый Gemini."""
+    import json
+    import requests
+
+    api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
+    if not api_key:
+        raise RuntimeError("Не найден ключ Gemini. Добавь GEMINI_API_KEY в Streamlit Cloud → Settings → Secrets.")
+
+    prompt = f"""
+Ты — внимательный преподаватель английского языка.
+Переведи текст ученика с русского на естественный, грамматически правильный английский.
+Уровень ученика: {level}.
+Сохрани исходный смысл. Не добавляй новых фактов. Если текст содержит несколько предложений,
+переведи все предложения в том же порядке.
+Верни только JSON такого вида:
+{{
+  "english": "точный английский перевод",
+  "grammar": "очень простое объяснение по-русски: как построено предложение и почему слова стоят именно так"
+}}
+Русский текст:
+{russian}
+"""
+    response = requests.post(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+        json={"contents":[{"parts":[{"text":prompt}]}],
+              "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}},
+        timeout=60
+    )
+    if response.status_code != 200:
+        try:
+            detail = response.json().get("error", {}).get("message", response.text[:300])
+        except Exception:
+            detail = response.text[:300]
+        raise RuntimeError("Не удалось перевести предложение: " + detail)
+    try:
+        result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
+        english = str(result.get("english", "")).strip()
+        grammar = str(result.get("grammar", "")).strip()
+        if not english:
+            raise ValueError("empty translation")
+        return english, grammar
+    except Exception as exc:
+        raise RuntimeError("ИИ вернул неполный перевод. Попробуй ещё раз.") from exc
+
+
+def _render_personal_sentence_favorites():
+    st.markdown("### ⭐ Мои предложения — избранное")
+    st.caption("Добавляй свои предложения на русском. Они сохранятся в твоём избранном, а потом ты сможешь собирать английский вариант из слов.")
+    with st.form("personal_sentence_favorite_form", clear_on_submit=True):
+        russian_text = st.text_area(
+            "Напиши своё предложение на русском",
+            placeholder="Например: Я хочу найти хорошую работу.",
+            height=90
+        )
+        favorite_level = st.selectbox("Уровень английского для перевода", ["A1", "A2", "B1", "B2"], index=0)
+        add_favorite = st.form_submit_button("⭐ Добавить в избранное", type="primary")
+
+    if add_favorite:
+        if not russian_text.strip():
+            st.warning("Сначала напиши предложение на русском.")
+        else:
+            try:
+                with st.spinner("Готовлю английский перевод..."):
+                    english, grammar = _translate_personal_sentence(russian_text.strip(), favorite_level)
+                with sqlite3.connect(DB_PATH) as conn:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO personal_sentence_favorites (russian,english,grammar,level) VALUES (?,?,?,?)",
+                        (russian_text.strip(), english, grammar, favorite_level)
+                    )
+                st.success("Сохранено в твоём избранном!")
+                st.rerun()
+            except Exception as exc:
+                st.error(str(exc))
+                st.info("Твой текст не потерян: он остался в поле ввода, пока ты не закроешь страницу.")
+
+    with sqlite3.connect(DB_PATH) as conn:
+        favorites = conn.execute(
+            "SELECT id,russian,english,grammar,level FROM personal_sentence_favorites ORDER BY id DESC"
+        ).fetchall()
+
+    if not favorites:
+        st.info("Избранное пока пустое. Добавь первое предложение выше.")
+        return
+
+    labels = {row[0]: f"{row[1][:65]} · {row[4]}" for row in favorites}
+    chosen_id = st.selectbox(
+        "Выбери предложение из избранного",
+        [row[0] for row in favorites],
+        format_func=lambda favorite_id: labels[favorite_id],
+        key="personal_favorite_choice"
+    )
+    selected = next(row for row in favorites if row[0] == chosen_id)
+    _, russian, english, grammar, favorite_level = selected
+
+    st.markdown("#### Собери английское предложение")
+    st.markdown(f"## {russian}")
+    st.caption(f"Уровень {favorite_level}")
+    tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\\w\\s]", english)
+    order_key = f"personal_favorite_order_{chosen_id}"
+    picked_key = f"personal_favorite_picked_{chosen_id}"
+    source_key = order_key + "_source"
+    if st.session_state.get(source_key) != english:
+        order = list(range(len(tokens)))
+        random.shuffle(order)
+        st.session_state[order_key] = order
+        st.session_state[picked_key] = []
+        st.session_state[source_key] = english
+
+    picked = st.session_state.get(picked_key, [])
+    assembled = " ".join(tokens[index] for index in picked)
+    st.write("**Твоя сборка:**")
+    st.info(assembled if assembled else "Нажимай на слова в правильном порядке.")
+    cols = st.columns(4)
+    for position, token_id in enumerate(st.session_state[order_key]):
+        if token_id not in picked and cols[position % 4].button(
+            tokens[token_id], key=f"personal_favorite_word_{chosen_id}_{token_id}"
+        ):
+            st.session_state[picked_key].append(token_id)
+            st.rerun()
+
+    undo_col, clear_col, check_col = st.columns(3)
+    if undo_col.button("Отменить", key=f"personal_favorite_undo_{chosen_id}", disabled=not picked):
+        st.session_state[picked_key] = picked[:-1]
+        st.rerun()
+    if clear_col.button("Очистить", key=f"personal_favorite_clear_{chosen_id}"):
+        st.session_state[picked_key] = []
+        st.rerun()
+    if check_col.button("Проверить", type="primary", key=f"personal_favorite_check_{chosen_id}"):
+        normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+        if normalize(assembled) == normalize(english):
+            st.success("Правильно! Ты собрал предложение.")
+        else:
+            st.error("Попробуй ещё раз. Правильный вариант: " + english)
+
+    _speak(english, f"personal_favorite_speak_{chosen_id}", "🔊 Прослушать английский вариант")
+    with st.expander("📖 Перевод и простое объяснение"):
+        st.write("**Английский вариант:** " + english)
+        if grammar:
+            st.write(grammar)
+
+    if st.button("Удалить из избранного", key=f"personal_favorite_delete_{chosen_id}"):
+        with sqlite3.connect(DB_PATH) as conn:
+            conn.execute("DELETE FROM personal_sentence_favorites WHERE id=?", (chosen_id,))
+        for key in (order_key, picked_key, source_key):
+            st.session_state.pop(key, None)
+        st.rerun()
+
+
 def render_life_situation_trainer(save_result=None):
     ensure_tables()
     st.subheader("Тренажёр жизненных ситуаций")
@@ -489,6 +648,9 @@ def render_life_situation_trainer(save_result=None):
     modes = ["Собираю предложение из слов", "Перевожу самостоятельно", "Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"]
     mode = st.radio("Режим тренировки", modes, horizontal=True, key="unified_mode")
     st.divider()
+
+    with st.expander("⭐ Мои предложения — избранное", expanded=False):
+        _render_personal_sentence_favorites()
 
     state = f"unified_{situation}_{subtopic}_{level}"
     if state not in st.session_state:
