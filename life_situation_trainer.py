@@ -4,6 +4,7 @@ import sqlite3
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
+from situation_curriculum import get_lesson
 
 DB_PATH = Path(__file__).parent / "my_english_progress.db"
 
@@ -544,6 +545,17 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
     if subtopic not in subtopics:
         return None
 
+    if level in ("A1", "A2"):
+        lesson = get_lesson(situation, subtopic, level)
+        if not lesson:
+            return None
+        prompt_ru, model_en, grammar, question_en, question_ru, question_note = lesson
+        return {
+            "en": question_en if question_only else model_en,
+            "ru": question_ru if question_only else prompt_ru,
+            "grammar": question_note if question_only else grammar,
+        }
+
     if level == "B1" or question_only:
         pool = [item for item in B1_BANK.get(situation, []) if item[0] == subtopic]
         if not pool:
@@ -991,8 +1003,8 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
-        if level != "B1":
-            st.info("Проверенные вопросы для этой подтемы сейчас доступны на уровне B1. Для остальных уровней не подставляем более сложный вопрос.")
+        if level not in ("A1", "A2", "B1"):
+            st.info("Проверенные вопросы для этой подтемы пока готовятся для выбранного уровня. Мы не будем подставлять материал другого уровня.")
             return
         qkey = state + "_question"
         if qkey not in st.session_state:
