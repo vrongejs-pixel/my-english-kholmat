@@ -1053,10 +1053,15 @@ def render_life_situation_trainer(save_result=None):
                     conn.execute("DELETE FROM situation_trainer_notes WHERE id=?", (chosen_note_id,))
                 st.rerun()
 
-    if st.button("Следующее новое предложение →", type="primary", key=state+"_next"):
-        st.session_state[state] = _make_sentence(situation, level)
-        for suffix in ["_order","_picked","_feedback","_typed_feedback","_typed","_question","_question_input","_question_feedback"]:
+    if st.button("Следующее задание →", type="primary", key=state+"_next"):
+        if mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами") and level == "B1":
+            st.session_state[state+"_question"] = _make_sentence(situation, level, subtopic, question_only=True)
+        else:
+            st.session_state[state] = _make_sentence(situation, level, subtopic)
+        for suffix in ["_order","_picked","_feedback","_typed_feedback","_typed","_question_input","_question_feedback"]:
             st.session_state.pop(state+suffix, None)
+        if mode not in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
+            st.session_state.pop(state+"_question", None)
         st.rerun()
 
     with st.expander("📊 Статистика по ситуациям"):
