@@ -768,11 +768,14 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
         "model wording. Be forgiving of minor errors if meaning is clear, but identify "
         "important grammar or vocabulary errors. Return JSON only with keys: "
         "understood (boolean), corrected (string), explanation_ru (string), "
-        "reply_tip_ru (string), follow_up_question_en (string), and "
-        "follow_up_question_ru (string). Use simple Russian. Do not invent what the "
+        "reply_tip_ru (string), follow_up_question_en (string), "
+        "follow_up_question_ru (string), ask_back_question_en (string), and "
+        "ask_back_question_ru (string). Use simple Russian. Do not invent what the "
         "learner meant. Create one short, natural follow-up question that continues "
-        "the same real-life conversation at the learner's CEFR level. The follow-up "
-        "must relate to the learner's actual answer, not introduce unrelated facts.\n"
+        "the same real-life conversation at the learner's CEFR level. Also create "
+        "one useful question the learner could ask the other person in return. "
+        "The return question must fit this exact situation and the learner's answer. "
+        "Give its natural English form and accurate Russian meaning.\n"
         f"CEFR level: {level}\nQuestion: {question_en}\nQuestion meaning: {question_ru}\n"
         f"Learner answer: {answer_en}"
     )
@@ -793,15 +796,56 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
         for field in (
             "corrected", "explanation_ru", "reply_tip_ru",
             "follow_up_question_en", "follow_up_question_ru",
+            "ask_back_question_en", "ask_back_question_ru",
         ):
             if not isinstance(data.get(field), str):
                 return None
         if not data["follow_up_question_en"].strip() or not data["follow_up_question_ru"].strip():
             return None
+        if not data["ask_back_question_en"].strip() or not data["ask_back_question_ru"].strip():
+            return None
         return data
     except Exception:
         return None
 
+
+
+
+def _assess_open_question(target_en, target_ru, learner_question, level):
+    """Check whether the learner can ask a natural, situation-appropriate question."""
+    import json
+    import requests
+    api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
+    if not api_key:
+        return None
+    prompt = (
+        "You are an English speaking tutor. Assess whether the learner's English "
+        "question correctly expresses the intended meaning. Accept natural alternative "
+        "wording; do not require an exact match. Check that it is actually a question "
+        "and that word order and auxiliary verbs are appropriate. Return JSON only "
+        "with keys: correct (boolean), corrected (string), explanation_ru (string). "
+        "Use simple Russian.\n"
+        f"CEFR level: {level}\nIntended question: {target_en}\n"
+        f"Intended meaning in Russian: {target_ru}\nLearner's question: {learner_question}"
+    )
+    try:
+        response = requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            json={"contents":[{"parts":[{"text":prompt}]}],
+                  "generationConfig":{"temperature":0.1,"responseMimeType":"application/json"}},
+            timeout=25,
+        )
+        if response.status_code != 200:
+            return None
+        data = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
+        if not isinstance(data.get("correct"), bool):
+            return None
+        if not all(isinstance(data.get(field), str) for field in ("corrected", "explanation_ru")):
+            return None
+        return data
+    except Exception:
+        return None
 
 def _make_sentence(situation, level, subtopic=None, question_only=False):
     # Strict key: situation + subtopic + level. Never use another subtopic as fallback.
@@ -1402,6 +1446,55 @@ def render_life_situation_trainer(save_result=None):
                                     "Проверка продолжения сейчас недоступна. "
                                     "Попробуй ещё раз позже."
                                 )
+
+                        st.divider()
+                        st.markdown("**↩️ Теперь задай встречный вопрос**")
+                        st.caption(
+                            "В настоящем разговоре важно не только отвечать, "
+                            "но и самому интересоваться собеседником."
+                        )
+                        st.write("**Попробуй спросить:** " + assessment["ask_back_question_ru"])
+                        ask_back_key = state + "_ask_back_input"
+                        ask_back_answer = st.text_input(
+                            "Сформулируй встречный вопрос на английском",
+                            key=ask_back_key,
+                        )
+                        if st.button("Проверить встречный вопрос", key=state + "_ask_back_check"):
+                            if ask_back_answer.strip():
+                                ask_back_assessment = _assess_open_question(
+                                    assessment["ask_back_question_en"],
+                                    assessment["ask_back_question_ru"],
+                                    ask_back_answer,
+                                    level,
+                                )
+                                st.session_state[state + "_ask_back_assessment"] = ask_back_assessment
+                                with sqlite3.connect(DB_PATH) as conn:
+                                    conn.execute(
+                                        "INSERT INTO situation_trainer_attempts "
+                                        "(situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) "
+                                        "VALUES (?,?,?,?,?,?,?,?)",
+                                        (
+                                            situation, subtopic, level, "Встречный вопрос",
+                                            assessment["ask_back_question_ru"],
+                                            assessment["ask_back_question_en"],
+                                            ask_back_answer,
+                                            int(bool(ask_back_assessment and ask_back_assessment["correct"])),
+                                        ),
+                                    )
+                            else:
+                                st.session_state[state + "_ask_back_assessment"] = None
+                        ask_back_result = st.session_state.get(state + "_ask_back_assessment")
+                        if ask_back_result is not None:
+                            if ask_back_result:
+                                (st.success if ask_back_result["correct"] else st.warning)(
+                                    "Отлично! Вопрос составлен правильно по смыслу."
+                                    if ask_back_result["correct"]
+                                    else "Смысл понятен не полностью. Посмотри исправленный вариант."
+                                )
+                                st.markdown("**Естественный вариант:** " + ask_back_result["corrected"])
+                                st.caption(ask_back_result["explanation_ru"])
+                            else:
+                                st.warning("Проверка встречного вопроса сейчас недоступна. Попробуй позже.")
                     else:
                         st.warning("Проверка смысла сейчас недоступна. Ответ не оценён; попробуй ещё раз позже.")
                 else:
