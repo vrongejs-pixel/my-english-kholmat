@@ -45,5 +45,27 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(report["issues"], [])
 
 
+    def test_a1_and_a2_model_answers_are_not_identical(self):
+        pairs = {}
+        for (situation, subtopic, level), lessons in CURRICULUM.items():
+            pairs.setdefault((situation, subtopic), {})[level] = lessons[0][1].strip().lower()
+        for topic, levels in pairs.items():
+            with self.subTest(topic=topic):
+                self.assertNotEqual(levels["A1"], levels["A2"])
+
+    def test_a2_dialogue_question_is_not_just_the_model_answer(self):
+        for key, lessons in CURRICULUM.items():
+            if key[2] != "A2":
+                continue
+            for index, lesson in enumerate(lessons):
+                answer = " ".join(lesson[1].lower().split())
+                question = " ".join(lesson[3].lower().split())
+                with self.subTest(key=key, index=index):
+                    self.assertNotEqual(
+                        answer.rstrip("?!.,"),
+                        question.rstrip("?!.,"),
+                    )
+
+
 if __name__ == "__main__":
     unittest.main()
