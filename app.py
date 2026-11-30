@@ -145,7 +145,9 @@ st.markdown("""
 .stApp [class*="st-key-nav_progress"] button { background:#fff0f6 !important; border-color:#f4c9dd !important; color:#873b64 !important; }
 .block-container { max-width:1240px; padding-top:1.5rem; padding-bottom:3rem; }
 div[data-testid="stMetric"] { background:#fff; border:1px solid #e4eaf3; border-radius:16px; padding:16px; box-shadow:0 3px 14px rgba(22,48,87,.05); }
-.stButton > button { border-radius:11px; min-height:2.65rem; font-weight:650; border:1px solid #d8e2f0; }
+.stButton > button { border-radius:11px; min-height:3rem; font-weight:650; border:1px solid #d8e2f0; touch-action:manipulation; -webkit-tap-highlight-color:transparent; cursor:pointer; transition:background-color .08s ease, transform .08s ease; }
+.stButton > button:active { transform:scale(.985); }
+button, [role="button"], [data-testid="stCheckbox"], [data-testid="stRadio"], [data-testid="stSelectbox"] { touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .stButton > button[kind="primary"] { background:#2563eb; border-color:#2563eb; color:#fff !important; }
 div[data-testid="stForm"], div[data-testid="stExpander"] { background:#fff; border:1px solid #e4eaf3; border-radius:14px; padding:12px; }
 div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea { border-radius:10px; color:#243247 !important; }
