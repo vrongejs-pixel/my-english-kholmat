@@ -154,7 +154,9 @@ div[data-testid="stMultiSelect"] [data-baseweb="tag"] { max-width:100%; }
 div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal; overflow-wrap:anywhere; }
 @media (max-width: 700px) {
   .block-container { padding-left:1rem; padding-right:1rem; padding-top:1rem; }
-  div[data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.5rem; }
+  /* Keep word-bank columns side by side on phones; wrapping made every word full-width. */
+  div[data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:.4rem; }
+  div[data-testid="stHorizontalBlock"] > div { min-width:0 !important; }
   .st-key-sentence_word_bank [data-testid="stHorizontalBlock"],
   .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] {
     flex-wrap:wrap !important;
