@@ -960,16 +960,19 @@ def render_life_situation_trainer(save_result=None):
                     norm = lambda value: " ".join(re.findall(r"[a-zа-яё0-9]+", value.casefold()))
                     ok = bool(typed.strip()) and norm(typed) == norm(expected)
                 st.session_state[state+"_question_feedback"] = (ok, expected)
-                if save_result and typed.strip():
+                # Свободный ответ нельзя считать правильным только потому, что поле не пустое.
+                # Пока нет полноценной смысловой проверки, не записываем его в статистику как верный.
+                if mode != "Отвечаю своими словами" and save_result and typed.strip():
                     save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
-                with sqlite3.connect(DB_PATH) as conn:
-                    conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
-                        (situation,subtopic,level,mode,q_en,expected or "Свободный ответ",typed,int(ok)))
+                if mode != "Отвечаю своими словами":
+                    with sqlite3.connect(DB_PATH) as conn:
+                        conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                            (situation,subtopic,level,mode,q_en,expected or "Свободный ответ",typed,int(ok)))
             feedback = st.session_state.get(state+"_question_feedback")
             if feedback:
                 if mode == "Отвечаю своими словами":
                     if feedback[0]:
-                        st.success("Ответ записан. Старайся отвечать полной фразой.")
+                        st.info("Ответ записан. Пока приложение не проверяет свободный ответ по смыслу, поэтому не будет автоматически считать его правильным.")
                         _speak(typed, "tts_user_answer")
                     else:
                         st.warning("Напиши хотя бы короткий ответ.")
