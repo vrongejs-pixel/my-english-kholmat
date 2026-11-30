@@ -595,7 +595,7 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
             "grammar": question_note if question_only else grammar,
         }
 
-    if level == "B1" or question_only:
+    if level == "B1":
         pool = [item for item in B1_BANK.get(situation, []) if item[0] == subtopic]
         if not pool:
             return None
@@ -613,6 +613,13 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
         history.append(en)
         st.session_state[history_key] = history[-min(8, len(pool)):]
         return {"en": en, "ru": ru, "grammar": grammar}
+
+    if level == "B2":
+        # Do not recycle A1/A2 templates or B1 questions at B2.
+        return None
+
+    if question_only:
+        return None
 
     # A1/A2/B2: use the matching position in this situation's own curriculum.
     # This removes the old random cross-subtopic selection.
