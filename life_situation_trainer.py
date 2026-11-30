@@ -645,13 +645,14 @@ def _render_personal_sentence_favorites():
     assembled = " ".join(tokens[index] for index in picked)
     st.write("**Твоя сборка:**")
     st.info(assembled if assembled else "Нажимай на слова в правильном порядке.")
-    cols = st.columns(4)
-    for position, token_id in enumerate(st.session_state[order_key]):
-        if token_id not in picked and cols[position % 4].button(
-            tokens[token_id], key=f"personal_favorite_word_{chosen_id}_{token_id}"
-        ):
-            st.session_state[picked_key].append(token_id)
-            st.rerun()
+    with st.container(key="favorite_sentence_word_bank"):
+        cols = st.columns(4)
+        for position, token_id in enumerate(st.session_state[order_key]):
+            if token_id not in picked and cols[position % 4].button(
+                tokens[token_id], key=f"personal_favorite_word_{chosen_id}_{token_id}", use_container_width=True
+            ):
+                st.session_state[picked_key].append(token_id)
+                st.rerun()
 
     undo_col, clear_col, check_col = st.columns(3)
     if undo_col.button("Отменить", key=f"personal_favorite_undo_{chosen_id}", disabled=not picked):
@@ -720,11 +721,12 @@ def render_life_situation_trainer(save_result=None):
         picked = st.session_state[picked_key]
         st.write("**Твоя сборка:**")
         st.info(" ".join(tokens[i] for i in picked) if picked else "Нажимай на английские слова в правильном порядке.")
-        cols = st.columns(4)
-        for pos, token_id in enumerate(st.session_state[order_key]):
-            if token_id not in picked and cols[pos%4].button(tokens[token_id], key=f"{state}_word_{token_id}"):
-                st.session_state[picked_key].append(token_id)
-                st.rerun()
+        with st.container(key="sentence_word_bank"):
+            cols = st.columns(4)
+            for pos, token_id in enumerate(st.session_state[order_key]):
+                if token_id not in picked and cols[pos%4].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
+                    st.session_state[picked_key].append(token_id)
+                    st.rerun()
         a,b,c = st.columns(3)
         if a.button("Отменить", key=state+"_undo", disabled=not picked):
             st.session_state[picked_key] = picked[:-1]
