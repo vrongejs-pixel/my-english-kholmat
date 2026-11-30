@@ -157,26 +157,37 @@ div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal;
   div[data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.5rem; }
   .st-key-sentence_word_bank [data-testid="stHorizontalBlock"],
   .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] {
-    flex-wrap:nowrap !important;
-    gap:.3rem !important;
+    flex-wrap:wrap !important;
+    gap:.35rem !important;
     align-items:stretch !important;
   }
   .st-key-sentence_word_bank [data-testid="column"],
   .st-key-favorite_sentence_word_bank [data-testid="column"] {
     min-width:0 !important;
-    flex:1 1 0 !important;
-    width:0 !important;
+    flex:1 1 calc(33.333% - .35rem) !important;
+    width:calc(33.333% - .35rem) !important;
   }
   .st-key-sentence_word_bank .stButton > button,
   .st-key-favorite_sentence_word_bank .stButton > button {
     width:100% !important;
     min-width:0 !important;
-    min-height:2.5rem !important;
-    padding:.35rem .15rem !important;
-    font-size:clamp(.78rem, 3.4vw, .95rem) !important;
+    min-height:2.05rem !important;
+    padding:.2rem .1rem !important;
+    font-size:clamp(.72rem, 3vw, .84rem) !important;
     white-space:normal !important;
     overflow-wrap:anywhere !important;
-    line-height:1.15 !important;
+    line-height:1.1 !important;
+  }
+  .st-key-sentence_prompt_sticky {
+    position:sticky;
+    top:3.2rem;
+    z-index:20;
+    background:#f4f7fc;
+    padding:.55rem .7rem;
+    margin:0 -.7rem .5rem;
+    border:1px solid #d8e4f5;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(22,48,87,.08);
   }
   div[data-testid="stMultiSelect"] { width:100%; }
 }
