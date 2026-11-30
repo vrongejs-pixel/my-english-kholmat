@@ -323,7 +323,9 @@ def ensure_tables():
         )""")
 
 def _make_sentence(situation, level):
-    # Не показываем одно и то же задание снова, пока есть другие варианты.
+    # ВАЖНО: не склеиваем случайные фразы ради видимости более высокого уровня.
+    # Пока для уровней используется только цельное, проверенное предложение из банка.
+    # Отдельные банки B1/B2 будут подключаться как самостоятельные учебные материалы.
     history_key = f"_sentence_history_{situation}_{level}"
     history = st.session_state.get(history_key, [])
     template_pool = BANK[situation]["items"]
@@ -342,15 +344,6 @@ def _make_sentence(situation, level):
             values[field + "_ru"] = ru_value
     en = en_template.format(**values)
     ru = ru_template.format(**values)
-    if level in ("A2", "B1", "B2") and not en.endswith("?") and random.random() < {"A2":0.25,"B1":0.4,"B2":0.55}[level]:
-        additions = {
-            "A2": (" because I want to improve my skills.", " потому что я хочу улучшить свои навыки."),
-            "B1": (" although I do not have much experience.", " хотя у меня не так много опыта."),
-            "B2": (" so that we can complete the task on time.", " чтобы мы могли закончить задание вовремя.")
-        }
-        extra = additions[level]
-        en += extra[0]
-        ru += extra[1]
     history.append(en_template)
     st.session_state[history_key] = history[-min(12, len(template_pool)):]
     return {"en":en, "ru":ru, "grammar":grammar}
