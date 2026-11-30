@@ -137,6 +137,62 @@ CURRICULUM = {
         ("Объясни дорогу: иди прямо, затем поверни налево у банка.", "Go straight ahead, then turn left at the bank.", "Go и turn — повелительные формы для инструкции. Then — затем. At the bank указывает точку, где нужно повернуть.", "How long does it take to get there?", "Сколько времени занимает дорога туда?", "How long does it take — сколько времени это занимает.")
     ],
 
+
+    ("В ресторане", "Заказ еды", "A1"): [
+        ("Вежливо попроси меню.", "Could I have the menu, please?", "Could I have ...? — вежливая просьба «можно мне ...?». Please делает просьбу мягче.", "Are you ready to order?", "Вы готовы сделать заказ?", "Are you ready — вы готовы; to order — сделать заказ.")
+    ],
+    ("В ресторане", "Заказ еды", "A2"): [
+        ("Закажи блюдо и уточни, можно ли приготовить его без лука.", "I'd like the chicken, please. Could you make it without onions?", "I'd like — сокращение I would like, вежливое «я бы хотел». Could you make — не могли бы вы приготовить. Without — без.", "Would you like anything to drink?", "Хотите что-нибудь выпить?", "Would you like — вежливое предложение.")
+    ],
+    ("В аэропорту", "Регистрация", "A1"): [
+        ("Скажи сотруднику, что у тебя билет и паспорт.", "Here are my ticket and passport.", "Here are — вот (несколько предметов). My — мой/мои. Ticket — билет, passport — паспорт.", "May I see your passport, please?", "Могу я посмотреть ваш паспорт, пожалуйста?", "May I — вежливый вопрос с разрешением.")
+    ],
+    ("В аэропорту", "Багаж", "A2"): [
+        ("Спроси, где можно получить свой багаж после прилёта.", "Could you tell me where I can collect my luggage?", "Could you tell me — вежливая просьба. В косвенном вопросе после where порядок слов обычный: where I can collect, а не where can I collect.", "Do you have any bags to check in?", "У вас есть багаж для сдачи?", "Do you have — вопрос о наличии; bags to check in — багаж для регистрации.")
+    ],
+    ("В гостинице", "Заселение", "A1"): [
+        ("Скажи на стойке регистрации, что у тебя забронирован номер.", "I have a reservation.", "I have — у меня есть. A reservation — бронирование; перед исчисляемым существительным в единственном числе нужен a.", "Could I have your name, please?", "Назовите, пожалуйста, ваше имя.", "Could I have — вежливая просьба сообщить.")
+    ],
+    ("В гостинице", "Услуги гостиницы", "A2"): [
+        ("Спроси, включён ли завтрак в стоимость номера.", "Is breakfast included in the room price?", "Is ... included? — вопрос «включено ли ...?». Included — включённый; in the room price — в стоимость номера.", "What time is breakfast served?", "Во сколько подают завтрак?", "Is served — пассивная форма: подаётся.")
+    ],
+    ("По телефону", "Попросить повторить", "A1"): [
+        ("Попроси собеседника повторить медленнее.", "Could you repeat that, please?", "Could you — вежливая просьба. Repeat — повторить. That — это/то, что собеседник сказал.", "Could you speak more slowly?", "Не могли бы вы говорить медленнее?", "Could you + глагол — вежливая просьба.")
+    ],
+    ("По телефону", "Рабочий звонок", "A2"): [
+        ("Представься по телефону и скажи, что звонишь по поводу вакансии.", "Hello, this is Alex. I'm calling about the job vacancy.", "This is ... — естественный способ представиться по телефону. I'm calling — Present Continuous для действия, происходящего сейчас. About — по поводу.", "Could I speak to the person in charge of recruitment?", "Могу я поговорить с человеком, который отвечает за набор сотрудников?", "Could I speak to — вежливая просьба соединить.")
+    ],
+    ("У врача", "Описание самочувствия", "A1"): [
+        ("Скажи врачу, что ты плохо себя чувствуешь.", "I don't feel well.", "I don't — короткая форма do not. После don't глагол feel остаётся в начальной форме.", "What's the matter?", "Что случилось? / Что вас беспокоит?", "What's the matter? — устойчивый вопрос о проблеме.")
+    ],
+    ("У врача", "Запись на приём", "A2"): [
+        ("Позвони в клинику и попроси записать тебя на приём завтра.", "I'd like to make an appointment for tomorrow, please.", "I'd like — вежливое «я хотел бы». Make an appointment — записаться на приём. For tomorrow — на завтра.", "What seems to be the problem?", "Что вас беспокоит?", "Seems to be — кажется/похоже, что.")
+    ],
+    ("С семьёй", "Семейные планы", "A1"): [
+        ("Скажи, что в воскресенье вы собираетесь провести время вместе.", "We are going to spend time together on Sunday.", "Be going to — план на будущее. Spend time — проводить время. Together — вместе.", "What are you going to do on Sunday?", "Что вы собираетесь делать в воскресенье?", "Are you going to — вопрос о планах.")
+    ],
+    ("С семьёй", "Домашние дела", "A2"): [
+        ("Объясни, что сегодня ты приготовишь ужин, потому что жена занята.", "I'll make dinner today because my wife is busy.", "I'll — сокращение I will, решение или обещание на будущее. Because вводит причину. Busy — занята.", "Who usually cooks dinner in your family?", "Кто обычно готовит ужин в вашей семье?", "Usually — обычно; вопрос Who обычно согласуется с глаголом в единственном числе.")
+    ],
+    ("Поиск квартиры", "Просмотр квартиры", "A1"): [
+        ("Спроси, можно ли посмотреть квартиру сегодня.", "Can I see the apartment today?", "Can I — могу ли я. See — посмотреть. Today — сегодня.", "How many rooms does the apartment have?", "Сколько комнат в квартире?", "How many — сколько (с исчисляемыми предметами); does ... have — сколько имеет.")
+    ],
+    ("Поиск квартиры", "Цена аренды", "A2"): [
+        ("Уточни, входят ли коммунальные услуги в арендную плату.", "Are the utility bills included in the rent?", "Are ... included? — включены ли. Utility bills — коммунальные платежи. Rent — арендная плата.", "How much is the deposit?", "Сколько составляет залог?", "How much is — вопрос о сумме.")
+    ],
+    ("Учёба", "Вопрос учителю", "A1"): [
+        ("Попроси учителя объяснить это ещё раз.", "Could you explain this again, please?", "Could you — вежливая просьба. Explain — объяснить. Again — ещё раз.", "Do you understand the question?", "Ты понимаешь вопрос?", "Do you understand — вопрос с do.")
+    ],
+    ("Учёба", "Домашнее задание", "A2"): [
+        ("Скажи, что ты не закончил домашнее задание, потому что не понял последнее упражнение.", "I haven't finished the homework because I didn't understand the last exercise.", "Haven't finished — Present Perfect: к настоящему моменту ещё не закончил. Didn't understand — конкретная причина в прошлом; после didn't глагол в начальной форме.", "When do we have to hand in the homework?", "Когда мы должны сдать домашнее задание?", "Have to — нужно/должны; hand in — сдать.")
+    ],
+    ("В банке", "Открытие счёта", "A1"): [
+        ("Скажи сотруднику, что хочешь открыть банковский счёт.", "I'd like to open a bank account, please.", "I'd like to — вежливое «я хотел бы». После to используем open. Bank account — банковский счёт.", "Do you have your passport with you?", "У вас с собой паспорт?", "Do you have — вопрос о наличии; with you — с собой.")
+    ],
+    ("В банке", "Карта", "A2"): [
+        ("Спроси, сколько времени займёт получение новой банковской карты.", "How long will it take to get a new bank card?", "How long will it take — сколько времени это займёт. Will + take — будущее; to get — чтобы получить.", "Would you like to receive a text message when it's ready?", "Хотите получить SMS, когда она будет готова?", "When it's ready — придаточная часть о будущем, после when используется Present Simple.")
+    ],
+
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
     return random.choice(pool) if pool else None
