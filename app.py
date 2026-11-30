@@ -125,20 +125,28 @@ st.set_page_config(page_title="MY ENGLISH — Метод Холмата", page_i
 st.markdown("""
 <style>
 :root { --brand:#2563eb; --brand-dark:#173b75; }
-[data-testid="stAppViewContainer"] { background: #f4f7fc; }
-[data-testid="stHeader"] { background: rgba(244,247,252,.92); }
-[data-testid="stSidebar"] { background: linear-gradient(180deg,#10294f 0%,#173b75 100%); }
-[data-testid="stSidebar"] * { color: #f4f8ff !important; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label { padding: .35rem .55rem; border-radius: .55rem; }
-.block-container { max-width: 1240px; padding-top: 2rem; padding-bottom: 3rem; }
-h1 { color:#15345f; letter-spacing:-.04em; font-weight:800; }
-h2,h3 { color:#183b68; font-weight:750; }
+[data-testid="stAppViewContainer"] { background:#f4f7fc; color:#243247 !important; }
+[data-testid="stHeader"] { background:rgba(244,247,252,.92); }
+[data-testid="stSidebar"] { background:linear-gradient(180deg,#10294f 0%,#173b75 100%); }
+[data-testid="stSidebar"] * { color:#f4f8ff !important; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:.35rem .55rem; border-radius:.55rem; }
+.stApp p, .stApp li, .stApp label, .stApp [data-testid="stMarkdownContainer"], .stApp [data-testid="stWidgetLabel"] { color:#243247; }
+.stApp h1 { color:#15345f !important; letter-spacing:-.04em; font-weight:800; }
+.stApp h2, .stApp h3, .stApp h4 { color:#183b68 !important; font-weight:750; }
+.block-container { max-width:1240px; padding-top:1.5rem; padding-bottom:3rem; }
 div[data-testid="stMetric"] { background:#fff; border:1px solid #e4eaf3; border-radius:16px; padding:16px; box-shadow:0 3px 14px rgba(22,48,87,.05); }
 .stButton > button { border-radius:11px; min-height:2.65rem; font-weight:650; border:1px solid #d8e2f0; }
-.stButton > button[kind="primary"] { background:#2563eb; border-color:#2563eb; }
+.stButton > button[kind="primary"] { background:#2563eb; border-color:#2563eb; color:#fff !important; }
 div[data-testid="stForm"], div[data-testid="stExpander"] { background:#fff; border:1px solid #e4eaf3; border-radius:14px; padding:12px; }
-div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea { border-radius:10px; }
+div[data-testid="stTextInput"] input, div[data-testid="stTextArea"] textarea { border-radius:10px; color:#243247 !important; }
 div[data-testid="stProgress"] > div > div { background:#2563eb; }
+div[data-testid="stMultiSelect"] [data-baseweb="tag"] { max-width:100%; }
+div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal; overflow-wrap:anywhere; }
+@media (max-width: 700px) {
+  .block-container { padding-left:1rem; padding-right:1rem; padding-top:1rem; }
+  div[data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.5rem; }
+  div[data-testid="stMultiSelect"] { width:100%; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -496,6 +504,9 @@ def get_words(deck_id):
 def navigate():
     st.session_state.section = st.session_state.nav_choice
 
+def navigate_mobile():
+    st.session_state.section = st.session_state.nav_mobile
+
 init_db()
 defaults = {
     "section":"Главная", "card_index":0, "card_revealed":False, "known_count":0,
@@ -511,8 +522,14 @@ st.caption("Метод Холмата · Английский для жизни 
 sections = ["Главная","Карточки слов","Словарный каталог","Мои сборники","Проверка слов","Грамматика","Жизненные ситуации","Конструктор заданий","Мой прогресс"]
 if st.session_state.section not in sections:
     st.session_state.section = "Главная"
-if st.session_state.get("nav_choice") not in sections:
+if st.session_state.get("nav_choice") != st.session_state.section:
     st.session_state.nav_choice = st.session_state.section
+if st.session_state.get("nav_mobile") != st.session_state.section:
+    st.session_state.nav_mobile = st.session_state.section
+
+# На телефоне боковое меню Streamlit скрывается, поэтому даём отдельный
+# видимый список разделов прямо в основной части страницы.
+st.selectbox("📱 Перейти в раздел", sections, key="nav_mobile", on_change=navigate_mobile)
 st.sidebar.radio("Разделы", sections, key="nav_choice", on_change=navigate, index=sections.index(st.session_state.section))
 section = st.session_state.section
 
