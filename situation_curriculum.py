@@ -1,0 +1,116 @@
+"""Reviewed A1/A2 lesson content for MY ENGLISH.
+Records are explicit and keyed by situation + subtopic + CEFR level.
+Do not generate or substitute content across keys.
+"""
+import random
+
+# Fields: subtopic, prompt_ru, model_en, grammar_ru, question_en, question_ru, question_note
+CURRICULUM = {
+    ("О себе", "Знакомство и общая информация", "A1"): [
+        ("Скажи, как тебя зовут.", "My name is Alex.", "My name is — устойчивый способ назвать своё имя. My = мой, name = имя, is = есть; дословно «моё имя — Алекс».", "What is your name?", "Как тебя зовут?", "What — что; your — твой; name — имя. Вопрос начинается с What is."),
+        ("Представься и скажи, откуда ты.", "Hello, I'm Alex. I'm from Uzbekistan.", "I'm — короткая форма I am. From означает «из». После from называем страну или город.", "Where are you from?", "Откуда ты?", "Where — откуда/где; are you — ты; from — из.")
+    ],
+    ("О себе", "Возраст", "A1"): [
+        ("Скажи, сколько тебе лет.", "I'm thirty-seven years old.", "В английском возраст выражают через be: I am ... years old. Не говорим I have 37 years.", "How old are you?", "Сколько тебе лет?", "How old — сколько лет; are you — ты есть. В английском это обычная конструкция возраста.")
+    ],
+    ("О себе", "Страна и город", "A1"): [
+        ("Скажи, где ты живёшь.", "I live in Chirchiq, Uzbekistan.", "I live — я живу. Перед названием города и страны в таком выражении ставим in.", "Where do you live?", "Где ты живёшь?", "Where — где; do помогает задать вопрос; live — жить.")
+    ],
+    ("О себе", "Моя семья", "A1"): [
+        ("Расскажи, что у тебя есть дети.", "I have two sons and a daughter.", "I have означает «у меня есть». После have называем людей или предметы.", "Do you have children?", "У тебя есть дети?", "Do помогает задать вопрос. После do используем have, а не has.")
+    ],
+    ("О себе", "Внешность и цвет глаз", "A1"): [
+        ("Скажи, какого цвета у тебя глаза.", "I have brown eyes.", "I have — у меня есть. Brown стоит перед eyes, потому что в английском признак обычно ставится перед предметом.", "What colour are your eyes?", "Какого цвета у тебя глаза?", "What colour — какого цвета; are — форма be для множественного числа eyes.")
+    ],
+    ("О себе", "Части тела", "A1"): [
+        ("Скажи, что у тебя две руки.", "I have two hands.", "I have — у меня есть; two — два. Для двух и более предметов используем множественное число: hand → hands.", "How many hands do you have?", "Сколько у тебя рук?", "How many — сколько (для предметов, которые можно посчитать); do you have — у тебя есть.")
+    ],
+    ("О себе", "Навыки и умения", "A1"): [
+        ("Скажи, что ты умеешь водить машину.", "I can drive a car.", "Can означает «могу/умею». После can глагол всегда остаётся в простой форме: can drive, не can drives.", "Can you drive a car?", "Ты умеешь водить машину?", "Can ставится в начало вопроса; после you идёт drive.")
+    ],
+    ("О себе", "Профессия и опыт", "A1"): [
+        ("Скажи, что ты работаешь водителем такси.", "I work as a taxi driver.", "I work — я работаю. Work as означает «работать кем-то». Перед профессией в единственном числе обычно нужен a.", "What do you do?", "Кем ты работаешь? / Чем занимаешься?", "What do you do? — устойчивый вопрос о работе или занятии.")
+    ],
+    ("О себе", "Языки", "A1"): [
+        ("Скажи, что ты говоришь на узбекском и русском.", "I speak Uzbek and Russian.", "I speak — я говорю. Названия языков пишутся с большой буквы. Перед названием языка обычно не нужен the.", "What languages do you speak?", "На каких языках ты говоришь?", "What languages — какие языки; do помогает задать вопрос; speak не меняется.")
+    ],
+    ("О себе", "Интересы", "A1"): [
+        ("Скажи, что тебе нравится делать видео.", "I like making videos.", "После like можно поставить действие с окончанием -ing: like making — нравится делать.", "What do you like doing?", "Что тебе нравится делать?", "What — что; do помогает задать вопрос; like doing — нравится делать.")
+    ],
+    ("О себе", "Характер", "A1"): [
+        ("Скажи, что ты спокойный и дружелюбный человек.", "I am calm and friendly.", "После I используем am. Calm и friendly — прилагательные, они описывают человека.", "Are you a friendly person?", "Ты дружелюбный человек?", "Are ставится перед you в вопросе; a person — один человек.")
+    ],
+    ("О себе", "Планы и цели", "A1"): [
+        ("Скажи, что ты хочешь улучшить свой английский.", "I want to improve my English.", "Want to означает «хотеть». После want часто ставим to + глагол: want to improve.", "Why are you learning English?", "Почему ты учишь английский?", "Why — почему; are learning — учишь сейчас/в этот период.")
+    ],
+    ("О себе", "Знакомство и общая информация", "A2"): [
+        ("Представься и добавь немного информации о себе.", "I'm Alex, and I live in Uzbekistan with my family.", "And соединяет две мысли. With означает «с». Present Simple описывает обычную ситуацию или факт.", "Could you tell me a little about yourself?", "Не мог бы ты немного рассказать о себе?", "Could you — вежливая просьба; tell me about — рассказать мне о.")
+    ],
+    ("О себе", "Возраст", "A2"): [
+        ("Скажи, что с возрастом ты стал ответственнее.", "As I've got older, I've become more responsible.", "As здесь означает «по мере того как». I've become — сокращение I have become: изменение, произошедшее со временем.", "How have you changed over the years?", "Как ты изменился за эти годы?", "Present Perfect спрашивает об изменениях от прошлого до настоящего.")
+    ],
+    ("О себе", "Страна и город", "A2"): [
+        ("Опиши, что в твоём городе есть интересные места.", "There are several interesting places in my town.", "There are означает «есть/находятся» для нескольких предметов или мест. Several — несколько.", "What places would you recommend in your town?", "Какие места ты бы посоветовал в своём городе?", "Would recommend — вежливый способ дать рекомендацию.")
+    ],
+    ("О себе", "Моя семья", "A2"): [
+        ("Расскажи, что вы обычно делаете вместе по выходным.", "We usually spend time together at weekends.", "Usually — обычно. Spend time together — проводить время вместе. At weekends — по выходным.", "What do you usually do with your family?", "Что вы обычно делаете с семьёй?", "Usually указывает на привычку; do помогает задать вопрос.")
+    ],
+    ("О себе", "Внешность и цвет глаз", "A2"): [
+        ("Скажи, что ты похож на одного из родителей.", "I look a bit like my father, especially around the eyes.", "Look like означает «быть похожим». A bit — немного; especially — особенно.", "Who do you look like in your family?", "На кого ты похож в семье?", "Who — на кого; do помогает задать вопрос; look like — быть похожим.")
+    ],
+    ("О себе", "Части тела", "A2"): [
+        ("Расскажи, что ты стараешься поддерживать себя в хорошей форме.", "I try to keep fit by walking regularly.", "Try to + глагол — стараться что-то делать. By + действие с -ing объясняет, каким способом.", "What do you do to stay healthy?", "Что ты делаешь, чтобы оставаться здоровым?", "To stay показывает цель: чтобы оставаться.")
+    ],
+    ("О себе", "Навыки и умения", "A2"): [
+        ("Скажи, что ты умеешь создавать видео и пользоваться компьютером.", "I can create videos and use a computer confidently.", "Can относится к обоим действиям: can create and use. Confidently — уверенно.", "Which skills would you like to improve?", "Какие навыки ты хотел бы улучшить?", "Would like to — хотел бы; после to ставим глагол.")
+    ],
+    ("О себе", "Профессия и опыт", "A2"): [
+        ("Расскажи, что у тебя есть опыт вождения и создания видео.", "I have experience driving a taxi and making videos.", "Have experience doing something — иметь опыт в чём-либо. После experience часто используется форма -ing.", "What kind of work have you done?", "Какой работой ты занимался?", "Present Perfect спрашивает о рабочем опыте до настоящего времени.")
+    ],
+    ("О себе", "Языки", "A2"): [
+        ("Объясни, что ты учишь английский, потому что хочешь работать за границей.", "I'm learning English because I'd like to work abroad.", "Because вводит причину. I'd like — сокращение I would like, «я хотел бы». Abroad — за границей.", "What do you find difficult about learning English?", "Что тебе кажется трудным в изучении английского?", "What do you find difficult — что ты считаешь трудным.")
+    ],
+    ("О себе", "Интересы", "A2"): [
+        ("Расскажи, почему тебе нравится создавать видео.", "I enjoy making videos because I can share useful ideas with people.", "Enjoy + действие с -ing. Because объясняет причину; share — делиться.", "What do you enjoy doing in your free time?", "Чем тебе нравится заниматься в свободное время?", "Enjoy doing — получать удовольствие от занятия.")
+    ],
+    ("О себе", "Характер", "A2"): [
+        ("Скажи, что ты стараешься быть терпеливым, когда учишься.", "I try to be patient when I'm learning something new.", "Try to be — стараться быть. When вводит момент или ситуацию: когда я учусь.", "How would your friends describe you?", "Как бы друзья описали тебя?", "Would describe — условная вежливая форма вопроса.")
+    ],
+    ("О себе", "Планы и цели", "A2"): [
+        ("Расскажи, что в следующем году ты хочешь говорить увереннее.", "I'm going to practise more so that I can speak more confidently next year.", "Going to выражает план. So that означает «чтобы» и вводит цель.", "What are you going to do to improve your English?", "Что ты собираешься делать, чтобы улучшить английский?", "Are you going to — вопрос о планах.")
+    ],
+    ("Собеседование", "Знакомство", "A1"): [
+        ("Поздоровайся и представься работодателю.", "Hello, my name is Alex. Nice to meet you.", "My name is — меня зовут. Nice to meet you — приятно познакомиться.", "What is your name?", "Как вас зовут?", "Вежливое обращение на собеседовании: What is your name?")
+    ],
+    ("Собеседование", "Рассказ о себе", "A1"): [
+        ("Скажи работодателю, что ты живёшь в Узбекистане.", "I live in Uzbekistan with my family.", "I live — я живу; in перед названием страны; with — с.", "Where do you live?", "Где вы живёте?", "Where — где; do помогает задать вопрос.")
+    ],
+    ("Собеседование", "Опыт работы", "A1"): [
+        ("Скажи, что ты работал водителем.", "I worked as a driver.", "Worked — прошедшая форма work. Используем её, когда говорим о завершённом периоде работы.", "What was your previous job?", "Какая у вас была предыдущая работа?", "Was — прошедшая форма is для вопроса о прошлом.")
+    ],
+    ("Собеседование", "Навыки", "A1"): [
+        ("Скажи, что ты умеешь работать с компьютером.", "I can use a computer.", "Can + простая форма глагола: can use. После can не добавляем -s и не ставим to.", "Can you use a computer?", "Вы умеете пользоваться компьютером?", "Can ставится в начало вопроса.")
+    ],
+    ("Собеседование", "Вопросы работодателю", "A1"): [
+        ("Спроси, во сколько начинается работа.", "What time does the work start?", "What time — во сколько. Does используется с work (it); после does глагол start без -s.", "What time does the work start?", "Во сколько начинается работа?", "Вопрос о времени начала рабочего дня.")
+    ],
+    ("Собеседование", "Знакомство", "A2"): [
+        ("Поздоровайся и поблагодари за приглашение на собеседование.", "Hello, thank you for inviting me to the interview. It's nice to meet you.", "Thank you for + действие с -ing. Inviting me — пригласив меня. It's nice to meet you — приятно познакомиться.", "Have you been here before?", "Вы уже бывали здесь раньше?", "Present Perfect с before спрашивает об опыте до настоящего момента.")
+    ],
+    ("Собеседование", "Рассказ о себе", "A2"): [
+        ("Кратко расскажи о своей работе и навыках.", "I make videos and also have experience as a taxi driver.", "Also означает «также». Have experience as — иметь опыт работы кем-то.", "Could you tell me about your background?", "Не могли бы вы рассказать о своём опыте и подготовке?", "Could you tell me about — вежливая просьба рассказать.")
+    ],
+    ("Собеседование", "Опыт работы", "A2"): [
+        ("Объясни, чему тебя научила работа с разными людьми.", "Working as a taxi driver has taught me to communicate with different people.", "Working as — работа в качестве. Has taught — Present Perfect: опыт в прошлом повлиял на настоящее.", "What have you learned from your previous work?", "Чему вы научились на предыдущей работе?", "Have learned спрашивает о результате полученного опыта.")
+    ],
+    ("Собеседование", "Навыки", "A2"): [
+        ("Скажи, что ты ответственный и быстро учишься.", "I'm responsible, and I learn new tasks quickly.", "Responsible — ответственный. Quickly — быстро; наречие описывает, как выполняется действие.", "What are your main strengths?", "Каковы ваши главные сильные стороны?", "Strengths — сильные стороны или качества.")
+    ],
+    ("Собеседование", "Вопросы работодателю", "A2"): [
+        ("Вежливо спроси, какие обязанности будут у тебя на этой должности.", "Could you explain what my main responsibilities would be?", "Could you — вежливая просьба. What my responsibilities would be — косвенный вопрос: порядок слов как в обычном предложении.", "Could you tell me about the working hours?", "Не могли бы вы рассказать о рабочем времени?", "Could you tell me about — вежливая просьба.")
+    ],
+}
+
+def get_lesson(situation, subtopic, level):
+    pool = CURRICULUM.get((situation, subtopic, level), [])
+    return random.choice(pool) if pool else None
