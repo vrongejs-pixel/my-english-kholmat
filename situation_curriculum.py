@@ -109,8 +109,6 @@ CURRICULUM = {
     ("Собеседование", "Вопросы работодателю", "A2"): [
         ("Вежливо спроси, какие обязанности будут у тебя на этой должности.", "Could you explain what my main responsibilities would be?", "Could you — вежливая просьба. What my responsibilities would be — косвенный вопрос: порядок слов как в обычном предложении.", "Could you tell me about the working hours?", "Не могли бы вы рассказать о рабочем времени?", "Could you tell me about — вежливая просьба.")
     ],
-}
-
 
     ("На работе", "Общение с коллегами", "A1"): [
         ("Поздоровайся с коллегой и спроси, как у него дела.", "Hi, how are you today?", "Hi — обычное приветствие. How are you? — вопрос о самочувствии или делах. Для ответа можно сказать I'm fine, thanks.", "How is your first day going?", "Как проходит твой первый день?", "How is ... going? спрашивает, как проходит процесс.")
