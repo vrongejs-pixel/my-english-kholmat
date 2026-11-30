@@ -1,0 +1,388 @@
+import random
+import re
+import sqlite3
+from pathlib import Path
+import streamlit as st
+import streamlit.components.v1 as components
+
+DB_PATH = Path(__file__).parent / "my_english_progress.db"
+
+# Шаблоны подобраны по смыслу; новые упражнения получаются из их комбинаций.
+BANK = {
+    "На работе": {
+        "subtopics": ["Общение с коллегами", "Разговор с начальником", "Рабочие задания", "График и смены", "Проблемы на работе"],
+        "items": [
+            ("My {role} helps me.", "Мой {role_ru} помогает мне.", "Present Simple: когда говорим об одном человеке, к глаголу часто добавляем -s.", [("colleague","коллега"),("manager","начальник"),("supervisor","руководитель")]),
+            ("I work with my {role}.", "Я работаю со своим {role_ru}.", "I work — я работаю; with означает «с кем-то».", [("colleague","коллегой"),("team","командой"),("manager","руководителем")]),
+            ("I need help with this task.", "Мне нужна помощь с этим заданием.", "I need — мне нужно; help with — помощь с чем-либо.", []),
+            ("I have finished the task.", "Я закончил задание.", "Have finished показывает, что задание уже завершено.", []),
+            ("What time does the shift start?", "Во сколько начинается смена?", "В вопросе о расписании используем does + start без окончания.", []),
+            ("I start work at {time}.", "Я начинаю работу {time_ru}.", "I start — я начинаю; at ставится перед точным временем.", [("eight","в восемь"),("nine","в девять"),("seven","в семь")]),
+            ("Could you show me how to do this?", "Не могли бы вы показать мне, как это сделать?", "Could you — вежливая просьба; how to do — как сделать.", []),
+            ("I will check the {thing}.", "Я проверю {thing_ru}.", "Will + начальная форма глагола помогает говорить о будущем.", [("schedule","расписание"),("document","документ"),("report","отчёт")]),
+            ("Please tell me what I should do next.", "Пожалуйста, скажите мне, что мне делать дальше.", "Should do — следует сделать; после should глагол без окончания.", [])
+        ]
+    },
+    "Поиск работы": {
+        "subtopics": ["Поиск вакансии", "Условия работы", "Зарплата", "График", "Отклик на вакансию"],
+        "items": [
+            ("I am looking for a {job}.", "Я ищу {job_ru}.", "I am looking — я сейчас ищу; look for означает «искать».", [("full-time job","работу на полный день"),("part-time job","работу на неполный день"),("permanent job","постоянную работу")]),
+            ("I have experience as a {job}.", "У меня есть опыт работы {job_ru}.", "I have experience — у меня есть опыт; as указывает профессию.", [("driver","водителем"),("mechanic","механиком"),("cook","поваром")]),
+            ("How much is the salary?", "Сколько составляет зарплата?", "How much — сколько; вопрос о сумме.", []),
+            ("I can start {time}.", "Я могу начать {time_ru}.", "Can + start: после can глагол идёт без окончания.", [("tomorrow","завтра"),("next Monday","в следующий понедельник"),("next week","на следующей неделе")]),
+            ("Is this position still available?", "Эта вакансия ещё открыта?", "Is ставится в начале вопроса.", []),
+            ("I would like to apply for this job.", "Я хотел бы подать заявку на эту работу.", "Would like to — вежливое «хотел бы»; apply for — подавать заявку.", [])
+        ]
+    },
+    "Собеседование": {
+        "subtopics": ["Знакомство", "Рассказ о себе", "Опыт работы", "Навыки", "Вопросы работодателю"],
+        "items": [
+            ("My name is {name}.", "Меня зовут {name_ru}.", "My name is — устойчивый способ представиться.", [("Kholmat","Холмат"),("John","Джон"),("Ali","Али")]),
+            ("I am from {place}.", "Я из {place_ru}.", "I am from — я из; после from называем место.", [("Uzbekistan","Узбекистана"),("Chirchik","Чирчика"),("Tashkent","Ташкента")]),
+            ("I have {number} years of experience.", "У меня {number_ru} опыта работы.", "I have — у меня есть; years of experience — лет опыта.", [("two","два года"),("three","три года"),("five","пять лет")]),
+            ("I can work in a team.", "Я умею работать в команде.", "Can + work: после can глагол не получает окончание -s.", []),
+            ("Why do you want this job?", "Почему вы хотите эту работу?", "В вопросе Present Simple с you используем do.", []),
+            ("Could you tell me about the working hours?", "Не могли бы вы рассказать мне о рабочем графике?", "Could you — вежливая просьба; tell me about — рассказать мне о.", [])
+        ]
+    },
+    "В магазине": {
+        "subtopics": ["Поиск товара", "Цена и оплата", "Размер и цвет", "Возврат товара"],
+        "items": [
+            ("How much is this {item}?", "Сколько стоит этот {item_ru}?", "How much is — вопрос о цене.", [("shirt","рубашка"),("phone","телефон"),("bag","сумка")]),
+            ("I am looking for {item}.", "Я ищу {item_ru}.", "I am looking for — я ищу; look for — устойчивое выражение.", [("a jacket","куртку"),("shoes","обувь"),("a phone","телефон")]),
+            ("Can I pay by card?", "Можно оплатить картой?", "Can I — могу ли я; pay by card — платить картой.", []),
+            ("Do you have a larger size?", "У вас есть размер побольше?", "Do you have — вопрос «у вас есть»; larger — побольше.", []),
+            ("I would like to return this item.", "Я хотел бы вернуть этот товар.", "Would like to — вежливое «хотел бы».", [])
+        ]
+    },
+    "На улице": {
+        "subtopics": ["Как найти дорогу", "Вопрос прохожему", "Ориентиры", "Помощь на улице"],
+        "items": [
+            ("Excuse me, where is the {place}?", "Извините, где находится {place_ru}?", "Where is — вопрос о местонахождении.", [("bus stop","автобусная остановка"),("bank","банк"),("station","станция")]),
+            ("How can I get to the {place}?", "Как мне добраться до {place_ru}?", "How can I get to — как мне добраться до.", [("station","станции"),("city centre","центра города"),("hospital","больницы")]),
+            ("Go straight and turn {direction}.", "Идите прямо и поверните {direction_ru}.", "Go и turn — команды; глагол стоит в начальной форме.", [("left","налево"),("right","направо")]),
+            ("Is it far from here?", "Это далеко отсюда?", "Is it — вопрос «это ...?»; far — далеко.", [])
+        ]
+    },
+    "На транспорте": {
+        "subtopics": ["Автобус и остановка", "Покупка билета", "Маршрут", "Поезд и метро"],
+        "items": [
+            ("Does this bus go to the {place}?", "Этот автобус идёт до {place_ru}?", "Does + bus + go: после does глагол go без окончания.", [("city centre","центра города"),("airport","аэропорта"),("station","станции")]),
+            ("Where should I get off?", "Где мне следует выйти?", "Should + get off: после should глагол без окончания.", []),
+            ("How much is a ticket to the {place}?", "Сколько стоит билет до {place_ru}?", "How much is — вопрос о цене.", [("airport","аэропорта"),("city centre","центра города"),("station","станции")]),
+            ("I need to get off at the next stop.", "Мне нужно выйти на следующей остановке.", "Need to + глагол означает «нужно что-то сделать».", [])
+        ]
+    },
+    "С другом": {
+        "subtopics": ["Планы", "Повседневный разговор", "Приглашение", "Совместные дела"],
+        "items": [
+            ("What are you doing {time}?", "Что ты делаешь {time_ru}?", "What are you doing — вопрос о том, что происходит сейчас.", [("today","сегодня"),("tonight","сегодня вечером"),("tomorrow","завтра")]),
+            ("Would you like to have coffee?", "Ты хотел бы выпить кофе?", "Would you like to — вежливое предложение.", []),
+            ("I will call you later.", "Я позвоню тебе позже.", "Will + call — действие в будущем.", []),
+            ("Let's meet at {time}.", "Давай встретимся {time_ru}.", "Let's + глагол — предложение сделать что-то вместе.", [("six","в шесть"),("seven","в семь"),("eight","в восемь")])
+        ]
+    },
+    "В ресторане": {
+        "subtopics": ["Заказ еды", "Напитки", "Просьба к официанту", "Оплата счёта"],
+        "items": [
+            ("Could I see the menu, please?", "Можно посмотреть меню, пожалуйста?", "Could I — вежливая просьба.", []),
+            ("I would like {item}, please.", "Я бы хотел {item_ru}, пожалуйста.", "Would like — вежливое «хотел бы».", [("a cup of tea","чашку чая"),("a glass of water","стакан воды"),("the chicken","курицу")]),
+            ("Could we have the bill, please?", "Можно нам счёт, пожалуйста?", "Could we have — вежливая просьба «можно нам».", []),
+            ("The food is very good.", "Еда очень вкусная.", "The food — еда; is используется с одним предметом.", [])
+        ]
+    },
+    "На прогулке": {
+        "subtopics": ["Планы на прогулку", "Погода", "Парк и город", "Встреча"],
+        "items": [
+            ("The weather is {weather} today.", "Сегодня погода {weather_ru}.", "The weather is — погода ...; с weather используем is.", [("sunny","солнечная"),("warm","тёплая"),("cloudy","облачная")]),
+            ("Let's walk in the {place}.", "Давай прогуляемся в {place_ru}.", "Let's + walk — предложение сделать что-то вместе.", [("park","парке"),("city centre","центре города"),("garden","саду")]),
+            ("Do you want to go for a walk?", "Ты хочешь пойти погулять?", "Do you want — вопрос с do и начальной формой want.", [])
+        ]
+    },
+    "Знакомство": {
+        "subtopics": ["Первое знакомство", "Имя и страна", "Работа и интересы", "Вежливые вопросы"],
+        "items": [
+            ("What is your name?", "Как тебя зовут?", "What is — вопрос «как / что» с формой is.", []),
+            ("Where are you from?", "Откуда ты?", "Where are — вопрос о происхождении; are используется с you.", []),
+            ("What do you do?", "Кем ты работаешь? / Чем занимаешься?", "Вопрос о профессии или обычной деятельности.", []),
+            ("Nice to meet you.", "Приятно познакомиться.", "Устойчивая фраза при знакомстве.", [])
+        ]
+    },
+    "В аэропорту": {
+        "subtopics": ["Регистрация", "Паспортный контроль", "Посадка", "Багаж"],
+        "items": [
+            ("Where is the check-in desk?", "Где стойка регистрации?", "Where is — вопрос о местонахождении.", []),
+            ("Here is my passport.", "Вот мой паспорт.", "Here is — вот; так показывают или передают предмет.", []),
+            ("What time does boarding start?", "Во сколько начинается посадка?", "После does используем начальную форму start.", []),
+            ("Where can I collect my luggage?", "Где я могу получить свой багаж?", "Can + collect — могу получить; после can глагол без окончания.", [])
+        ]
+    },
+    "В гостинице": {
+        "subtopics": ["Заселение", "Бронирование", "Услуги гостиницы", "Выезд"],
+        "items": [
+            ("I have a reservation.", "У меня есть бронирование.", "I have — у меня есть.", []),
+            ("Is breakfast included?", "Завтрак включён?", "Is ставится перед breakfast, чтобы задать вопрос.", []),
+            ("What time is check-out?", "Во сколько выезд?", "What time is — вопрос о времени.", []),
+            ("Could I have the room key, please?", "Можно мне ключ от номера, пожалуйста?", "Could I have — вежливая просьба.", [])
+        ]
+    },
+    "С семьёй": {
+        "subtopics": ["Дома", "С детьми", "Семейные планы", "Домашние дела"],
+        "items": [
+            ("I am helping my {person}.", "Я помогаю своему {person_ru}.", "I am helping — я сейчас помогаю; am + глагол-ing.", [("son","сыну"),("daughter","дочери"),("wife","жене")]),
+            ("We are having dinner together.", "Мы ужинаем вместе.", "We are having — мы сейчас ужинаем.", []),
+            ("My {person} is at home.", "Мой {person_ru} дома.", "С одним человеком или предметом используем is.", [("son","сын"),("brother","брат"),("father","отец")]),
+            ("What time do the children come home?", "Во сколько дети возвращаются домой?", "Do используется в вопросе с множественным числом children.", [])
+        ]
+    },
+    "У врача": {
+        "subtopics": ["Запись на приём", "Описание самочувствия", "Вопросы врача", "Аптека"],
+        "items": [
+            ("I have a headache.", "У меня болит голова.", "I have — у меня есть; headache — головная боль.", []),
+            ("I do not feel well.", "Я плохо себя чувствую.", "Do not + feel — отрицание в Present Simple.", []),
+            ("How long have you had this problem?", "Как давно у вас эта проблема?", "How long — как долго; have had — состояние продолжается до настоящего момента.", []),
+            ("I need to see a doctor.", "Мне нужно обратиться к врачу.", "Need to + see — нужно обратиться / увидеть.", [])
+        ]
+    },
+    "По телефону": {
+        "subtopics": ["Позвонить человеку", "Оставить сообщение", "Попросить повторить", "Рабочий звонок"],
+        "items": [
+            ("Can I speak to {person}, please?", "Можно поговорить с {person_ru}, пожалуйста?", "Can I speak to — можно поговорить с.", [("the manager","менеджером"),("John","Джоном"),("the doctor","врачом")]),
+            ("I will call you back.", "Я перезвоню тебе.", "Will + call back — перезвоню в будущем.", []),
+            ("Could you speak more slowly, please?", "Не могли бы вы говорить медленнее, пожалуйста?", "Could you — вежливая просьба; speak — говорить.", []),
+            ("The line is very bad.", "Связь очень плохая.", "The line is — связь; is используется с одним предметом.", [])
+        ]
+    },
+    "На стройке": {
+        "subtopics": ["Инструменты", "Задания", "Безопасность", "Общение с бригадой"],
+        "items": [
+            ("Where is the {item}?", "Где {item_ru}?", "Where is — вопрос о местонахождении.", [("hammer","молоток"),("ladder","лестница"),("drill","дрель")]),
+            ("Please bring the {item}.", "Пожалуйста, принеси {item_ru}.", "Bring — просьба-команда; глагол в начальной форме.", [("hammer","молоток"),("ladder","лестницу"),("tools","инструменты")]),
+            ("We must wear safety helmets.", "Мы должны носить защитные каски.", "Must + wear — должны носить; после must глагол без окончания.", []),
+            ("Is this area safe?", "Эта зона безопасна?", "Is ставится перед this area в вопросе.", [])
+        ]
+    },
+    "Покупка одежды": {
+        "subtopics": ["Размер", "Цвет", "Примерка", "Оплата и возврат"],
+        "items": [
+            ("Do you have this shirt in {colour}?", "У вас есть эта рубашка {colour_ru} цвета?", "Do you have — вопрос «у вас есть».", [("black","чёрного"),("blue","синего"),("white","белого")]),
+            ("Can I try it on?", "Можно мне это примерить?", "Can I — могу ли я; try on — примерить.", []),
+            ("It is too small for me.", "Она слишком мала для меня.", "Too small — слишком маленькая; for me — для меня.", []),
+            ("Do you have a larger size?", "У вас есть размер побольше?", "Larger — сравнительная форма от large.", [])
+        ]
+    },
+    "Учёба": {
+        "subtopics": ["Урок", "Домашнее задание", "Вопрос учителю", "Экзамен"],
+        "items": [
+            ("I do not understand this question.", "Я не понимаю этот вопрос.", "Do not understand — не понимаю; отрицание в Present Simple.", []),
+            ("Could you explain this rule, please?", "Не могли бы вы объяснить это правило?", "Could you — вежливая просьба.", []),
+            ("I have finished my homework.", "Я закончил домашнее задание.", "Have finished — уже закончил; результат важен сейчас.", []),
+            ("When is the next lesson?", "Когда следующий урок?", "When is — вопрос о времени.", [])
+        ]
+    },
+    "В банке": {
+        "subtopics": ["Открытие счёта", "Карта", "Перевод денег", "Вопрос сотруднику"],
+        "items": [
+            ("I would like to open an account.", "Я хотел бы открыть счёт.", "Would like to — вежливое «хотел бы».", []),
+            ("Can I pay by card?", "Можно оплатить картой?", "Can I — могу ли я; pay — платить.", []),
+            ("I need to transfer some money.", "Мне нужно перевести немного денег.", "Need to + transfer — нужно перевести.", []),
+            ("Where can I find the cash machine?", "Где я могу найти банкомат?", "Can + find — могу найти; после can глагол без окончания.", [])
+        ]
+    },
+    "Поиск квартиры": {
+        "subtopics": ["Просмотр квартиры", "Цена аренды", "Условия", "Договор"],
+        "items": [
+            ("Is the apartment still available?", "Квартира ещё свободна?", "Is ставится в начале вопроса.", []),
+            ("How much is the rent?", "Сколько стоит аренда?", "How much is — вопрос о сумме.", []),
+            ("Are bills included in the rent?", "Коммунальные платежи включены в аренду?", "Are используется с множественным числом bills.", []),
+            ("I would like to see the apartment.", "Я хотел бы посмотреть квартиру.", "Would like to — вежливое «хотел бы».", [])
+        ]
+    }
+}
+
+def ensure_tables():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS situation_trainer_attempts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, situation TEXT NOT NULL,
+            subtopic TEXT NOT NULL, level TEXT NOT NULL, mode TEXT NOT NULL,
+            prompt TEXT NOT NULL, expected TEXT NOT NULL, user_answer TEXT NOT NULL,
+            is_correct INTEGER NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )""")
+
+def _make_sentence(situation, level):
+    template = random.choice(BANK[situation]["items"])
+    en_template, ru_template, grammar, options = template
+    values = {}
+    fields = re.findall(r"\{([a-z_]+)\}", en_template)
+    if fields and options:
+        en_value, ru_value = random.choice(options)
+        for field in fields:
+            values[field] = en_value
+            values[field + "_ru"] = ru_value
+    en = en_template.format(**values)
+    ru = ru_template.format(**values)
+    if level in ("A2", "B1", "B2") and not en.endswith("?") and random.random() < {"A2":0.25,"B1":0.4,"B2":0.55}[level]:
+        additions = {
+            "A2": (" because I want to improve my skills.", " потому что я хочу улучшить свои навыки."),
+            "B1": (" although I do not have much experience.", " хотя у меня не так много опыта."),
+            "B2": (" so that we can complete the task on time.", " чтобы мы могли закончить задание вовремя.")
+        }
+        extra = additions[level]
+        en += extra[0]
+        ru += extra[1]
+    return {"en":en, "ru":ru, "grammar":grammar}
+
+def _speak(text, key, label="🔊 Слушать"):
+    import json
+    spoken = json.dumps(text)
+    html = f"""
+    <button id="{key}" style="border:1px solid #cbd5e1;border-radius:9px;padding:8px 13px;background:#eff6ff;color:#1e3a8a;font-weight:600;cursor:pointer">{label}</button>
+    <script>
+    document.getElementById("{key}").addEventListener("click", function() {{
+      if (!window.speechSynthesis) {{ this.textContent = "Озвучка недоступна"; return; }}
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance({spoken});
+      utterance.lang = "en-GB";
+      utterance.rate = 0.86;
+      window.speechSynthesis.speak(utterance);
+    }});
+    </script>
+    """
+    components.html(html, height=48)
+
+def _grammar_explanation(sentence):
+    st.markdown("#### Простое объяснение")
+    st.write(sentence["grammar"])
+    meanings = {
+        "I":"я — человек, который говорит о себе", "my":"мой / моя", "you":"ты / вы", "we":"мы",
+        "is":"форма be для одного человека или предмета", "am":"форма be, которая используется с I",
+        "are":"форма be для you / we / they", "do":"вспомогательное слово в вопросах и отрицаниях",
+        "does":"вспомогательное слово в вопросах с he / she / it", "can":"могу; после него глагол без окончания",
+        "could":"могли бы; вежливая просьба", "will":"помогает говорить о будущем", "would":"вежливая форма, например would like",
+        "have":"иметь; также помогает строить некоторые времена", "has":"форма have для he / she / it",
+        "the":"слово перед конкретным предметом или человеком", "a":"маленькое слово перед одним предметом",
+        "to":"часто ставится перед глаголом", "for":"для; look for означает «искать»", "with":"с / вместе с",
+        "at":"перед точным временем", "in":"в / внутри", "not":"делает предложение отрицательным — «не»",
+        "because":"потому что", "although":"хотя", "should":"следует; после него глагол без окончания",
+        "must":"должен; после него глагол без окончания"
+    }
+    st.write("Разберём некоторые важные слова:")
+    found = False
+    for word in re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?", sentence["en"]):
+        meaning = meanings.get(word.lower())
+        if meaning:
+            st.markdown(f"- **{word}** — {meaning}.")
+            found = True
+    if not found:
+        st.caption("Это готовое выражение. Сначала запомни его целиком, затем потренируйся произносить.")
+    st.caption("Простое правило: сначала найди, о ком говорится, затем — какое действие происходит.")
+
+def render_life_situation_trainer(save_result=None):
+    ensure_tables()
+    st.subheader("Тренажёр жизненных ситуаций")
+    st.caption("Один тренажёр для разных ситуаций. Меняй ситуацию в верхнем меню — задания переключатся вместе с ней.")
+    situation = st.selectbox("Выбери жизненную ситуацию", list(BANK.keys()), key="unified_situation")
+    config = BANK[situation]
+    subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
+    level = st.selectbox("Уровень английского", ["A1","A2","B1","B2"], key="unified_level")
+    mode = st.radio("Режим тренировки", ["Собираю предложение из слов","Перевожу самостоятельно"], horizontal=True, key="unified_mode")
+    st.divider()
+
+    state = f"unified_{situation}_{subtopic}_{level}"
+    if state not in st.session_state:
+        st.session_state[state] = _make_sentence(situation, level)
+    current = st.session_state[state]
+    st.markdown(f"### {situation} · {subtopic}")
+    st.caption(f"Уровень {level} · {mode}")
+
+    if mode == "Собираю предложение из слов":
+        st.markdown("#### Переведи предложение на английский")
+        st.markdown(f"## {current['ru']}")
+        tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\w\s]", current["en"])
+        order_key, picked_key = state+"_order", state+"_picked"
+        if order_key not in st.session_state or st.session_state.get(order_key+"_source") != current["en"]:
+            order = list(range(len(tokens)))
+            random.shuffle(order)
+            st.session_state[order_key] = order
+            st.session_state[picked_key] = []
+            st.session_state[order_key+"_source"] = current["en"]
+            st.session_state.pop(state+"_feedback", None)
+        picked = st.session_state[picked_key]
+        st.write("**Твоя сборка:**")
+        st.info(" ".join(tokens[i] for i in picked) if picked else "Нажимай на английские слова в правильном порядке.")
+        cols = st.columns(4)
+        for pos, token_id in enumerate(st.session_state[order_key]):
+            if token_id not in picked and cols[pos%4].button(tokens[token_id], key=f"{state}_word_{token_id}"):
+                st.session_state[picked_key].append(token_id)
+                st.rerun()
+        a,b,c = st.columns(3)
+        if a.button("Отменить", key=state+"_undo", disabled=not picked):
+            st.session_state[picked_key] = picked[:-1]
+            st.rerun()
+        if b.button("Очистить", key=state+"_clear"):
+            st.session_state[picked_key] = []
+            st.rerun()
+        if c.button("Проверить", type="primary", key=state+"_check"):
+            assembled = " ".join(tokens[i] for i in picked)
+            norm = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+            ok = norm(assembled) == norm(current["en"])
+            st.session_state[state+"_feedback"] = (ok, assembled)
+            if save_result: save_result(current["en"], f"situation:{situation}:{level}:builder", assembled, ok)
+            with sqlite3.connect(DB_PATH) as conn:
+                conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                    (situation,subtopic,level,"Сборка",current["ru"],current["en"],assembled,int(ok)))
+        feedback = st.session_state.get(state+"_feedback")
+        if feedback:
+            if feedback[0]: st.success("Правильно! Ты собрал предложение.")
+            else: st.error("Пока неверно. Правильный вариант: " + current["en"])
+            _speak(current["en"], "tts_builder")
+    else:
+        st.markdown("#### Переведи самостоятельно")
+        st.markdown(f"## {current['ru']}")
+        answer_key = state+"_typed"
+        typed = st.text_input("Напиши свой вариант на английском", key=answer_key)
+        if st.button("Проверить перевод", type="primary", key=state+"_typed_check"):
+            norm = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+            ok = bool(typed.strip()) and norm(typed) == norm(current["en"])
+            st.session_state[state+"_typed_feedback"] = (ok,current["en"])
+            if save_result and typed.strip(): save_result(current["en"], f"situation:{situation}:{level}:translation", typed, ok)
+            with sqlite3.connect(DB_PATH) as conn:
+                conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                    (situation,subtopic,level,"Самостоятельный перевод",current["ru"],current["en"],typed,int(ok)))
+        feedback = st.session_state.get(state+"_typed_feedback")
+        if feedback:
+            if feedback[0]: st.success("Правильно! Ты самостоятельно перевёл предложение.")
+            else: st.error("Пока есть ошибки. Правильный вариант: " + feedback[1])
+            _speak(current["en"], "tts_translation")
+
+    with st.expander("📚 Открыть словарь по этой ситуации"):
+        entries = []
+        for _,_,_,options in config["items"]:
+            entries.extend(options)
+        seen = set()
+        for english,russian in entries:
+            if english not in seen:
+                seen.add(english)
+                st.markdown(f"**{english}** — {russian}")
+                _speak(english, "tts_vocab_"+str(len(seen)), "🔊 Прослушать")
+        if not seen:
+            st.info("Для этой подтемы пока используются готовые выражения. Их произношение доступно после проверки ответа.")
+    with st.expander("📖 Разбор грамматики простыми словами"):
+        _grammar_explanation(current)
+
+    if st.button("Следующее новое предложение →", type="primary", key=state+"_next"):
+        st.session_state[state] = _make_sentence(situation, level)
+        for suffix in ["_order","_picked","_feedback","_typed_feedback","_typed"]:
+            st.session_state.pop(state+suffix, None)
+        st.rerun()
+
+    with st.expander("📊 Статистика по ситуациям"):
+        with sqlite3.connect(DB_PATH) as conn:
+            rows = conn.execute("""SELECT situation, level, mode, COUNT(*), SUM(is_correct)
+                FROM situation_trainer_attempts GROUP BY situation, level, mode
+                ORDER BY situation, level, mode""").fetchall()
+        if rows:
+            for name, row_level, row_mode, total, correct in rows:
+                st.write(f"**{name} · {row_level} · {row_mode}:** {correct}/{total} правильно ({round(100*correct/total)}%).")
+        else:
+            st.info("Статистика появится после первых проверенных заданий.")
