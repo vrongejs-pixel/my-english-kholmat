@@ -158,7 +158,7 @@ CURRICULUM = {
         ("Попроси собеседника повторить медленнее.", "Could you say that again more slowly, please?", "Could you — вежливая просьба; more slowly — медленнее.", "Could you say that again more slowly, please?", "Попроси собеседника повторить медленнее?", "Could you — вежливая просьба; more slowly — медленнее.")
     ],
     ("По телефону", "Рабочий звонок", "A2"): [
-        ("Сформулируй на рабочий звонок и назови компанию.", "Good morning, this is the office. How can I help you?", "This is — стандартное представление по телефону; How can I help — чем могу помочь.", "Good morning, this is the office?", "Ответь на рабочий звонок и назови компанию?", "This is — стандартное представление по телефону; How can I help — чем могу помочь.")
+        ("Ответь на рабочий звонок, назови компанию и предложи помощь звонящему.", "Good morning, you've reached Brightway Services. My name is Alex. How may I direct your call?", "You've reached — «вы дозвонились до». How may I — более формальный вариант How can I. Direct your call — соединить с нужным отделом.", "Could I speak to the person responsible for deliveries, please?", "Могу я поговорить с человеком, который отвечает за доставку?", "Responsible for — отвечающий за; Could I speak to — вежливая просьба поговорить."),
     ],
     ("У врача", "Описание самочувствия", "A1"): [
         ("Скажи врачу, что у тебя болит горло.", "I have a sore throat.", "Sore throat — боль в горле.", "I have a sore throat?", "Скажи врачу, что у тебя болит горло?", "Sore throat — боль в горле.")
@@ -170,25 +170,25 @@ CURRICULUM = {
         ("Скажи, что хотите провести выходные вместе.", "We want to spend the weekend together.", "Spend time — проводить время; together — вместе.", "We want to spend the weekend together?", "Скажи, что хотите провести выходные вместе?", "Spend time — проводить время; together — вместе.")
     ],
     ("С семьёй", "Домашние дела", "A2"): [
-        ("Сформулируй помочь накрыть на стол.", "Can you help me set the table?", "Can you help me — можешь помочь; set the table — накрыть на стол.", "Can you help me set the table?", "Попроси помочь накрыть на стол?", "Can you help me — можешь помочь; set the table — накрыть на стол.")
+        ("Попроси кого-нибудь помочь накрыть на стол, пока ты готовишь ужин.", "Could you help me set the table while I finish making dinner?", "Could you help me — вежливая просьба. While — пока/в то время как. Finish making — закончить готовить.", "Who is going to wash the dishes after dinner?", "Кто будет мыть посуду после ужина?", "Going to — план или ожидаемое действие; wash the dishes — мыть посуду."),
     ],
     ("Поиск квартиры", "Просмотр квартиры", "A1"): [
         ("Спроси, когда можно посмотреть квартиру.", "When can I come and view the apartment?", "View an apartment — осмотреть квартиру.", "When can I come and view the apartment?", "Спроси, когда можно посмотреть квартиру?", "View an apartment — осмотреть квартиру.")
     ],
     ("Поиск квартиры", "Цена аренды", "A2"): [
-        ("Сформулируй, сколько стоит аренда в месяц.", "How much is the rent per month?", "Rent — арендная плата; per month — в месяц.", "How much is the rent per month?", "Спроси, сколько стоит аренда в месяц?", "Rent — арендная плата; per month — в месяц.")
+        ("Уточни ежемесячную стоимость аренды и спроси, включены ли коммунальные услуги.", "How much is the monthly rent, and are the utility bills included?", "Monthly rent — ежемесячная аренда. Utility bills — коммунальные счета. Included — включены в стоимость.", "Does the rent include heating and water?", "В стоимость аренды входят отопление и вода?", "Does ... include — вопрос в Present Simple; после does глагол include без окончания."),
     ],
     ("Учёба", "Вопрос учителю", "A1"): [
         ("Спроси учителя, как произносится новое слово.", "How do you pronounce this word?", "Pronounce — произносить.", "How do you pronounce this word?", "Спроси учителя, как произносится новое слово?", "Pronounce — произносить.")
     ],
     ("Учёба", "Домашнее задание", "A2"): [
-        ("Сформулируй, что закончил домашнее задание.", "I've finished my homework.", "I've finished — Present Perfect, результат важен сейчас.", "I've finished my homework?", "Скажи, что закончил домашнее задание?", "I've finished — Present Perfect, результат важен сейчас.")
+        ("Скажи учителю, что закончил домашнее задание, но хочешь проверить один ответ.", "I've finished the homework, but I'd like to check one of my answers before I hand it in.", "I've finished — Present Perfect: результат важен сейчас. But — но. Hand it in — сдать работу.", "Have you checked your answers carefully?", "Ты внимательно проверил свои ответы?", "Have you checked — Present Perfect о действии, результат которого важен сейчас; carefully — внимательно."),
     ],
     ("В банке", "Открытие счёта", "A1"): [
         ("Скажи сотруднику, что хочешь открыть банковский счёт.", "I'd like to open a bank account, please.", "I'd like to open — я хотел бы открыть.", "I'd like to open a bank account, please?", "Скажи сотруднику, что хочешь открыть банковский счёт?", "I'd like to open — я хотел бы открыть.")
     ],
     ("В банке", "Карта", "A2"): [
-        ("Сформулируй, можно ли получить банковскую карту сегодня.", "Can I get my bank card today?", "Can I get — могу ли я получить.", "Can I get my bank card today?", "Спроси, можно ли получить банковскую карту сегодня?", "Can I get — могу ли я получить.")
+        ("Уточни, можно ли получить банковскую карту сегодня, и сколько времени занимает её выпуск.", "Would I be able to collect my bank card today, or does it usually take a few working days?", "Would I be able to — вежливо спросить о возможности. Usually — обычно. Working days — рабочие дни.", "Have you received a text message saying your card is ready?", "Вы получили SMS о том, что ваша карта готова?", "Have you received — Present Perfect; saying your card is ready — сообщение о готовности карты."),
     ],
 
 
@@ -202,7 +202,7 @@ CURRICULUM = {
         ("Пригласи друга выпить кофе завтра.", "Would you like to have coffee with me tomorrow?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.", "Would you like to have coffee with me tomorrow?", "Пригласи друга выпить кофе завтра?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.")
     ],
     ("С другом", "Повседневный разговор", "A2"): [
-        ("Сформулируй друга, как прошёл его день.", "How was your day?", "How was — как прошёл; your day — твой день.", "How was your day?", "Спроси друга, как прошёл его день?", "How was — как прошёл; your day — твой день.")
+        ("Спроси друга, как прошёл его день, и поинтересуйся, что интересного произошло.", "How has your day been so far? Have you done anything interesting?", "How has ... been — Present Perfect о том, как проходит день до настоящего момента. So far — пока что. Have you done — вопрос о недавнем опыте.", "Was it a busy day at work?", "На работе сегодня был напряжённый день?", "Was — Past Simple для завершённого дня или периода; busy — насыщенный, напряжённый."),
     ],
     ("На прогулке", "Погода", "A1"): [
         ("Скажи, что сегодня холодно и ветрено.", "It's cold and windy today.", "It's — it is; windy — ветрено.", "It's cold and windy today?", "Скажи, что сегодня холодно и ветрено?", "It's — it is; windy — ветрено.")
@@ -313,7 +313,7 @@ CURRICULUM = {
         ("Сформулируй вызвать помощь.", "Please, could you call for help?", "Could you — вежливая просьба; call for help — вызвать помощь.", "Please, could you call for help?", "Попроси вызвать помощь?", "Could you — вежливая просьба; call for help — вызвать помощь.")
     ],
     ("На транспорте", "Автобус и остановка", "A2"): [
-        ("Сформулируй, останавливается ли этот автобус возле центра.", "Does this bus stop near the city centre?", "Does this bus stop — останавливается ли этот автобус.", "Does this bus stop near the city centre?", "Спроси, останавливается ли этот автобус возле центра?", "Does this bus stop — останавливается ли этот автобус.")
+        ("Уточни у водителя, останавливается ли автобус возле центра города, и сколько ехать.", "Does this bus stop near the city centre? How long does it usually take to get there?", "Does this bus stop — вопрос в Present Simple. How long does it take — сколько времени занимает. Usually — обычно.", "Would you mind telling me when I should get off for the city centre?", "Не могли бы вы сказать, когда мне выходить, чтобы попасть в центр города?", "Would you mind telling me — очень вежливая просьба; get off — выходить из транспорта."),
     ],
     ("На транспорте", "Покупка билета", "A1"): [
         ("Попроси билет до центра города.", "A ticket to the city centre, please.", "A ticket to — билет до; please — пожалуйста.", "A ticket to the city centre, please?", "Попроси билет до центра города?", "A ticket to — билет до; please — пожалуйста.")
@@ -340,7 +340,7 @@ CURRICULUM = {
         ("Спроси друга, как прошёл его день.", "How was your day?", "How was — как прошёл; your day — твой день.", "How was your day?", "Спроси друга, как прошёл его день?", "How was — как прошёл; your day — твой день.")
     ],
     ("С другом", "Приглашение", "A2"): [
-        ("Пригласи друга выпить кофе завтра.", "Would you like to have coffee with me tomorrow?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.", "Would you like to have coffee with me tomorrow?", "Пригласи друга выпить кофе завтра?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.")
+        ("Пригласи друга выпить кофе завтра и предложи встретиться после обеда.", "Would you like to meet for a coffee tomorrow? I'm free after lunch, if that works for you.", "Would you like to — приглашение. I'm free — я свободен. If that works for you — если тебе удобно.", "Are you doing anything tomorrow afternoon?", "Ты чем-нибудь занят завтра днём?", "Present Continuous может описывать запланированные дела на ближайшее будущее."),
     ],
     ("С другом", "Совместные дела", "A1"): [
         ("Предложи вместе сходить в магазин.", "Shall we go to the shop together?", "Shall we — предложение сделать что-то вместе; together — вместе.", "Shall we go to the shop together?", "Предложи вместе сходить в магазин?", "Shall we — предложение сделать что-то вместе; together — вместе.")
@@ -436,7 +436,7 @@ CURRICULUM = {
         ("Скажи, что хочешь выехать из номера.", "I'd like to check out, please.", "Check out — выехать из гостиницы.", "I'd like to check out, please?", "Скажи, что хочешь выехать из номера?", "Check out — выехать из гостиницы.")
     ],
     ("В гостинице", "Выезд", "A2"): [
-        ("Сформулируй, что хочешь выехать из номера.", "I'd like to check out, please.", "Check out — выехать из гостиницы.", "I'd like to check out, please?", "Скажи, что хочешь выехать из номера?", "Check out — выехать из гостиницы.")
+        ("Сообщи, что хочешь выехать из номера, и уточни, можно ли оставить багаж до вечера.", "I'd like to check out, please. Would it be possible to leave my luggage here until this evening?", "Check out — выехать из гостиницы. Would it be possible — вежливая просьба «возможно ли». Until this evening — до сегодняшнего вечера.", "Could you please check the minibar before I leave?", "Не могли бы вы проверить мини-бар перед моим отъездом?", "Could you please — вежливая просьба; before I leave — перед тем, как я уйду."),
     ],
     ("С семьёй", "Дома", "A1"): [
         ("Скажи, что вернёшься домой после работы.", "I'll be home after work.", "I'll be — I will be; after work — после работы.", "I'll be home after work?", "Скажи, что вернёшься домой после работы?", "I'll be — I will be; after work — после работы.")
@@ -538,7 +538,7 @@ CURRICULUM = {
         ("Скажи, что закончил домашнее задание.", "I've finished my homework.", "I've finished — Present Perfect, результат важен сейчас.", "I've finished my homework?", "Скажи, что закончил домашнее задание?", "I've finished — Present Perfect, результат важен сейчас.")
     ],
     ("Учёба", "Вопрос учителю", "A2"): [
-        ("Сформулируй учителя, как произносится новое слово.", "How do you pronounce this word?", "Pronounce — произносить.", "How do you pronounce this word?", "Спроси учителя, как произносится новое слово?", "Pronounce — произносить.")
+        ("Попроси учителя объяснить значение нового слова и привести пример его использования.", "Could you explain what this new word means and give me an example, please?", "Could you explain — вежливая просьба. What this word means — косвенный вопрос с прямым порядком слов. Give me an example — привести пример.", "Can you use this word in a sentence?", "Можете использовать это слово в предложении?", "Can you — просьба или вопрос о возможности; in a sentence — в предложении."),
     ],
     ("Учёба", "Экзамен", "A1"): [
         ("Спроси, когда начнётся экзамен.", "What time does the exam start?", "What time — во сколько; does ... start — начинается ли.", "What time does the exam start?", "Спроси, когда начнётся экзамен?", "What time — во сколько; does ... start — начинается ли.")
@@ -547,7 +547,7 @@ CURRICULUM = {
         ("Сформулируй, когда начнётся экзамен.", "What time does the exam start?", "What time — во сколько; does ... start — начинается ли.", "What time does the exam start?", "Спроси, когда начнётся экзамен?", "What time — во сколько; does ... start — начинается ли.")
     ],
     ("В банке", "Открытие счёта", "A2"): [
-        ("Сформулируй сотруднику, что хочешь открыть банковский счёт.", "I'd like to open a bank account, please.", "I'd like to open — я хотел бы открыть.", "I'd like to open a bank account, please?", "Скажи сотруднику, что хочешь открыть банковский счёт?", "I'd like to open — я хотел бы открыть.")
+        ("Обратись к сотруднику банка, чтобы открыть счёт, и уточни, какие документы нужны.", "I'd like to open a bank account. Could you tell me which documents I need to bring?", "I'd like to — вежливая просьба. Which documents I need to bring — косвенный вопрос, порядок слов как в утверждении.", "Would you prefer a current account or a savings account?", "Вы предпочитаете текущий счёт или сберегательный счёт?", "Would you prefer — вежливый вопрос о предпочтении; savings account — сберегательный счёт."),
     ],
     ("В банке", "Карта", "A1"): [
         ("Спроси, можно ли получить банковскую карту сегодня.", "Can I get my bank card today?", "Can I get — могу ли я получить.", "Can I get my bank card today?", "Спроси, можно ли получить банковскую карту сегодня?", "Can I get — могу ли я получить.")
@@ -565,7 +565,7 @@ CURRICULUM = {
         ("Сформулируй сотрудника, где можно получить выписку со счёта.", "Where can I get a statement for my account?", "Statement — выписка; account — счёт.", "Where can I get a statement for my account?", "Спроси сотрудника, где можно получить выписку со счёта?", "Statement — выписка; account — счёт.")
     ],
     ("Поиск квартиры", "Просмотр квартиры", "A2"): [
-        ("Сформулируй, когда можно посмотреть квартиру.", "When can I come and view the apartment?", "View an apartment — осмотреть квартиру.", "When can I come and view the apartment?", "Спроси, когда можно посмотреть квартиру?", "View an apartment — осмотреть квартиру.")
+        ("Договорись о просмотре квартиры и уточни, можно ли прийти после работы.", "Would it be possible to view the apartment after work tomorrow? I can be there at around six.", "Would it be possible — вежливый запрос. View the apartment — осмотреть квартиру. At around six — примерно в шесть.", "How many people would be living in the apartment?", "Сколько человек будет жить в квартире?", "Would be living — Future Continuous в вопросе о предполагаемой ситуации."),
     ],
     ("Поиск квартиры", "Цена аренды", "A1"): [
         ("Спроси, сколько стоит аренда в месяц.", "How much is the rent per month?", "Rent — арендная плата; per month — в месяц.", "How much is the rent per month?", "Спроси, сколько стоит аренда в месяц?", "Rent — арендная плата; per month — в месяц.")
