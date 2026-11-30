@@ -471,9 +471,8 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
     if level == "B1":
         pool = [item for item in B1_BANK.get(situation, []) if item[0] == subtopic]
         if not pool:
-            pool = B1_BANK.get(situation, [])
-        if not pool:
-            raise ValueError(f"Для ситуации «{situation}» пока нет проверенных заданий B1.")
+            # Не подменяем выбранную подтему материалом из другой темы.
+            return None
         history_key = f"_b1_history_{situation}_{subtopic}_{'q' if question_only else 's'}"
         history = st.session_state.get(history_key, [])
         candidates = []
@@ -862,6 +861,10 @@ def render_life_situation_trainer(save_result=None):
     if state not in st.session_state:
         st.session_state[state] = _make_sentence(situation, level, subtopic)
     current = st.session_state[state]
+    if current is None:
+        st.info(f"Для уровня {level} и подтемы «{subtopic}» пока готовятся отдельные проверенные задания. Мы не будем показывать случайные предложения из других тем.")
+        st.caption("Выбери другую подтему или уровень, для которых уже есть подходящий материал.")
+        return
     study_sentence = current
     note_mode = mode
     st.markdown(f"### {situation} · {subtopic}")
@@ -911,6 +914,9 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
+        if level != "B1":
+            st.info(f"Для уровня {level} вопросы по подтеме «{subtopic}» ещё не подготовлены. Чтобы не тренировать случайные вопросы из другой темы, этот режим пока доступен только там, где есть точный тематический материал.")
+            return
         if level == "B1":
             qkey = state + "_question"
             if qkey not in st.session_state:
@@ -919,16 +925,8 @@ def render_life_situation_trainer(save_result=None):
             q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
             questions = [q_data]
         else:
-            questions = [item for item in config["items"] if item[0].strip().endswith("?")]
-            if not questions:
-                st.info("В этой ситуации пока нет готовых вопросов. Выбери другой режим или ситуацию.")
-            else:
-                qkey = state + "_question"
-                if qkey not in st.session_state:
-                    st.session_state[qkey] = random.choice(questions)
-                q_en, q_ru, q_grammar, _ = st.session_state[qkey]
-            if questions:
-                study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
+            # Все режимы вопросов выше ограничены точным тематическим банком B1.
+            questions = []
         if level == "B1":
             study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
             if mode == "Понимаю вопрос":
