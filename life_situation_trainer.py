@@ -1013,6 +1013,9 @@ def render_life_situation_trainer(save_result=None):
             st.session_state[state+"_question_feedback"] = (ok, expected)
             if mode != "Отвечаю своими словами" and save_result and typed.strip():
                 save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
+            if mode != "Отвечаю своими словами" and typed.strip():
+                prompt_text = q_ru if mode == "Сам задаю вопрос" else q_en
+                _schedule_situation_review(situation, subtopic, level, mode, prompt_text, expected, typed, ok)
             if mode != "Отвечаю своими словами":
                 with sqlite3.connect(DB_PATH) as conn:
                     conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
@@ -1072,6 +1075,34 @@ def render_life_situation_trainer(save_result=None):
                 VALUES (?,?,?,?,?,?,?)""",
                 (situation,subtopic,level,mode,note_prompt,note_expected,study_sentence.get("grammar","")))
         st.success("Сохранено в твоих заметках!")
+
+    with st.expander("🧠 Повторение ошибок по расписанию"):
+        with sqlite3.connect(DB_PATH) as conn:
+            due_reviews = conn.execute(
+                """SELECT id,situation,subtopic,level,mode,prompt,expected,interval_days
+                   FROM situation_trainer_review WHERE due_date<=date('now')
+                   ORDER BY due_date,id LIMIT 30"""
+            ).fetchall()
+        if not due_reviews:
+            st.success("На сегодня повторений нет. Ошибки будут появляться здесь по расписанию.")
+        else:
+            labels = {row[0]: f"{row[1]} · {row[2]} · {row[5][:55]}" for row in due_reviews}
+            chosen_id = st.selectbox("Выбери карточку для повторения",
+                [row[0] for row in due_reviews],
+                format_func=lambda item_id: labels[item_id], key=state+"_review_choice")
+            card = next(row for row in due_reviews if row[0] == chosen_id)
+            st.caption(f"{card[1]} · {card[2]} · {card[3]} · прошлый интервал: {card[7]} дн.")
+            st.markdown("**Переведи на английский:**")
+            st.write(card[5])
+            review_input = st.text_input("Твой ответ", key=state+f"_review_answer_{chosen_id}")
+            if st.button("Проверить повторение", key=state+"_review_check"):
+                clean = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+                review_ok = bool(review_input.strip()) and clean(review_input) == clean(card[6])
+                _schedule_situation_review(card[1],card[2],card[3],card[4],card[5],card[6],review_input,review_ok)
+                if review_ok:
+                    st.success("Отлично! Интервал до следующего повторения увеличен.")
+                else:
+                    st.error("Нужно повторить ещё раз. Правильный вариант: " + card[6])
 
     with st.expander("📝 Мои заметки — повторить сохранённые задания"):
         with sqlite3.connect(DB_PATH) as conn:
