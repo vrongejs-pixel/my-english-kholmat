@@ -707,8 +707,9 @@ def render_life_situation_trainer(save_result=None):
     st.caption(f"Уровень {level} · {mode}")
 
     if mode == "Собираю предложение из слов":
-        st.markdown("#### Переведи предложение на английский")
-        st.markdown(f"## {current['ru']}")
+        with st.container(key="sentence_prompt_sticky"):
+            st.markdown("#### 🇷🇺 Переведи предложение на английский")
+            st.markdown(f"### {current['ru']}")
         tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\w\s]", current["en"])
         order_key, picked_key = state+"_order", state+"_picked"
         if order_key not in st.session_state or st.session_state.get(order_key+"_source") != current["en"]:
@@ -722,9 +723,9 @@ def render_life_situation_trainer(save_result=None):
         st.write("**Твоя сборка:**")
         st.info(" ".join(tokens[i] for i in picked) if picked else "Нажимай на английские слова в правильном порядке.")
         with st.container(key="sentence_word_bank"):
-            cols = st.columns(4)
+            cols = st.columns(3)
             for pos, token_id in enumerate(st.session_state[order_key]):
-                if token_id not in picked and cols[pos%4].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
+                if token_id not in picked and cols[pos%3].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
                     st.session_state[picked_key].append(token_id)
                     st.rerun()
         a,b,c = st.columns(3)
