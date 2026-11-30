@@ -474,7 +474,7 @@ def ensure_tables():
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             situation TEXT NOT NULL, subtopic TEXT NOT NULL, level TEXT NOT NULL,
             mode TEXT NOT NULL, prompt TEXT NOT NULL, expected TEXT NOT NULL,
-            due_date TEXT NOT NULL DEFAULT (date('now')),
+            due_date TEXT NOT NULL,
             interval_days INTEGER NOT NULL DEFAULT 1,
             repetitions INTEGER NOT NULL DEFAULT 0,
             last_answer TEXT DEFAULT '',
@@ -877,7 +877,7 @@ def _render_personal_sentence_favorites():
         st.session_state[picked_key] = []
         st.rerun()
     if check_col.button("Проверить", type="primary", key=f"personal_favorite_check_{chosen_id}"):
-        normalize = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
+        normalize = lambda value: " ".join(re.findall(r"[a-zа-яё0-9']+", value.casefold()))
         if normalize(assembled) == normalize(english):
             st.success("Правильно! Ты собрал предложение.")
         else:
@@ -1092,7 +1092,8 @@ def render_life_situation_trainer(save_result=None):
                 format_func=lambda item_id: labels[item_id], key=state+"_review_choice")
             card = next(row for row in due_reviews if row[0] == chosen_id)
             st.caption(f"{card[1]} · {card[2]} · {card[3]} · прошлый интервал: {card[7]} дн.")
-            st.markdown("**Переведи на английский:**")
+            review_label = "Переведи на русский:" if card[4] == "Понимаю вопрос" else "Составь английский вопрос:" if card[4] == "Сам задаю вопрос" else "Переведи на английский:"
+            st.markdown(f"**{review_label}**")
             st.write(card[5])
             review_input = st.text_input("Твой ответ", key=state+f"_review_answer_{chosen_id}")
             if st.button("Проверить повторение", key=state+"_review_check"):
