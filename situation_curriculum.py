@@ -111,6 +111,32 @@ CURRICULUM = {
     ],
 }
 
+
+    ("На работе", "Общение с коллегами", "A1"): [
+        ("Поздоровайся с коллегой и спроси, как у него дела.", "Hi, how are you today?", "Hi — обычное приветствие. How are you? — вопрос о самочувствии или делах. Для ответа можно сказать I'm fine, thanks.", "How is your first day going?", "Как проходит твой первый день?", "How is ... going? спрашивает, как проходит процесс.")
+    ],
+    ("На работе", "Общение с коллегами", "A2"): [
+        ("Скажи коллеге, что ты закончил свою часть работы и можешь помочь.", "I've finished my part of the work, so I can help you now.", "I've finished — Present Perfect: работа уже закончена, результат важен сейчас. So означает «поэтому». Can help — могу помочь.", "Could you help me with this task?", "Не мог бы ты помочь мне с этим заданием?", "Could you — вежливая просьба; help me with — помочь мне с чем-либо.")
+    ],
+    ("Поиск работы", "Поиск вакансии", "A1"): [
+        ("Скажи, что ты ищешь работу водителем.", "I'm looking for a job as a driver.", "I'm looking for — я ищу сейчас. После job as называем профессию: a driver — водитель.", "What kind of job are you looking for?", "Какую работу ты ищешь?", "What kind of — какого типа; are you looking for — ты ищешь.")
+    ],
+    ("Поиск работы", "Условия работы", "A2"): [
+        ("Уточни, предоставляется ли обучение для новых сотрудников.", "Does the company provide training for new employees?", "Вопрос в Present Simple: Does + company + provide. После does глагол provide без -s. Training — обучение.", "Do you have any previous experience?", "У вас есть предыдущий опыт?", "Do you have — вопрос о наличии опыта.")
+    ],
+    ("В магазине", "Цена и оплата", "A1"): [
+        ("Спроси, сколько стоит эта вещь.", "How much is this item?", "How much is ...? — стандартный вопрос о цене. This означает «этот/эта/это» рядом с говорящим.", "Can I pay in cash?", "Можно заплатить наличными?", "Can I — могу ли я; pay in cash — платить наличными.")
+    ],
+    ("В магазине", "Цена и оплата", "A2"): [
+        ("Спроси, можно ли оплатить покупку картой или телефоном.", "Can I pay for this by card or with my phone?", "Pay for означает «платить за что-либо». By card — картой; with my phone — телефоном. В вопросе can ставится перед I.", "Would you like a receipt?", "Вам нужен чек?", "Would you like — вежливое предложение; a receipt — чек.")
+    ],
+    ("На улице", "Как найти дорогу", "A1"): [
+        ("Вежливо спроси, где находится автобусная остановка.", "Excuse me, where is the bus stop?", "Excuse me — вежливое начало вопроса к незнакомому человеку. Where is — где находится. Bus stop — автобусная остановка.", "Is it near here?", "Это недалеко отсюда?", "Is it — вопрос с be; near here — поблизости отсюда.")
+    ],
+    ("На улице", "Ориентиры", "A2"): [
+        ("Объясни дорогу: иди прямо, затем поверни налево у банка.", "Go straight ahead, then turn left at the bank.", "Go и turn — повелительные формы для инструкции. Then — затем. At the bank указывает точку, где нужно повернуть.", "How long does it take to get there?", "Сколько времени занимает дорога туда?", "How long does it take — сколько времени это занимает.")
+    ],
+
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
     return random.choice(pool) if pool else None
