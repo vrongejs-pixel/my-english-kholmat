@@ -511,7 +511,7 @@ CURRICULUM = {
         ("Сформулируй с бригадой и спроси, с чего начать.", "Morning, everyone. What should I start with?", "Everyone — все; what should I — что мне следует.", "Morning, everyone?", "Поздоровайся с бригадой и спроси, с чего начать?", "Everyone — все; what should I — что мне следует.")
     ],
     ("Покупка одежды", "Размер", "A2"): [
-        ("Вежливо попроси собеседника рассказать подробнее о теме «размер».", "Could you tell me a little more about the size?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+        ("Уточни, есть ли этот размер, и спроси, можно ли заказать его, если сейчас его нет.", "Do you have this size in stock? If not, could you order it for me?", "Do you have ... in stock? — есть ли в наличии. If not — если нет. Could you order — не могли бы вы заказать.", "Could you check whether this size is available in another branch?", "Не могли бы вы проверить, есть ли этот размер в другом филиале?", "Whether вводит косвенный вопрос с прямым порядком слов; available — доступен/есть в наличии.")
     ],
     ("Покупка одежды", "Цвет", "A1"): [
         ("Спроси, есть ли эта куртка в чёрном цвете.", "Do you have this jacket in black?", "In black — чёрного цвета.", "Do you have this jacket in black?", "Спроси, есть ли эта куртка в чёрном цвете?", "In black — чёрного цвета.")
