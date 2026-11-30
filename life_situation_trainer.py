@@ -4,7 +4,7 @@ import sqlite3
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
-from situation_curriculum import get_lesson
+from situation_curriculum import get_lesson, get_dialogue
 
 DB_PATH = Path(__file__).parent / "my_english_progress.db"
 
@@ -957,6 +957,14 @@ def render_life_situation_trainer(save_result=None):
     note_mode = mode
     st.markdown(f"### {situation} · {subtopic}")
     st.caption(f"Уровень {level} · {mode}")
+    if level in ("A1", "A2"):
+        dialogue = get_dialogue(situation, subtopic, level)
+        if dialogue:
+            with st.expander("🗣️ Мини-диалог этой ситуации", expanded=False):
+                for turn in dialogue:
+                    st.markdown(f"**{turn['speaker']}:** {turn['en']}")
+                    st.caption(turn["ru"])
+                    _speak(turn["en"], f"dialogue_{state}_{turn['speaker']}")
 
     if mode == "Собираю предложение из слов":
         with st.container(key="sentence_prompt_sticky"):
@@ -1172,7 +1180,7 @@ def render_life_situation_trainer(save_result=None):
                 st.rerun()
 
     if st.button("Следующее задание →", type="primary", key=state+"_next"):
-        if mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами") and level == "B1":
+        if mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
             st.session_state[state+"_question"] = _make_sentence(situation, level, subtopic, question_only=True)
         else:
             st.session_state[state] = _make_sentence(situation, level, subtopic)
