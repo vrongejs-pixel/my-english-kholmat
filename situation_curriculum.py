@@ -193,6 +193,44 @@ CURRICULUM = {
         ("Спроси, сколько времени займёт получение новой банковской карты.", "How long will it take to get a new bank card?", "How long will it take — сколько времени это займёт. Will + take — будущее; to get — чтобы получить.", "Would you like to receive a text message when it's ready?", "Хотите получить SMS, когда она будет готова?", "When it's ready — придаточная часть о будущем, после when используется Present Simple.")
     ],
 
+
+    ("На транспорте", "Автобус и остановка", "A1"): [
+        ("Спроси, идёт ли этот автобус в центр города.", "Does this bus go to the city centre?", "Does ставится в начале вопроса с this bus. После does глагол go идёт без окончания.", "Where can I buy a ticket?", "Где я могу купить билет?", "Where can I — где я могу; can + buy.")
+    ],
+    ("На транспорте", "Маршрут", "A2"): [
+        ("Объясни, что тебе нужно сделать пересадку на следующей станции.", "I need to change trains at the next station.", "Need to + глагол — нужно сделать. Change trains — пересесть на другой поезд. At the next station — на следующей станции.", "Which platform does the train leave from?", "С какой платформы отправляется поезд?", "Which platform — какая платформа; does ... leave — вопрос о расписании.")
+    ],
+    ("С другом", "Приглашение", "A1"): [
+        ("Пригласи друга выпить кофе после работы.", "Would you like to have coffee after work?", "Would you like to — вежливое приглашение. After work — после работы.", "What time shall we meet?", "Во сколько встретимся?", "Shall we — предложение договориться о совместном действии.")
+    ],
+    ("С другом", "Повседневный разговор", "A2"): [
+        ("Расскажи другу, что на прошлой неделе ты был занят, но сейчас у тебя больше свободного времени.", "I was busy last week, but I have more free time now.", "Was busy — был занят в прошлом. Last week указывает на завершённое прошлое. But противопоставляет две части.", "What did you do last weekend?", "Что ты делал в прошлые выходные?", "Did + начальная форма do в вопросе о прошлом.")
+    ],
+    ("На прогулке", "Погода", "A1"): [
+        ("Скажи, что сегодня солнечно и тепло.", "It's sunny and warm today.", "It's — сокращение it is. Sunny — солнечно, warm — тепло. Для погоды часто используем it is.", "What's the weather like today?", "Какая сегодня погода?", "What's ... like? спрашивает о характеристике.")
+    ],
+    ("На прогулке", "Планы на прогулку", "A2"): [
+        ("Предложи прогуляться в парке, если дождь прекратится.", "Let's walk in the park if the rain stops.", "Let's + глагол — предложение сделать что-то вместе. После if, когда говорим о реальном будущем, используем Present Simple: rain stops.", "Where would you like to go?", "Куда бы ты хотел пойти?", "Would like — вежливое выражение желания.")
+    ],
+    ("Знакомство", "Первое знакомство", "A1"): [
+        ("Поздоровайся, представься и скажи, что рад знакомству.", "Hello, I'm Alex. Nice to meet you.", "I'm — сокращение I am. Nice to meet you — устойчивая фраза при знакомстве.", "Where are you from?", "Откуда ты?", "Where are — вопрос о месте, откуда человек.")
+    ],
+    ("Знакомство", "Работа и интересы", "A2"): [
+        ("Расскажи новому знакомому, что работаешь водителем такси и любишь создавать видео.", "I work as a taxi driver, and I also enjoy making videos.", "Work as — работать кем-то. Enjoy + глагол-ing: enjoy making. Also означает «также».", "What do you enjoy doing in your free time?", "Чем тебе нравится заниматься в свободное время?", "Enjoy + глагол-ing; What do you enjoy doing — что тебе нравится делать.")
+    ],
+    ("На стройке", "Безопасность", "A1"): [
+        ("Попроси коллегу надеть защитный шлем.", "Please put on your safety helmet.", "Please делает просьбу вежливее. Put on — надеть. Safety helmet — защитная каска.", "Are you wearing your helmet?", "Ты в каске?", "Are you wearing — вопрос о том, что человек носит сейчас.")
+    ],
+    ("На стройке", "Задания", "A2"): [
+        ("Скажи бригадиру, что закончил работу и готов получить следующее задание.", "I've finished this job, and I'm ready for the next task.", "I've finished — Present Perfect, результат важен сейчас. I'm ready — я готов. Next task — следующее задание.", "Could you move these materials over there?", "Не мог бы ты перенести эти материалы туда?", "Could you — вежливая просьба; move — переместить.")
+    ],
+    ("Покупка одежды", "Размер", "A1"): [
+        ("Спроси, есть ли эта рубашка в большем размере.", "Do you have this shirt in a larger size?", "Do you have — есть ли у вас. Larger — сравнительная форма от large, «больше». In a larger size — в большем размере.", "What size do you need?", "Какой размер вам нужен?", "What size — какой размер; do you need — вам нужен.")
+    ],
+    ("Покупка одежды", "Примерка", "A2"): [
+        ("Спроси продавца, где находится примерочная, и скажи, что хочешь примерить куртку.", "Where is the fitting room? I'd like to try on this jacket.", "Where is — где находится. I'd like to — я хотел бы. Try on — примерить одежду; это фразовый глагол.", "How does it fit?", "Как она сидит?", "How does ... fit? спрашивает, подходит ли вещь по размеру.")
+    ],
+
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
     return random.choice(pool) if pool else None
