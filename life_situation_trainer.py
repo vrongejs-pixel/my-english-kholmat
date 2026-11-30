@@ -512,45 +512,61 @@ def _translate_personal_sentence(russian, level):
 Русский текст:
 {russian}
 """
-    endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
-    payload = {
-        "contents":[{"parts":[{"text":prompt}]}],
-        "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}
-    }
+    # Основная модель и запасная модель для перевода.
+    model_ids = ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
     response = None
-    # Google рекомендует повторять временные ошибки 503/429/5xx
-    # с постепенно увеличивающейся паузой.
-    for attempt in range(4):
-        try:
-            response = requests.post(
-                endpoint,
-                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-                json=payload,
-                timeout=60
-            )
-        except requests.RequestException:
-            if attempt == 3:
-                raise RuntimeError("Не удалось связаться с Gemini. Проверь интернет и попробуй ещё раз.")
-            time.sleep((2 ** attempt) + random.uniform(0, 0.5))
-            continue
+    last_error = ""
+    for model_id in model_ids:
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent"
+        # Для каждой модели делаем до двух попыток при временной перегрузке.
+        for attempt in range(2):
+            try:
+                candidate = requests.post(
+                    endpoint,
+                    headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                    json={
+                        "contents":[{"parts":[{"text":prompt}]}],
+                        "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}
+                    },
+                    timeout=60
+                )
+            except requests.RequestException as exc:
+                last_error = str(exc)
+                if attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                break
 
-        if response.status_code == 200:
+            if candidate.status_code == 200:
+                response = candidate
+                break
+
+            try:
+                detail = candidate.json().get("error", {}).get("message", candidate.text[:300])
+            except Exception:
+                detail = candidate.text[:300]
+            last_error = f"{model_id}: {detail}"
+
+            if candidate.status_code in (408, 429, 500, 502, 503, 504) and attempt == 0:
+                time.sleep(2)
+                continue
+
+            # На перегрузке/временной ошибке переходим к запасной модели.
+            if candidate.status_code in (408, 429, 500, 502, 503, 504):
+                break
+
+            # Ошибки ключа, доступа или неверного запроса не маскируем запасной моделью.
+            raise RuntimeError("Не удалось перевести предложение: " + detail)
+
+        if response is not None:
             break
 
-        if response.status_code in (408, 429, 500, 502, 503, 504) and attempt < 3:
-            time.sleep((2 ** attempt) + random.uniform(0, 0.5))
-            continue
-
-        try:
-            detail = response.json().get("error", {}).get("message", response.text[:300])
-        except Exception:
-            detail = response.text[:300]
-        if response.status_code == 503:
-            detail = "Gemini временно перегружен. Попробуй ещё раз через несколько минут. " + detail
-        raise RuntimeError("Не удалось перевести предложение: " + detail)
-
-    if response is None or response.status_code != 200:
-        raise RuntimeError("Gemini пока перегружен. Попробуй ещё раз через несколько минут.")
+    if response is None:
+        raise RuntimeError(
+            "Сейчас обе модели Gemini временно недоступны. "
+            "Твоё предложение не удалено. Попробуй ещё раз немного позже. "
+            + last_error
+        )
     try:
         result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
         english = str(result.get("english", "")).strip()
