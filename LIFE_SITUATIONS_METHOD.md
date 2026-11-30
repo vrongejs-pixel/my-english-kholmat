@@ -108,3 +108,23 @@ Before publishing a task, verify:
 - Keep learner favourites, notes and historical statistics when migrating.
 - Separate controlled translation checks from open-ended speaking assessment.
 - Do not label the curriculum complete until each situation/subtopic/level has enough reviewed tasks and role-play prompts.
+
+
+## Implementation status — 2026-12-01
+
+This section records implemented coverage; it is not a claim that the full A1–B2 curriculum is complete.
+
+- A1/A2 have an explicit keyed lesson bank in `situation_curriculum.py`. Each lesson currently contains a Russian task, English model, Russian grammar note, one English question, its Russian meaning and a question note.
+- The trainer imports this bank directly, displays a short two-turn model exchange, and refreshes question practice independently from sentence practice.
+- Free speaking answers can be assessed by Gemini when a key is configured. If the service is unavailable, the answer is explicitly left unassessed; it is never marked correct by default.
+- B1 uses its own reviewed bank where an exact situation/subtopic record exists.
+- B2 content is deliberately unavailable in the situation trainer until reviewed B2 material is added. A1/A2 templates and B1 questions are not reused as B2 content.
+- Existing saved notes, favourites, attempts and spaced-review tables are retained.
+
+### Current coverage snapshot
+
+The initial A1/A2 bank has 72 lesson records across 21 situations (36 A1 and 36 A2 keyed records). This is initial sample coverage, not complete coverage of every one of the 95 subtopics. Missing keys must show a preparation message rather than unrelated content.
+
+### Validation
+
+The repository includes automated structural tests and a GitHub Actions workflow for Python compilation and curriculum checks. A passing workflow is required before describing the code as validated. The Streamlit UI must also be smoke-tested in its deployed environment.
