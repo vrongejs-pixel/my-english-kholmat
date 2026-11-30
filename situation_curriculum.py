@@ -230,7 +230,44 @@ CURRICULUM = {
     ("Покупка одежды", "Примерка", "A2"): [
         ("Спроси продавца, где находится примерочная, и скажи, что хочешь примерить куртку.", "Where is the fitting room? I'd like to try on this jacket.", "Where is — где находится. I'd like to — я хотел бы. Try on — примерить одежду; это фразовый глагол.", "How does it fit?", "Как она сидит?", "How does ... fit? спрашивает, подходит ли вещь по размеру.")
     ],
+}
+
 
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
     return random.choice(pool) if pool else None
+
+def get_dialogue(situation, subtopic, level):
+    """Return a short, strictly lesson-matched two-turn role-play."""
+    lesson = get_lesson(situation, subtopic, level)
+    if not lesson:
+        return None
+    prompt_ru, model_en, grammar, question_en, question_ru, question_note = lesson
+    return [
+        {"speaker": "Собеседник", "en": question_en, "ru": question_ru},
+        {"speaker": "Ты", "en": model_en, "ru": prompt_ru},
+    ]
+
+
+def validate_curriculum():
+    """Return structural issues without silently filling missing content."""
+    issues = []
+    for key, lessons in CURRICULUM.items():
+        if len(key) != 3 or key[2] not in ("A1", "A2"):
+            issues.append(f"Invalid key: {key!r}")
+        if not lessons:
+            issues.append(f"Empty lesson pool: {key!r}")
+        for index, lesson in enumerate(lessons):
+            if len(lesson) != 6 or not all(isinstance(value, str) and value.strip() for value in lesson):
+                issues.append(f"Invalid lesson fields: {key!r}, item {index}")
+    return issues
+
+
+def curriculum_coverage():
+    return {
+        "total_keys": len(CURRICULUM),
+        "a1_keys": sum(1 for key in CURRICULUM if key[2] == "A1"),
+        "a2_keys": sum(1 for key in CURRICULUM if key[2] == "A2"),
+        "lesson_count": sum(len(items) for items in CURRICULUM.values()),
+        "issues": validate_curriculum(),
+    }
