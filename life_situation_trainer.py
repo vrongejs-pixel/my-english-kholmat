@@ -466,20 +466,18 @@ def ensure_tables():
         )""")
 
 def _make_sentence(situation, level, subtopic=None, question_only=False):
-    # Для B1 берём только цельные задания из отдельного тематического банка.
-    # Случайные приписки и перемешивание разных подтем запрещены.
-    if level == "B1":
+    # Strict key: situation + subtopic + level. Never use another subtopic as fallback.
+    subtopics = BANK.get(situation, {}).get("subtopics", [])
+    if subtopic not in subtopics:
+        return None
+
+    if level == "B1" or question_only:
         pool = [item for item in B1_BANK.get(situation, []) if item[0] == subtopic]
         if not pool:
-            # Не подменяем выбранную подтему материалом из другой темы.
             return None
-        history_key = f"_b1_history_{situation}_{subtopic}_{'q' if question_only else 's'}"
+        history_key = f"_lesson_history_{situation}_{subtopic}_{level}_{'q' if question_only else 's'}"
         history = st.session_state.get(history_key, [])
-        candidates = []
-        for item in pool:
-            text_value = item[4] if question_only else item[1]
-            if text_value not in history:
-                candidates.append(item)
+        candidates = [item for item in pool if (item[4] if question_only else item[1]) not in history]
         if not candidates:
             history = []
             candidates = pool
@@ -490,30 +488,41 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
             en, ru, grammar = item[1], item[2], item[3]
         history.append(en)
         st.session_state[history_key] = history[-min(8, len(pool)):]
-        return {"en":en, "ru":ru, "grammar":grammar}
+        return {"en": en, "ru": ru, "grammar": grammar}
 
-    # Для остальных уровней сохраняем существующий учебный банк без искусственных добавлений.
-    history_key = f"_sentence_history_{situation}_{level}"
-    history = st.session_state.get(history_key, [])
-    template_pool = BANK[situation]["items"]
-    candidates = [item for item in template_pool if item[0] not in history]
-    if not candidates:
-        history = []
-        candidates = template_pool
-    template = random.choice(candidates)
+    # A1/A2/B2: use the matching position in this situation's own curriculum.
+    # This removes the old random cross-subtopic selection.
+    config = BANK[situation]
+    templates = config.get("items", [])
+    if not templates:
+        return None
+    subtopic_index = subtopics.index(subtopic)
+    if situation == "На прогулке" and subtopic == "Встреча":
+        template = (
+            "What time shall we meet at the park?",
+            "Во сколько мы встретимся в парке?",
+            "Shall we — мягкое предложение договориться; meet — встретиться.",
+            []
+        )
+    else:
+        template = templates[min(subtopic_index, len(templates) - 1)]
+
     en_template, ru_template, grammar, options = template
     values = {}
     fields = re.findall(r"\{([a-z_]+)\}", en_template)
-    if fields and options:
+    if fields:
+        if not options:
+            return None
         en_value, ru_value = random.choice(options)
         for field in fields:
             values[field] = en_value
             values[field + "_ru"] = ru_value
-    en = en_template.format(**values)
-    ru = ru_template.format(**values)
-    history.append(en_template)
-    st.session_state[history_key] = history[-min(12, len(template_pool)):]
-    return {"en":en, "ru":ru, "grammar":grammar}
+    try:
+        en = en_template.format(**values)
+        ru = ru_template.format(**values)
+    except (KeyError, ValueError):
+        return None
+    return {"en": en, "ru": ru, "grammar": grammar}
 
 def _speak(text, key, label="🔊 Слушать"):
     import json
@@ -914,71 +923,63 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока неверно. Правильный вариант: " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
-        if level != "B1":
-            st.info(f"Для уровня {level} вопросы по подтеме «{subtopic}» ещё не подготовлены. Чтобы не тренировать случайные вопросы из другой темы, этот режим пока доступен только там, где есть точный тематический материал.")
+        qkey = state + "_question"
+        if qkey not in st.session_state:
+            st.session_state[qkey] = _make_sentence(situation, level, subtopic, question_only=True)
+        q_data = st.session_state[qkey]
+        if q_data is None:
+            st.info(f"Для уровня {level} и подтемы «{subtopic}» ещё нет проверенного вопроса. Выбери другой режим.")
             return
-        if level == "B1":
-            qkey = state + "_question"
-            if qkey not in st.session_state:
-                st.session_state[qkey] = _make_sentence(situation, level, subtopic, question_only=True)
-            q_data = st.session_state[qkey]
-            q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
-            questions = [q_data]
+        q_en, q_ru, q_grammar = q_data["en"], q_data["ru"], q_data["grammar"]
+        study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
+        if mode == "Понимаю вопрос":
+            st.markdown("#### Прочитай вопрос и переведи его")
+            st.markdown(f"## {q_en}")
+            _speak(q_en, "tts_question_understand")
+            st.caption("Напиши значение этого вопроса по-русски.")
+            expected = q_ru
+            input_label = "Перевод вопроса"
+        elif mode == "Сам задаю вопрос":
+            st.markdown("#### Составь вопрос на английском")
+            st.markdown(f"## {q_ru}")
+            st.caption("Напиши вопрос по-английски.")
+            expected = q_en
+            input_label = "Твой английский вопрос"
         else:
-            # Все режимы вопросов выше ограничены точным тематическим банком B1.
-            questions = []
-        if level == "B1":
-            study_sentence = {"en": q_en, "ru": q_ru, "grammar": q_grammar}
-            if mode == "Понимаю вопрос":
-                st.markdown("#### Прочитай вопрос и переведи его")
-                st.markdown(f"## {q_en}")
-                _speak(q_en, "tts_question_understand")
-                st.caption("Напиши значение этого вопроса по-русски.")
-                expected = q_ru
-                input_label = "Перевод вопроса"
-            elif mode == "Сам задаю вопрос":
-                st.markdown("#### Составь вопрос на английском")
-                st.markdown(f"## {q_ru}")
-                st.caption("Напиши вопрос по-английски.")
-                expected = q_en
-                input_label = "Твой английский вопрос"
+            st.markdown("#### Ответь собеседнику")
+            st.markdown(f"## {q_en}")
+            st.caption(q_ru)
+            _speak(q_en, "tts_question_to_answer")
+            st.write("Ответь своими словами. Автоматически правильным ответ не считается, пока его смысл не проверен.")
+            expected = None
+            input_label = "Твой ответ на английском"
+        typed = st.text_input(input_label, key=state+"_question_input")
+        if st.button("Проверить", type="primary", key=state+"_question_check"):
+            if mode == "Отвечаю своими словами":
+                ok = False
             else:
-                st.markdown("#### Ответь собеседнику")
-                st.markdown(f"## {q_en}")
-                st.caption(q_ru)
-                _speak(q_en, "tts_question_to_answer")
-                st.write("Напиши свой ответ на английском. Можно ответить по-своему.")
-                expected = None
-                input_label = "Твой ответ на английском"
-            typed = st.text_input(input_label, key=state+"_question_input")
-            if st.button("Проверить", type="primary", key=state+"_question_check"):
-                if mode == "Отвечаю своими словами":
-                    ok = bool(typed.strip())
+                norm = lambda value: " ".join(re.findall(r"[a-zа-яё0-9]+", value.casefold()))
+                ok = bool(typed.strip()) and norm(typed) == norm(expected)
+            st.session_state[state+"_question_feedback"] = (ok, expected)
+            if mode != "Отвечаю своими словами" and save_result and typed.strip():
+                save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
+            if mode != "Отвечаю своими словами":
+                with sqlite3.connect(DB_PATH) as conn:
+                    conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                        (situation,subtopic,level,mode,q_en,expected,typed,int(ok)))
+        feedback = st.session_state.get(state+"_question_feedback")
+        if feedback:
+            if mode == "Отвечаю своими словами":
+                if typed.strip():
+                    st.info("Ответ сохранён для самостоятельного разбора. Он не засчитывается как правильный автоматически.")
+                    _speak(typed, "tts_user_answer")
                 else:
-                    norm = lambda value: " ".join(re.findall(r"[a-zа-яё0-9]+", value.casefold()))
-                    ok = bool(typed.strip()) and norm(typed) == norm(expected)
-                st.session_state[state+"_question_feedback"] = (ok, expected)
-                # Свободный ответ нельзя считать правильным только потому, что поле не пустое.
-                # Пока нет полноценной смысловой проверки, не записываем его в статистику как верный.
-                if mode != "Отвечаю своими словами" and save_result and typed.strip():
-                    save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
-                if mode != "Отвечаю своими словами":
-                    with sqlite3.connect(DB_PATH) as conn:
-                        conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
-                            (situation,subtopic,level,mode,q_en,expected or "Свободный ответ",typed,int(ok)))
-            feedback = st.session_state.get(state+"_question_feedback")
-            if feedback:
-                if mode == "Отвечаю своими словами":
-                    if feedback[0]:
-                        st.info("Ответ записан. Пока приложение не проверяет свободный ответ по смыслу, поэтому не будет автоматически считать его правильным.")
-                        _speak(typed, "tts_user_answer")
-                    else:
-                        st.warning("Напиши хотя бы короткий ответ.")
-                elif feedback[0]:
-                    st.success("Правильно!")
-                    _speak(q_en, "tts_question_correct")
-                else:
-                    st.error("Пока есть ошибка. Правильный вариант: " + str(feedback[1]))
+                    st.warning("Напиши хотя бы короткий ответ.")
+            elif feedback[0]:
+                st.success("Правильно!")
+                _speak(q_en, "tts_question_correct")
+            else:
+                st.error("Пока есть ошибка. Правильный вариант: " + str(feedback[1]))
     else:
         st.markdown("#### Переведи самостоятельно")
         st.markdown(f"## {current['ru']}")
