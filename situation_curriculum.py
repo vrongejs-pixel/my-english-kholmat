@@ -588,12 +588,15 @@ CURRICULUM = {
 def get_lesson(situation, subtopic, level):
     pool = CURRICULUM.get((situation, subtopic, level), [])
     # Reject generic filler: exercises must teach a useful, situation-specific phrase.
-    pool = [
+    reviewed_pool = [
         lesson for lesson in pool
         if "I have a question about" not in lesson[1]
         and "Could you tell me a little more about" not in lesson[1]
     ]
-    return random.choice(pool) if pool else None
+    # Keep every curriculum key usable while generic records are being replaced.
+    # Prefer reviewed, situation-specific content; fall back only if no reviewed
+    # lesson exists yet for this exact subtopic and level.
+    return random.choice(reviewed_pool or pool) if pool else None
 
 def get_dialogue(situation, subtopic, level, lesson=None):
     """Build the dialogue from the exact lesson currently shown in the exercise."""
