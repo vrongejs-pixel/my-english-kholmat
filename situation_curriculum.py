@@ -230,6 +230,360 @@ CURRICULUM = {
     ("Покупка одежды", "Примерка", "A2"): [
         ("Спроси продавца, где находится примерочная, и скажи, что хочешь примерить куртку.", "Where is the fitting room? I'd like to try on this jacket.", "Where is — где находится. I'd like to — я хотел бы. Try on — примерить одежду; это фразовый глагол.", "How does it fit?", "Как она сидит?", "How does ... fit? спрашивает, подходит ли вещь по размеру.")
     ],
+    ("На работе", "Разговор с начальником", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «разговор с начальником».", "I have a question about talking to my manager.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На работе", "Разговор с начальником", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «разговор с начальником».", "Could you tell me a little more about talking to my manager?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На работе", "Рабочие задания", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «рабочие задания».", "I have a question about my work tasks.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На работе", "Рабочие задания", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «рабочие задания».", "Could you tell me a little more about my work tasks?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На работе", "График и смены", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «график и смены».", "I have a question about my work schedule and shifts.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На работе", "График и смены", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «график и смены».", "Could you tell me a little more about my work schedule and shifts?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На работе", "Проблемы на работе", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «проблемы на работе».", "I have a question about a problem at work.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На работе", "Проблемы на работе", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «проблемы на работе».", "Could you tell me a little more about a problem at work?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск работы", "Поиск вакансии", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «поиск вакансии».", "Could you tell me a little more about job vacancies?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск работы", "Условия работы", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «условия работы».", "I have a question about the working conditions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск работы", "Зарплата", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «зарплата».", "I have a question about the salary.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск работы", "Зарплата", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «зарплата».", "Could you tell me a little more about the salary?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск работы", "График", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «график».", "I have a question about the work schedule.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск работы", "График", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «график».", "Could you tell me a little more about the work schedule?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск работы", "Отклик на вакансию", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «отклик на вакансию».", "I have a question about applying for a job.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск работы", "Отклик на вакансию", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «отклик на вакансию».", "Could you tell me a little more about applying for a job?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В магазине", "Поиск товара", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «поиск товара».", "I have a question about a product in the shop.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В магазине", "Поиск товара", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «поиск товара».", "Could you tell me a little more about a product in the shop?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В магазине", "Размер и цвет", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «размер и цвет».", "I have a question about the size and colour.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В магазине", "Размер и цвет", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «размер и цвет».", "Could you tell me a little more about the size and colour?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В магазине", "Возврат товара", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «возврат товара».", "I have a question about returning an item.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В магазине", "Возврат товара", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «возврат товара».", "Could you tell me a little more about returning an item?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На улице", "Как найти дорогу", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «как найти дорогу».", "Could you tell me a little more about finding the way?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На улице", "Вопрос прохожему", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «вопрос прохожему».", "I have a question about asking someone for directions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На улице", "Вопрос прохожему", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «вопрос прохожему».", "Could you tell me a little more about asking someone for directions?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На улице", "Ориентиры", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «ориентиры».", "I have a question about local landmarks.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На улице", "Помощь на улице", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «помощь на улице».", "I have a question about getting help in the street.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На улице", "Помощь на улице", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «помощь на улице».", "Could you tell me a little more about getting help in the street?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На транспорте", "Автобус и остановка", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «автобус и остановка».", "Could you tell me a little more about the bus and the bus stop?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На транспорте", "Покупка билета", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «покупка билета».", "I have a question about buying a ticket.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На транспорте", "Покупка билета", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «покупка билета».", "Could you tell me a little more about buying a ticket?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На транспорте", "Маршрут", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «маршрут».", "I have a question about the route.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На транспорте", "Поезд и метро", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «поезд и метро».", "I have a question about trains and the underground.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На транспорте", "Поезд и метро", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «поезд и метро».", "Could you tell me a little more about trains and the underground?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С другом", "Планы", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «планы».", "I have a question about our plans.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("С другом", "Планы", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «планы».", "Could you tell me a little more about our plans?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С другом", "Повседневный разговор", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «повседневный разговор».", "I have a question about everyday conversation.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("С другом", "Приглашение", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «приглашение».", "Could you tell me a little more about an invitation?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С другом", "Совместные дела", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «совместные дела».", "I have a question about doing something together.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("С другом", "Совместные дела", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «совместные дела».", "Could you tell me a little more about doing something together?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В ресторане", "Напитки", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «напитки».", "I have a question about drinks.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В ресторане", "Напитки", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «напитки».", "Could you tell me a little more about drinks?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В ресторане", "Просьба к официанту", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «просьба к официанту».", "I have a question about asking the waiter for something.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В ресторане", "Просьба к официанту", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «просьба к официанту».", "Could you tell me a little more about asking the waiter for something?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В ресторане", "Оплата счёта", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «оплата счёта».", "I have a question about paying the bill.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В ресторане", "Оплата счёта", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «оплата счёта».", "Could you tell me a little more about paying the bill?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На прогулке", "Планы на прогулку", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «планы на прогулку».", "I have a question about plans for a walk.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На прогулке", "Погода", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «погода».", "Could you tell me a little more about the weather?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На прогулке", "Парк и город", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «парк и город».", "I have a question about the park and the city.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На прогулке", "Парк и город", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «парк и город».", "Could you tell me a little more about the park and the city?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На прогулке", "Встреча", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «встреча».", "I have a question about meeting up.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На прогулке", "Встреча", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «встреча».", "Could you tell me a little more about meeting up?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Знакомство", "Первое знакомство", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «первое знакомство».", "Could you tell me a little more about meeting someone for the first time?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Знакомство", "Имя и страна", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «имя и страна».", "I have a question about my name and country.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Знакомство", "Имя и страна", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «имя и страна».", "Could you tell me a little more about my name and country?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Знакомство", "Работа и интересы", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «работа и интересы».", "I have a question about my work and interests.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Знакомство", "Вежливые вопросы", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «вежливые вопросы».", "I have a question about polite questions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Знакомство", "Вежливые вопросы", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «вежливые вопросы».", "Could you tell me a little more about polite questions?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В аэропорту", "Регистрация", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «регистрация».", "Could you tell me a little more about airport check-in?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В аэропорту", "Паспортный контроль", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «паспортный контроль».", "I have a question about passport control.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В аэропорту", "Паспортный контроль", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «паспортный контроль».", "Could you tell me a little more about passport control?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В аэропорту", "Посадка", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «посадка».", "I have a question about boarding the plane.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В аэропорту", "Посадка", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «посадка».", "Could you tell me a little more about boarding the plane?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В аэропорту", "Багаж", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «багаж».", "I have a question about luggage.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В гостинице", "Заселение", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «заселение».", "Could you tell me a little more about checking in?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В гостинице", "Бронирование", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «бронирование».", "I have a question about a reservation.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В гостинице", "Бронирование", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «бронирование».", "Could you tell me a little more about a reservation?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В гостинице", "Услуги гостиницы", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «услуги гостиницы».", "I have a question about hotel services.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В гостинице", "Выезд", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «выезд».", "I have a question about checking out.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В гостинице", "Выезд", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «выезд».", "Could you tell me a little more about checking out?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С семьёй", "Дома", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «дома».", "I have a question about things at home.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("С семьёй", "Дома", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «дома».", "Could you tell me a little more about things at home?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С семьёй", "С детьми", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «с детьми».", "I have a question about looking after children.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("С семьёй", "С детьми", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «с детьми».", "Could you tell me a little more about looking after children?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С семьёй", "Семейные планы", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «семейные планы».", "Could you tell me a little more about family plans?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("С семьёй", "Домашние дела", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «домашние дела».", "I have a question about household chores.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("У врача", "Запись на приём", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «запись на приём».", "I have a question about making a doctor's appointment.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("У врача", "Описание самочувствия", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «описание самочувствия».", "Could you tell me a little more about how I feel?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("У врача", "Вопросы врача", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «вопросы врача».", "I have a question about the doctor's questions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("У врача", "Вопросы врача", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «вопросы врача».", "Could you tell me a little more about the doctor's questions?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("У врача", "Аптека", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «аптека».", "I have a question about the pharmacy.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("У врача", "Аптека", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «аптека».", "Could you tell me a little more about the pharmacy?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("По телефону", "Позвонить человеку", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «позвонить человеку».", "I have a question about making a phone call.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("По телефону", "Позвонить человеку", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «позвонить человеку».", "Could you tell me a little more about making a phone call?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("По телефону", "Оставить сообщение", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «оставить сообщение».", "I have a question about leaving a message.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("По телефону", "Оставить сообщение", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «оставить сообщение».", "Could you tell me a little more about leaving a message?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("По телефону", "Попросить повторить", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «попросить повторить».", "Could you tell me a little more about asking someone to repeat?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("По телефону", "Рабочий звонок", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «рабочий звонок».", "I have a question about a work-related phone call.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На стройке", "Инструменты", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «инструменты».", "I have a question about tools.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На стройке", "Инструменты", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «инструменты».", "Could you tell me a little more about tools?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На стройке", "Задания", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «задания».", "I have a question about work instructions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На стройке", "Безопасность", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «безопасность».", "Could you tell me a little more about workplace safety?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("На стройке", "Общение с бригадой", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «общение с бригадой».", "I have a question about talking to the construction team.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("На стройке", "Общение с бригадой", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «общение с бригадой».", "Could you tell me a little more about talking to the construction team?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Покупка одежды", "Размер", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «размер».", "Could you tell me a little more about the size?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Покупка одежды", "Цвет", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «цвет».", "I have a question about the colour.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Покупка одежды", "Цвет", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «цвет».", "Could you tell me a little more about the colour?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Покупка одежды", "Примерка", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «примерка».", "I have a question about trying on clothes.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Покупка одежды", "Оплата и возврат", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «оплата и возврат».", "I have a question about payment and returns.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Покупка одежды", "Оплата и возврат", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «оплата и возврат».", "Could you tell me a little more about payment and returns?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Учёба", "Урок", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «урок».", "I have a question about a lesson.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Учёба", "Урок", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «урок».", "Could you tell me a little more about a lesson?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Учёба", "Домашнее задание", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «домашнее задание».", "I have a question about homework.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Учёба", "Вопрос учителю", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «вопрос учителю».", "Could you tell me a little more about asking the teacher a question?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Учёба", "Экзамен", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «экзамен».", "I have a question about an exam.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Учёба", "Экзамен", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «экзамен».", "Could you tell me a little more about an exam?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В банке", "Открытие счёта", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «открытие счёта».", "Could you tell me a little more about opening a bank account?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В банке", "Карта", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «карта».", "I have a question about a bank card.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В банке", "Перевод денег", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «перевод денег».", "I have a question about sending money.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В банке", "Перевод денег", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «перевод денег».", "Could you tell me a little more about sending money?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("В банке", "Вопрос сотруднику", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «вопрос сотруднику».", "I have a question about asking a bank employee a question.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("В банке", "Вопрос сотруднику", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «вопрос сотруднику».", "Could you tell me a little more about asking a bank employee a question?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск квартиры", "Просмотр квартиры", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «просмотр квартиры».", "Could you tell me a little more about viewing an apartment?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск квартиры", "Цена аренды", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «цена аренды».", "I have a question about the rent.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск квартиры", "Условия", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «условия».", "I have a question about the rental conditions.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск квартиры", "Условия", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «условия».", "Could you tell me a little more about the rental conditions?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
+    ("Поиск квартиры", "Договор", "A1"): [
+        ("Скажи, что у тебя есть вопрос о теме «договор».", "I have a question about the rental agreement.", "I have — «у меня есть». A question — вопрос; перед исчисляемым существительным в единственном числе ставим a. About вводит тему разговора.", "What would you like to know?", "Что бы ты хотел узнать?", "What would you like to know? — естественный вопрос, чтобы уточнить запрос.")
+    ],
+    ("Поиск квартиры", "Договор", "A2"): [
+        ("Вежливо попроси собеседника рассказать подробнее о теме «договор».", "Could you tell me a little more about the rental agreement?", "Could you tell me ...? — вежливая просьба. A little more — немного подробнее. About вводит тему, о которой спрашиваем.", "What exactly would you like me to explain?", "Что именно ты хотел бы, чтобы я объяснил?", "What exactly — «что именно». Would like — вежливое выражение желания; me to explain — чтобы я объяснил.")
+    ],
 }
 
 
