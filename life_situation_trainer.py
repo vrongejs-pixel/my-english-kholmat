@@ -491,6 +491,8 @@ def _translate_personal_sentence(russian, level):
     """Переводит личное русское предложение через уже подключённый Gemini."""
     import json
     import requests
+    import time
+    import random
 
     api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
     if not api_key:
@@ -510,19 +512,45 @@ def _translate_personal_sentence(russian, level):
 Русский текст:
 {russian}
 """
-    response = requests.post(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",
-        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-        json={"contents":[{"parts":[{"text":prompt}]}],
-              "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}},
-        timeout=60
-    )
-    if response.status_code != 200:
+    endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
+    payload = {
+        "contents":[{"parts":[{"text":prompt}]}],
+        "generationConfig":{"temperature":0.2,"responseMimeType":"application/json"}
+    }
+    response = None
+    # Google рекомендует повторять временные ошибки 503/429/5xx
+    # с постепенно увеличивающейся паузой.
+    for attempt in range(4):
+        try:
+            response = requests.post(
+                endpoint,
+                headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+                json=payload,
+                timeout=60
+            )
+        except requests.RequestException:
+            if attempt == 3:
+                raise RuntimeError("Не удалось связаться с Gemini. Проверь интернет и попробуй ещё раз.")
+            time.sleep((2 ** attempt) + random.uniform(0, 0.5))
+            continue
+
+        if response.status_code == 200:
+            break
+
+        if response.status_code in (408, 429, 500, 502, 503, 504) and attempt < 3:
+            time.sleep((2 ** attempt) + random.uniform(0, 0.5))
+            continue
+
         try:
             detail = response.json().get("error", {}).get("message", response.text[:300])
         except Exception:
             detail = response.text[:300]
+        if response.status_code == 503:
+            detail = "Gemini временно перегружен. Попробуй ещё раз через несколько минут. " + detail
         raise RuntimeError("Не удалось перевести предложение: " + detail)
+
+    if response is None or response.status_code != 200:
+        raise RuntimeError("Gemini пока перегружен. Попробуй ещё раз через несколько минут.")
     try:
         result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
         english = str(result.get("english", "")).strip()
@@ -537,7 +565,7 @@ def _translate_personal_sentence(russian, level):
 def _render_personal_sentence_favorites():
     st.markdown("### ⭐ Мои предложения — избранное")
     st.caption("Добавляй свои предложения на русском. Они сохранятся в твоём избранном, а потом ты сможешь собирать английский вариант из слов.")
-    with st.form("personal_sentence_favorite_form", clear_on_submit=True):
+    with st.form("personal_sentence_favorite_form"):
         russian_text = st.text_area(
             "Напиши своё предложение на русском",
             placeholder="Например: Я хочу найти хорошую работу.",
