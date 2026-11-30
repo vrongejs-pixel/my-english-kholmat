@@ -1,6 +1,6 @@
 import unittest
 
-from situation_curriculum import CURRICULUM, curriculum_coverage, validate_curriculum
+from situation_curriculum import CURRICULUM, curriculum_coverage, get_dialogue, get_lesson, validate_curriculum
 
 
 EXPECTED_SITUATIONS = {
@@ -29,6 +29,14 @@ class CurriculumTests(unittest.TestCase):
     def test_no_duplicate_keys_and_nonempty_lessons(self):
         self.assertEqual(len(CURRICULUM), len(set(CURRICULUM)))
         self.assertTrue(all(items for items in CURRICULUM.values()))
+
+    def test_every_subtopic_has_a1_and_a2(self):
+        self.assertEqual(len(CURRICULUM), 95 * 2)
+        for situation, subtopic, level in CURRICULUM:
+            lesson = get_lesson(situation, subtopic, level)
+            self.assertIsNotNone(lesson)
+            self.assertEqual(len(lesson), 6)
+            self.assertEqual(len(get_dialogue(situation, subtopic, level)), 2)
 
     def test_coverage_report_is_consistent(self):
         report = curriculum_coverage()
