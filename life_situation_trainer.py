@@ -539,6 +539,45 @@ def _schedule_situation_review(situation, subtopic, level, mode, prompt, expecte
             )
 
 
+def _assess_open_answer(question_en, question_ru, answer_en, level):
+    """Optional meaning-aware feedback. Returns None if the model is unavailable."""
+    import json
+    import requests
+    api_key = st.secrets.get("GEMINI_API_KEY", "") or st.secrets.get("GOOGLE_API_KEY", "")
+    if not api_key:
+        return None
+    prompt = (
+        "You are a careful English speaking tutor. Assess whether the learner's answer "
+        "meaningfully and appropriately responds to the question. Do not require exact "
+        "model wording. Be forgiving of minor errors if meaning is clear, but identify "
+        "important grammar or vocabulary errors. Return JSON only with keys: "
+        "understood (boolean), corrected (string), explanation_ru (string), "
+        "reply_tip_ru (string). Use simple Russian. Do not invent what the learner meant.\n"
+        f"CEFR level: {level}\nQuestion: {question_en}\nQuestion meaning: {question_ru}\n"
+        f"Learner answer: {answer_en}"
+    )
+    try:
+        response = requests.post(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+            json={"contents":[{"parts":[{"text":prompt}]}],
+                  "generationConfig":{"temperature":0.1,"responseMimeType":"application/json"}},
+            timeout=25,
+        )
+        if response.status_code != 200:
+            return None
+        raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+        data = json.loads(raw)
+        if not isinstance(data.get("understood"), bool):
+            return None
+        for field in ("corrected", "explanation_ru", "reply_tip_ru"):
+            if not isinstance(data.get(field), str):
+                return None
+        return data
+    except Exception:
+        return None
+
+
 def _make_sentence(situation, level, subtopic=None, question_only=False):
     # Strict key: situation + subtopic + level. Never use another subtopic as fallback.
     subtopics = BANK.get(situation, {}).get("subtopics", [])
@@ -1047,17 +1086,23 @@ def render_life_situation_trainer(save_result=None):
         typed = st.text_input(input_label, key=state+"_question_input")
         if st.button("Проверить", type="primary", key=state+"_question_check"):
             if mode == "Отвечаю своими словами":
-                ok = False
+                assessment = _assess_open_answer(q_en, q_ru, typed, level) if typed.strip() else None
+                ok = bool(assessment and assessment["understood"])
+                st.session_state[state+"_open_assessment"] = assessment
+                st.session_state[state+"_question_feedback"] = (ok, None)
+                if assessment:
+                    with sqlite3.connect(DB_PATH) as conn:
+                        conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                            (situation,subtopic,level,mode,q_en,assessment["corrected"],typed,int(ok)))
             else:
                 norm = lambda value: " ".join(re.findall(r"[a-zа-яё0-9]+", value.casefold()))
                 ok = bool(typed.strip()) and norm(typed) == norm(expected)
-            st.session_state[state+"_question_feedback"] = (ok, expected)
-            if mode != "Отвечаю своими словами" and save_result and typed.strip():
-                save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
-            if mode != "Отвечаю своими словами" and typed.strip():
-                prompt_text = q_ru if mode == "Сам задаю вопрос" else q_en
-                _schedule_situation_review(situation, subtopic, level, mode, prompt_text, expected, typed, ok)
-            if mode != "Отвечаю своими словами":
+                st.session_state[state+"_question_feedback"] = (ok, expected)
+                if save_result and typed.strip():
+                    save_result(expected or q_en, f"situation:{situation}:{level}:question_practice", typed, ok)
+                if typed.strip():
+                    prompt_text = q_ru if mode == "Сам задаю вопрос" else q_en
+                    _schedule_situation_review(situation, subtopic, level, mode, prompt_text, expected, typed, ok)
                 with sqlite3.connect(DB_PATH) as conn:
                     conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
                         (situation,subtopic,level,mode,q_en,expected,typed,int(ok)))
@@ -1065,8 +1110,17 @@ def render_life_situation_trainer(save_result=None):
         if feedback:
             if mode == "Отвечаю своими словами":
                 if typed.strip():
-                    st.info("Ответ сохранён для самостоятельного разбора. Он не засчитывается как правильный автоматически.")
+                    assessment = st.session_state.get(state+"_open_assessment")
                     _speak(typed, "tts_user_answer")
+                    if assessment:
+                        (st.success if assessment["understood"] else st.warning)(
+                            "Ответ подходит по смыслу." if assessment["understood"] else "Попробуй улучшить ответ."
+                        )
+                        st.markdown("**Более естественный вариант:** " + assessment["corrected"])
+                        st.caption(assessment["explanation_ru"])
+                        st.caption(assessment["reply_tip_ru"])
+                    else:
+                        st.warning("Проверка смысла сейчас недоступна. Ответ не оценён; попробуй ещё раз позже.")
                 else:
                     st.warning("Напиши хотя бы короткий ответ.")
             elif feedback[0]:
