@@ -192,6 +192,24 @@ div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal;
     box-shadow:0 3px 10px rgba(22,48,87,.08);
   }
   div[data-testid="stMultiSelect"] { width:100%; }
+  /* Calm, pastel mobile palette: readable without harsh white/black contrast. */
+  [data-testid="stAppViewContainer"] { background:#f3f6fb !important; }
+  div[data-testid="stForm"], div[data-testid="stExpander"], div[data-testid="stMetric"] {
+    background:#ffffff !important; border-color:#e1e9f4 !important; border-radius:18px !important;
+  }
+  .stButton > button {
+    min-height:2.8rem; border-radius:14px !important; font-size:1rem;
+    white-space:normal; line-height:1.25; padding:.55rem .75rem;
+  }
+  .stButton > button[kind="secondary"] {
+    background:#ffffff; border-color:#d8e4f2; color:#29415f !important;
+  }
+  div[data-testid="stAlert"] { border-radius:16px !important; }
+  .stApp [data-testid="stMarkdownContainer"] h1,
+  .stApp [data-testid="stMarkdownContainer"] h2,
+  .stApp [data-testid="stMarkdownContainer"] h3 { line-height:1.22; }
+  div[data-testid="stRadio"] > label, div[data-testid="stSelectbox"] > label,
+  div[data-testid="stMultiSelect"] > label { font-weight:650; }
 }
 </style>
 """, unsafe_allow_html=True)
