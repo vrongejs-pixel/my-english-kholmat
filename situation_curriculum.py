@@ -132,7 +132,7 @@ CURRICULUM = {
         ("Спроси, как дойти до ближайшей автобусной остановки.", "How can I get to the nearest bus stop?", "How can I get to — как добраться до; nearest — ближайший.", "How can I get to the nearest bus stop?", "Спроси, как дойти до ближайшей автобусной остановки?", "How can I get to — как добраться до; nearest — ближайший.")
     ],
     ("На улице", "Ориентиры", "A2"): [
-        ("Сформулируй, находится ли банк рядом с супермаркетом.", "Is the bank near the supermarket?", "Is ... near — находится ли рядом.", "Is the bank near the supermarket?", "Спроси, находится ли банк рядом с супермаркетом?", "Is ... near — находится ли рядом.")
+        ("Уточни у прохожего, находится ли банк рядом с супермаркетом, и попроси объяснить, как туда пройти.", "Is the bank near the supermarket? If so, could you tell me how to get there?", "Near означает «рядом». If so — «если да». Could you tell me — вежливая просьба; how to get there — как туда добраться.", "Could you tell me whether the bank is close to the supermarket?", "Не могли бы вы сказать, находится ли банк недалеко от супермаркета?", "Whether вводит косвенный вопрос «ли». После Could you tell me сохраняем прямой порядок слов: the bank is."),
     ],
 
 
@@ -146,13 +146,13 @@ CURRICULUM = {
         ("Скажи сотруднику, что хочешь зарегистрироваться на рейс.", "I'd like to check in for my flight, please.", "Check in — зарегистрироваться на рейс; flight — рейс.", "I'd like to check in for my flight, please?", "Скажи сотруднику, что хочешь зарегистрироваться на рейс?", "Check in — зарегистрироваться на рейс; flight — рейс.")
     ],
     ("В аэропорту", "Багаж", "A2"): [
-        ("Сформулируй, где получить зарегистрированный багаж.", "Where can I collect my checked luggage?", "Collect — получить; checked luggage — зарегистрированный багаж.", "Where can I collect my checked luggage?", "Спроси, где получить зарегистрированный багаж?", "Collect — получить; checked luggage — зарегистрированный багаж.")
+        ("Спроси, где получить зарегистрированный багаж, и уточни номер ленты выдачи.", "Where can I collect my checked luggage? Could you also tell me which baggage carousel I should use?", "Checked luggage — зарегистрированный багаж. Could you also tell me — «не могли бы вы также сказать». Which baggage carousel — какая лента выдачи багажа.", "Has the baggage from my flight arrived yet?", "Багаж с моего рейса уже прибыл?", "Has ... arrived yet? — Present Perfect для вопроса о результате к настоящему моменту; yet — уже."),
     ],
     ("В гостинице", "Заселение", "A1"): [
         ("Скажи на стойке регистрации, что у тебя бронь.", "I have a reservation under the name Kholmat.", "Reservation — бронирование; under the name — на имя.", "I have a reservation under the name Kholmat?", "Скажи на стойке регистрации, что у тебя бронь?", "Reservation — бронирование; under the name — на имя.")
     ],
     ("В гостинице", "Услуги гостиницы", "A2"): [
-        ("Сформулируй, есть ли в отеле бесплатный Wi-Fi.", "Is Wi-Fi free at the hotel?", "Is ... free — бесплатно ли.", "Is Wi-Fi free at the hotel?", "Спроси, есть ли в отеле бесплатный Wi-Fi?", "Is ... free — бесплатно ли.")
+        ("Уточни, бесплатный ли Wi-Fi в гостинице, и спроси пароль.", "Is Wi-Fi included in the room price? If it is, could you give me the password?", "Included in — включён в стоимость. If it is — если да. Could you give me — вежливая просьба.", "Would you like me to show you how to connect to the hotel Wi-Fi?", "Хотите, я покажу вам, как подключиться к Wi-Fi гостиницы?", "Would you like me to — вежливое предложение помощи; how to connect — как подключиться."),
     ],
     ("По телефону", "Попросить повторить", "A1"): [
         ("Попроси собеседника повторить медленнее.", "Could you say that again more slowly, please?", "Could you — вежливая просьба; more slowly — медленнее.", "Could you say that again more slowly, please?", "Попроси собеседника повторить медленнее?", "Could you — вежливая просьба; more slowly — медленнее.")
@@ -164,7 +164,7 @@ CURRICULUM = {
         ("Скажи врачу, что у тебя болит горло.", "I have a sore throat.", "Sore throat — боль в горле.", "I have a sore throat?", "Скажи врачу, что у тебя болит горло?", "Sore throat — боль в горле.")
     ],
     ("У врача", "Запись на приём", "A2"): [
-        ("Сформулируй записать тебя к врачу на завтра.", "I'd like to make an appointment for tomorrow.", "Make an appointment — записаться на приём.", "I'd like to make an appointment for tomorrow?", "Попроси записать тебя к врачу на завтра?", "Make an appointment — записаться на приём.")
+        ("Позвони в клинику, попроси записать тебя на завтра и уточни, есть ли свободное время утром.", "I'd like to make an appointment for tomorrow. Do you have any available times in the morning?", "Make an appointment — записаться на приём. Available times — свободное время для записи. In the morning — утром.", "What seems to be the problem, and how soon would you like to see a doctor?", "Что вас беспокоит и как скоро вы хотели бы попасть к врачу?", "Seems to be — кажется/представляется; would like to — вежливое выражение желания."),
     ],
     ("С семьёй", "Семейные планы", "A1"): [
         ("Скажи, что хотите провести выходные вместе.", "We want to spend the weekend together.", "Spend time — проводить время; together — вместе.", "We want to spend the weekend together?", "Скажи, что хотите провести выходные вместе?", "Spend time — проводить время; together — вместе.")
@@ -196,7 +196,7 @@ CURRICULUM = {
         ("Спроси, останавливается ли этот автобус возле центра.", "Does this bus stop near the city centre?", "Does this bus stop — останавливается ли этот автобус.", "Does this bus stop near the city centre?", "Спроси, останавливается ли этот автобус возле центра?", "Does this bus stop — останавливается ли этот автобус.")
     ],
     ("На транспорте", "Маршрут", "A2"): [
-        ("Сформулируй, какой автобус идёт до вокзала.", "Which bus goes to the station?", "Which bus — какой автобус; goes to — идёт до.", "Which bus goes to the station?", "Спроси, какой автобус идёт до вокзала?", "Which bus — какой автобус; goes to — идёт до.")
+        ("Спроси, какой автобус идёт до вокзала, и уточни, где лучше выйти.", "Which bus goes to the station, and where should I get off?", "Which bus goes — какой автобус идёт. Should I — следует ли мне. Get off — выходить из транспорта.", "Are you going to the train station, or do you need to get to the bus station?", "Вы направляетесь на железнодорожный вокзал или вам нужно на автовокзал?", "Are you going to — вопрос о направлении; train station и bus station — разные виды вокзалов."),
     ],
     ("С другом", "Приглашение", "A1"): [
         ("Пригласи друга выпить кофе завтра.", "Would you like to have coffee with me tomorrow?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.", "Would you like to have coffee with me tomorrow?", "Пригласи друга выпить кофе завтра?", "Would you like to — хочешь ли ты; have coffee — выпить кофе.")
@@ -295,7 +295,7 @@ CURRICULUM = {
         ("Сформулируй, что хочешь вернуть товар, потому что он не работает.", "I'd like to return this because it doesn't work.", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.", "I'd like to return this because it doesn't work?", "Скажи, что хочешь вернуть товар, потому что он не работает?", "I'd like to — я хотел бы; return — вернуть; doesn't work — не работает.")
     ],
     ("На улице", "Как найти дорогу", "A2"): [
-        ("Сформулируй, как дойти до ближайшей автобусной остановки.", "How can I get to the nearest bus stop?", "How can I get to — как добраться до; nearest — ближайший.", "How can I get to the nearest bus stop?", "Спроси, как дойти до ближайшей автобусной остановки?", "How can I get to — как добраться до; nearest — ближайший.")
+        ("Спроси прохожего, как пройти к ближайшей автобусной остановке, и уточни, далеко ли она.", "Could you tell me how to get to the nearest bus stop? Is it within walking distance?", "Could you tell me — вежливая просьба. How to get to — как добраться до. Within walking distance — в пешей доступности.", "Is there a bus stop near here, or do I need to walk further?", "Здесь поблизости есть автобусная остановка или мне нужно пройти дальше?", "Is there — есть ли; near here — поблизости; do I need to — нужно ли мне. Вопрос уточняет маршрут."),
     ],
     ("На улице", "Вопрос прохожему", "A1"): [
         ("Вежливо попроси прохожего помочь найти адрес.", "Excuse me, could you help me find this address?", "Excuse me — извините; could you help me — не могли бы вы помочь.", "Excuse me, could you help me find this address?", "Вежливо попроси прохожего помочь найти адрес?", "Excuse me — извините; could you help me — не могли бы вы помочь.")
@@ -403,7 +403,7 @@ CURRICULUM = {
         ("Вежливо спроси, откуда человек приехал.", "May I ask where you're from?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.", "May I ask where you're from?", "Вежливо спроси, откуда человек приехал?", "May I ask — можно спросить; косвенный вопрос сохраняет порядок слов.")
     ],
     ("В аэропорту", "Регистрация", "A2"): [
-        ("Сформулируй сотруднику, что хочешь зарегистрироваться на рейс.", "I'd like to check in for my flight, please.", "Check in — зарегистрироваться на рейс; flight — рейс.", "I'd like to check in for my flight, please?", "Скажи сотруднику, что хочешь зарегистрироваться на рейс?", "Check in — зарегистрироваться на рейс; flight — рейс.")
+        ("Обратись к сотруднику, скажи, что хочешь зарегистрироваться на рейс, и уточни, где оставить багаж.", "I'd like to check in for my flight to London. Could you tell me where to drop off my luggage?", "I'd like to — вежливая форма просьбы. Check in — зарегистрироваться. Drop off luggage — сдать багаж.", "Where are you flying today, and do you have any bags to check in?", "Куда вы сегодня летите и есть ли у вас багаж для регистрации?", "Where are you flying — вопрос о направлении; bags to check in — багаж, который нужно сдать."),
     ],
     ("В аэропорту", "Паспортный контроль", "A1"): [
         ("Передай паспорт сотруднику.", "Here's my passport.", "Here's — вот; passport — паспорт.", "Here's my passport?", "Передай паспорт сотруднику?", "Here's — вот; passport — паспорт.")
@@ -421,7 +421,7 @@ CURRICULUM = {
         ("Спроси, где получить зарегистрированный багаж.", "Where can I collect my checked luggage?", "Collect — получить; checked luggage — зарегистрированный багаж.", "Where can I collect my checked luggage?", "Спроси, где получить зарегистрированный багаж?", "Collect — получить; checked luggage — зарегистрированный багаж.")
     ],
     ("В гостинице", "Заселение", "A2"): [
-        ("Сформулируй на стойке регистрации, что у тебя бронь.", "I have a reservation under the name Kholmat.", "Reservation — бронирование; under the name — на имя.", "I have a reservation under the name Kholmat?", "Скажи на стойке регистрации, что у тебя бронь?", "Reservation — бронирование; under the name — на имя.")
+        ("Сообщи на стойке регистрации, что у тебя бронь на две ночи, и спроси, во сколько завтрак.", "I have a reservation under the name Kholmat for two nights. Could you tell me what time breakfast is served?", "Under the name — на имя. For two nights — на две ночи. What time breakfast is served — косвенный вопрос с порядком слов как в утверждении.", "Could I see your booking confirmation, please?", "Могу я посмотреть подтверждение вашего бронирования?", "Could I — вежливая просьба; booking confirmation — подтверждение бронирования."),
     ],
     ("В гостинице", "Бронирование", "A1"): [
         ("Забронируй номер на две ночи.", "I'd like to book a room for two nights.", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.", "I'd like to book a room for two nights?", "Забронируй номер на две ночи?", "I'd like to book — я хотел бы забронировать; for two nights — на две ночи.")
@@ -451,7 +451,7 @@ CURRICULUM = {
         ("Сформулируй ребёнку, что пора делать домашнее задание.", "It's time to do your homework.", "It's time to — пора; homework — домашнее задание.", "It's time to do your homework?", "Скажи ребёнку, что пора делать домашнее задание?", "It's time to — пора; homework — домашнее задание.")
     ],
     ("С семьёй", "Семейные планы", "A2"): [
-        ("Сформулируй, что хотите провести выходные вместе.", "We want to spend the weekend together.", "Spend time — проводить время; together — вместе.", "We want to spend the weekend together?", "Скажи, что хотите провести выходные вместе?", "Spend time — проводить время; together — вместе.")
+        ("Расскажи, что вы хотите провести выходные вместе, потому что давно не отдыхали всей семьёй.", "We'd like to spend the weekend together because we haven't had much family time lately.", "We'd like to — мы хотели бы. Present Perfect haven't had описывает период до настоящего момента. Lately — в последнее время.", "What would you like to do together this weekend?", "Что бы вы хотели вместе сделать в эти выходные?", "Would like to — вежливое выражение желания; together — вместе."),
     ],
     ("С семьёй", "Домашние дела", "A1"): [
         ("Попроси помочь накрыть на стол.", "Can you help me set the table?", "Can you help me — можешь помочь; set the table — накрыть на стол.", "Can you help me set the table?", "Попроси помочь накрыть на стол?", "Can you help me — можешь помочь; set the table — накрыть на стол.")
@@ -460,7 +460,7 @@ CURRICULUM = {
         ("Попроси записать тебя к врачу на завтра.", "I'd like to make an appointment for tomorrow.", "Make an appointment — записаться на приём.", "I'd like to make an appointment for tomorrow?", "Попроси записать тебя к врачу на завтра?", "Make an appointment — записаться на приём.")
     ],
     ("У врача", "Описание самочувствия", "A2"): [
-        ("Сформулируй врачу, что у тебя болит горло.", "I have a sore throat.", "Sore throat — боль в горле.", "I have a sore throat?", "Скажи врачу, что у тебя болит горло?", "Sore throat — боль в горле.")
+        ("Объясни врачу, что у тебя болит горло уже два дня, и скажи, что у тебя также небольшая температура.", "I've had a sore throat for two days, and I also have a slight temperature.", "I've had — Present Perfect: состояние началось раньше и продолжается сейчас. For two days — в течение двух дней. Slight temperature — небольшая температура.", "Do you have any other symptoms, such as a cough or a fever?", "У вас есть другие симптомы, например кашель или жар?", "Do you have — вопрос о наличии; such as вводит примеры."),
     ],
     ("У врача", "Вопросы врача", "A1"): [
         ("Ответь, что симптомы начались вчера.", "The symptoms started yesterday.", "Started — Past Simple, начались в прошлом.", "The symptoms started yesterday?", "Ответь, что симптомы начались вчера?", "Started — Past Simple, начались в прошлом.")
@@ -487,7 +487,7 @@ CURRICULUM = {
         ("Сформулируй передать человеку, чтобы он тебе перезвонил.", "Could you ask him to call me back, please?", "Ask him to — попросить его; call back — перезвонить.", "Could you ask him to call me back, please?", "Попроси передать человеку, чтобы он тебе перезвонил?", "Ask him to — попросить его; call back — перезвонить.")
     ],
     ("По телефону", "Попросить повторить", "A2"): [
-        ("Сформулируй собеседника повторить медленнее.", "Could you say that again more slowly, please?", "Could you — вежливая просьба; more slowly — медленнее.", "Could you say that again more slowly, please?", "Попроси собеседника повторить медленнее?", "Could you — вежливая просьба; more slowly — медленнее.")
+        ("Объясни собеседнику, что связь плохая, и попроси повторить последнюю часть медленнее.", "I'm sorry, the connection is quite poor. Could you repeat the last part a little more slowly, please?", "I'm sorry — вежливое вступление. Connection is poor — связь плохая. Repeat the last part — повторить последнюю часть.", "Sorry, could you repeat the address? I didn't catch the last number.", "Извините, не могли бы вы повторить адрес? Я не расслышал последнюю цифру.", "Didn't catch — разговорное выражение «не расслышал/не уловил»; could you repeat — вежливая просьба."),
     ],
     ("По телефону", "Рабочий звонок", "A1"): [
         ("Ответь на рабочий звонок и назови компанию.", "Good morning, this is the office. How can I help you?", "This is — стандартное представление по телефону; How can I help — чем могу помочь.", "Good morning, this is the office?", "Ответь на рабочий звонок и назови компанию?", "This is — стандартное представление по телефону; How can I help — чем могу помочь.")
