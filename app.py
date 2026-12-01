@@ -637,8 +637,16 @@ if section == "Главная":
     st.info("Твои результаты и собственные материалы будут сохраняться в базе приложения. На бесплатном Streamlit Cloud локальная база может сбрасываться при пересоздании приложения; для надёжного хранения подключим облачную базу отдельно.")
 
 elif section == "Карточки слов":
-    st.subheader("Карточки слов")
-    st.caption(f"В большом каталоге {len(CORE_VOCABULARY):,} слов. Выбирай нужные группы и учи их в обоих направлениях.")
+    import html as _html
+
+    st.markdown("""
+    <div style="padding:8px 0 2px">
+      <div style="font-size:12px;letter-spacing:.16em;font-weight:800;color:#5680bd">MY ENGLISH · VOCABULARY STUDIO</div>
+      <div style="font-size:30px;font-weight:850;letter-spacing:-.04em;color:#183b68;margin-top:4px">Карточки слов</div>
+      <div style="color:#64748b;font-size:14px">Запоминай слова постепенно — одно за другим.</div>
+    </div>
+    """, unsafe_allow_html=True)
+
     decks=get_decks()
     labels=["Большой словарь (2 877 слов, включая слова для проверки)","Мой базовый набор (361 слово)"]+[f"Мой сборник: {name}" for _,name in decks]
     source=st.selectbox("Источник карточек",labels,key="flash_deck")
@@ -654,6 +662,7 @@ elif section == "Карточки слов":
             (i,x["word"],x["translation"],x.get("ipa",""),x.get("example",""),x.get("example_ru",""),", ".join(x["part_of_speech"]),x.get("verb_forms",{}))
             for i,x in enumerate(CORE_VOCABULARY)
             if set(x["part_of_speech"]).intersection(selected_pos) and x["frequency_band"] in selected_bands
+            and str(x.get("translation","")).strip()
         ]
     elif source=="Мой базовый набор (361 слово)":
         categories=st.multiselect("Группы слов",list(VOCABULARY.keys()),default=list(VOCABULARY.keys()),key="flash_categories")
@@ -663,7 +672,7 @@ elif section == "Карточки слов":
         did=next((i for i,n in decks if n==name),None)
         words=[(row[0],row[1],row[2],"","","",row[3]) for row in (get_words(did) if did else [])]
 
-    direction=st.radio("Лицевая сторона",["Английский → Русский","Русский → Английский","Смешанный режим"],horizontal=True,key="flash_direction")
+    direction=st.radio("Как показывать слова",["Английский → Русский","Русский → Английский","Смешанный режим"],horizontal=True,key="flash_direction")
     if not words:
         st.warning("Выбери хотя бы одну группу или добавь слова в свой сборник.")
     else:
@@ -680,34 +689,68 @@ elif section == "Карточки слов":
             st.session_state.flash_actual_direction=actual
             st.session_state.flash_card_signature=(signature,st.session_state.card_index)
         actual=st.session_state.flash_actual_direction
-        english,russian=w[1],w[2]
-        pronunciation=w[3] if len(w)>3 else ""
-        example=w[4] if len(w)>4 else ""
-        example_ru=w[5] if len(w)>5 else ""
-        group=w[6] if len(w)>6 else "Словарь"
+        english,russian=str(w[1]),str(w[2])
+        pronunciation=str(w[3] or "") if len(w)>3 else ""
+        example=str(w[4] or "") if len(w)>4 else ""
+        example_ru=str(w[5] or "") if len(w)>5 else ""
+        group=str(w[6] or "Словарь") if len(w)>6 else "Словарь"
         front,back=(english,russian) if actual=="Английский → Русский" else (russian,english)
-        st.caption(f"Направление: {actual} · Часть речи: {group}")
-        st.progress((st.session_state.card_index+1)/len(words),text=f"Карточка {st.session_state.card_index+1} из {len(words)}")
-        st.markdown(f"""<div style="background:linear-gradient(135deg,#ffffff 0%,#edf4ff 100%);border:1px solid #d9e5f5;border-radius:22px;padding:44px 20px;text-align:center;margin:16px 0;box-shadow:0 12px 30px rgba(26,60,110,.08)">
-        <div style="font-size:12px;letter-spacing:.14em;color:#64748b;font-weight:700">MY ENGLISH · VOCABULARY</div>
-        <div style="font-size:38px;color:#173b75;font-weight:800;margin:24px 0">{front}</div>
-        <div style="font-size:22px;color:#2563eb;min-height:30px">{back if st.session_state.card_revealed else "Нажми «Показать ответ»"}</div>
-        </div>""",unsafe_allow_html=True)
+        escaped_front=_html.escape(front)
+        escaped_back=_html.escape(back)
+        escaped_group=_html.escape(group)
+        escaped_ipa=_html.escape(pronunciation)
+        current=st.session_state.card_index+1
+        total=len(words)
+        st.caption(f"Направление: {actual}  ·  Часть речи: {group}")
+        st.progress(current/total,text=f"Карточка {current} из {total}")
+
         if not st.session_state.card_revealed:
-            if st.button("Показать ответ",type="primary",use_container_width=True):
+            st.markdown(f"""
+            <div style="background:linear-gradient(145deg,#173b75 0%,#2459a2 58%,#3979c8 100%);
+              border:1px solid #4c80c4;border-radius:28px;padding:34px 22px 30px;text-align:center;
+              margin:14px 0 12px;min-height:255px;display:flex;flex-direction:column;justify-content:center;
+              box-shadow:0 18px 42px rgba(25,65,125,.22),inset 0 1px 0 rgba(255,255,255,.18);">
+              <div style="font-size:11px;letter-spacing:.2em;color:#c5dcff;font-weight:800">ENGLISH WORD</div>
+              <div style="font-size:clamp(34px,6vw,48px);line-height:1.12;color:#fff;font-weight:850;
+                letter-spacing:-.04em;margin:26px 0 12px;overflow-wrap:anywhere">{escaped_front}</div>
+              <div style="font-size:17px;color:#d7e7ff;min-height:25px">{escaped_ipa if actual=="Английский → Русский" else "Вспомни английское слово"}</div>
+              <div style="margin:25px auto 0;padding:9px 16px;border:1px solid rgba(255,255,255,.28);
+                border-radius:30px;color:#edf5ff;font-size:12px;display:inline-block">Нажми «Открыть перевод»</div>
+            </div>
+            """,unsafe_allow_html=True)
+            if actual=="Английский → Русский":
+                _speak(english,"flash_word_audio","🔊 Прослушать слово",0.82)
+            if st.button("Открыть перевод  ↗",type="primary",use_container_width=True):
                 st.session_state.card_revealed=True
                 st.rerun()
         else:
-            if pronunciation: st.write(f"**Транскрипция / произношение:** {pronunciation}")
+            st.markdown(f"""
+            <div style="background:linear-gradient(145deg,#155447 0%,#19745f 58%,#2a9278 100%);
+              border:1px solid #55a58f;border-radius:28px;padding:30px 22px;text-align:center;
+              margin:14px 0 12px;min-height:255px;display:flex;flex-direction:column;justify-content:center;
+              box-shadow:0 18px 42px rgba(20,105,82,.18),inset 0 1px 0 rgba(255,255,255,.18);">
+              <div style="font-size:11px;letter-spacing:.2em;color:#c9f3e7;font-weight:800">ПЕРЕВОД</div>
+              <div style="font-size:clamp(30px,5.5vw,42px);line-height:1.15;color:#fff;font-weight:850;
+                letter-spacing:-.035em;margin:20px 0 10px;overflow-wrap:anywhere">{escaped_back}</div>
+              <div style="font-size:16px;color:#d8f5eb">{escaped_front}</div>
+              <div style="margin-top:18px;color:#d1f0e6;font-size:12px">{escaped_group}</div>
+            </div>
+            """,unsafe_allow_html=True)
+            if actual=="Русский → Английский":
+                _speak(english,"flash_answer_audio","🔊 Прослушать английский ответ",0.82)
+            if example:
+                st.markdown("**Пример предложения**")
+                st.markdown(f"<div style='background:#fff;border:1px solid #dce8f4;border-radius:15px;padding:15px 17px;color:#183b68;font-size:18px;font-weight:650'>{_html.escape(example)}</div>",unsafe_allow_html=True)
+                if example_ru:
+                    st.caption(example_ru)
+                _speak(example,"flash_example_audio","🔊 Прослушать пример",0.88)
             verb_forms=w[7] if len(w)>7 and isinstance(w[7],dict) else {}
             if verb_forms:
                 v2=", ".join(verb_forms.get("V2",[])) or "—"
                 v3=", ".join(verb_forms.get("V3",[])) or "—"
                 st.info(f"**Формы глагола:** V1 {verb_forms.get('V1',english)} · V2 {v2} · V3 {v3}")
-            if example: st.write(f"**Пример:** {example}")
-            if example_ru: st.caption(example_ru)
             a,b=st.columns(2)
-            if a.button("✓ Знаю",type="primary",use_container_width=True):
+            if a.button("✓ Знаю слово",type="primary",use_container_width=True):
                 st.session_state.known_count+=1
                 st.session_state.card_index=(st.session_state.card_index+1)%len(words)
                 st.session_state.card_revealed=False
@@ -719,11 +762,19 @@ elif section == "Карточки слов":
                 st.session_state.card_revealed=False
                 st.session_state.flash_card_signature=None
                 st.rerun()
-        st.caption(f"Знаю в этой сессии: {st.session_state.known_count} · На повторение: {len(st.session_state.repeat_words)}")
+            if st.button("Вернуться к лицевой стороне",use_container_width=True):
+                st.session_state.card_revealed=False
+                st.rerun()
+
+        m1,m2,m3=st.columns(3)
+        m1.metric("В этой сессии",st.session_state.known_count)
+        m2.metric("На повторение",len(st.session_state.repeat_words))
+        m3.metric("Всего в наборе",total)
         if st.session_state.repeat_words:
-            with st.expander("Слова для повторения"):
+            with st.expander("📌 Мои слова для повторения"):
                 for en,ru in st.session_state.repeat_words:
                     st.write(f"**{en}** — {ru}")
+
 
 elif section == "Словарный каталог":
     st.subheader("Большой словарный каталог")
