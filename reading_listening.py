@@ -96,6 +96,211 @@ MOVIES = {
 }
 
 
+
+# Дополнительная библиотека: разнообразные жизненные истории и разговоры.
+# Все учебные тексты и диалоги оригинальные; для фильмов используются описания сцен
+# и короткие авторские диалоги, а не копии сценариев.
+
+READING["A1"]["История"].update({
+    "A Day at the Market": {
+        "text": "On Saturday, Anna goes to the market with her mother. They buy apples, bread, eggs and some tomatoes. Anna sees a small dog near the fruit shop. The dog is hungry, so Anna gives it a little water. Then they go home and make lunch together.",
+        "translation": "В субботу Анна идёт на рынок с мамой. Они покупают яблоки, хлеб, яйца и немного помидоров. Анна видит маленькую собаку возле фруктовой лавки. Собака голодна, поэтому Анна даёт ей немного воды. Затем они идут домой и вместе готовят обед.",
+        "vocabulary": [("on Saturday","в субботу"),("market","рынок"),("buy","покупать"),("near","рядом с"),("hungry","голодный"),("together","вместе")],
+        "questions": [("Where does Anna go?",["To the market","To school","To the park"],"To the market","Анна идёт на рынок."),("What does Anna give the dog?",["Some bread","Some water","An apple"],"Some water","Она даёт собаке воды.")]
+    },
+    "A New Neighbour": {
+        "text": "A new family lives next door. Their names are Peter and Lisa. They have a little boy called Max. On Sunday, Peter knocks on our door and says hello. My father invites the family for tea. We talk, laugh and learn about our new neighbours.",
+        "translation": "По соседству живёт новая семья. Их зовут Питер и Лиза. У них есть маленький сын по имени Макс. В воскресенье Питер стучит в нашу дверь и здоровается. Мой отец приглашает семью на чай. Мы разговариваем, смеёмся и знакомимся с новыми соседями.",
+        "vocabulary": [("next door","по соседству"),("family","семья"),("knock on the door","стучать в дверь"),("invite","приглашать"),("neighbour","сосед"),("learn about","узнавать о")],
+        "questions": [("What is the boy's name?",["Ben","Max","Tom"],"Max","Мальчика зовут Макс."),("What does the father invite them for?",["Lunch","Tea","A walk"],"Tea","Отец приглашает их на чай.")]
+    },
+    "The Lost Bus": {
+        "text": "It is Monday morning. Sam is going to work by bus. He is waiting at the bus stop, but the bus is late. He checks the time and calls his manager. He says, 'I'm sorry. The bus is late. I will be there soon.' Ten minutes later, the bus arrives.",
+        "translation": "Утро понедельника. Сэм едет на работу на автобусе. Он ждёт на остановке, но автобус опаздывает. Он смотрит на часы и звонит руководителю. Он говорит: «Извините. Автобус опаздывает. Скоро буду». Через десять минут автобус приезжает.",
+        "vocabulary": [("bus stop","автобусная остановка"),("late","опаздывающий / поздно"),("check the time","посмотреть на часы"),("call","звонить"),("manager","руководитель"),("soon","скоро")],
+        "questions": [("Where is Sam going?",["To work","To the cinema","To the airport"],"To work","Сэм едет на работу."),("Why does he call his manager?",["He is ill","The bus is late","He is lost"],"The bus is late","Автобус опаздывает.")]
+    }
+})
+READING["A1"]["Диалог"].update({
+    "At the Doctor's": {
+        "dialogue": [("Patient","Good morning. I have a headache.","Доброе утро. У меня болит голова."),("Receptionist","Do you have an appointment?","У вас есть запись?"),("Patient","No. Can I see a doctor today?","Нет. Могу я попасть к врачу сегодня?"),("Receptionist","Yes. Please wait here.","Да. Пожалуйста, подождите здесь."),("Patient","Thank you very much.","Большое спасибо.")],
+        "vocabulary": [("headache","головная боль"),("appointment","запись на приём"),("see a doctor","попасть к врачу"),("Please wait here.","Пожалуйста, подождите здесь.")]
+    },
+    "Asking for Directions": {
+        "dialogue": [("Visitor","Excuse me. Where is the railway station?","Извините. Где находится железнодорожный вокзал?"),("Local","Go straight and turn left.","Идите прямо и поверните налево."),("Visitor","Is it far from here?","Это далеко отсюда?"),("Local","No, it's about five minutes on foot.","Нет, примерно пять минут пешком."),("Visitor","Thank you for your help.","Спасибо за помощь.")],
+        "vocabulary": [("Excuse me.","Извините."),("railway station","железнодорожный вокзал"),("go straight","идти прямо"),("turn left","повернуть налево"),("on foot","пешком")]
+    },
+    "Making Plans for Sunday": {
+        "dialogue": [("Mia","What are you doing on Sunday?","Что ты делаешь в воскресенье?"),("Alex","I'm free. Why?","Я свободен. Почему?"),("Mia","Would you like to go to the park?","Хочешь пойти в парк?"),("Alex","Yes, that sounds great.","Да, звучит отлично."),("Mia","Let's meet at ten.","Давай встретимся в десять."),("Alex","See you on Sunday!","До встречи в воскресенье!")],
+        "vocabulary": [("What are you doing...?","Что ты делаешь...?"),("I'm free.","Я свободен."),("Would you like to...?","Хочешь...?"),("Let's meet...","Давай встретимся...")]
+    }
+})
+
+READING["A2"]["История"].update({
+    "A Weekend in a New City": {
+        "text": "Last spring, Elena spent a weekend in Manchester. She booked a small room near the city centre and planned to visit three museums. On Saturday, it rained, so she changed her plans and explored a covered market instead. She tried a local dish and spoke to a friendly shop owner. The weekend was different from what she expected, but she enjoyed every minute.",
+        "translation": "Прошлой весной Елена провела выходные в Манчестере. Она забронировала небольшую комнату недалеко от центра и планировала посетить три музея. В субботу пошёл дождь, поэтому она изменила планы и вместо этого исследовала крытый рынок. Она попробовала местное блюдо и поговорила с дружелюбным владельцем магазина. Выходные оказались не такими, как она ожидала, но ей понравилась каждая минута.",
+        "vocabulary": [("spend a weekend","провести выходные"),("book a room","забронировать комнату"),("city centre","центр города"),("change plans","изменить планы"),("covered market","крытый рынок"),("expect","ожидать")],
+        "questions": [("Why did Elena change her plans?",["The museums were closed","It was raining","She was tired"],"It was raining","В субботу шёл дождь."),("Who did she speak to?",["A hotel manager","A shop owner","A guide"],"A shop owner","Она поговорила с владельцем магазина.")]
+    },
+    "A Small Act of Kindness": {
+        "text": "One evening, Mark noticed an older man standing beside a broken bicycle. The man was trying to repair the chain, but he could not manage it. Mark stopped and offered to help. They worked together for a few minutes and fixed the bicycle. The man thanked him and said that he had been worried about getting home before dark. Mark felt happy because a little help had made someone's evening easier.",
+        "translation": "Однажды вечером Марк заметил пожилого мужчину возле сломанного велосипеда. Мужчина пытался починить цепь, но у него не получалось. Марк остановился и предложил помощь. Они вместе поработали несколько минут и починили велосипед. Мужчина поблагодарил его и сказал, что переживал, как добраться домой до наступления темноты. Марк почувствовал радость, потому что небольшая помощь облегчила чей-то вечер.",
+        "vocabulary": [("notice","заметить"),("broken bicycle","сломанный велосипед"),("offer to help","предложить помощь"),("manage","справиться"),("get home","добраться домой"),("make something easier","облегчить что-либо")],
+        "questions": [("What was wrong with the bicycle?",["A flat tyre","A broken chain","A missing seat"],"A broken chain","У велосипеда слетела или сломалась цепь."),("Why was the man worried?",["He might not get home before dark","He had lost his phone","He was late for work"],"He might not get home before dark","Он переживал, что не успеет домой до темноты.")]
+    },
+    "Preparing for a Job Interview": {
+        "text": "Nadia had an important job interview on Thursday. She read the job description carefully and wrote down examples of her experience. The night before the interview, she prepared her clothes and checked the address. She arrived fifteen minutes early. Although she was nervous, she answered the questions clearly and asked about the team's responsibilities. Two days later, the company invited her to a second interview.",
+        "translation": "В четверг у Надии было важное собеседование. Она внимательно прочитала описание вакансии и записала примеры своего опыта. Вечером накануне она подготовила одежду и проверила адрес. Она приехала на пятнадцать минут раньше. Хотя она нервничала, она ясно отвечала на вопросы и спросила об обязанностях команды. Через два дня компания пригласила её на второе собеседование.",
+        "vocabulary": [("job interview","собеседование"),("job description","описание вакансии"),("write down","записать"),("the night before","накануне вечером"),("responsibilities","обязанности"),("second interview","второе собеседование")],
+        "questions": [("How early did Nadia arrive?",["Five minutes","Fifteen minutes","Half an hour"],"Fifteen minutes","Она приехала на пятнадцать минут раньше."),("What happened two days later?",["She got a holiday","She was invited to a second interview","She changed her job"],"She was invited to a second interview","Её пригласили на второй этап.")]
+    }
+})
+READING["A2"]["Диалог"].update({
+    "At the Hotel Reception": {
+        "dialogue": [("Guest","Hello. I have a reservation under the name Karimov.","Здравствуйте. У меня бронь на имя Каримов."),("Receptionist","Certainly. Could I see your passport, please?","Конечно. Можно посмотреть ваш паспорт?"),("Guest","Of course. Is breakfast included?","Конечно. Завтрак включён?"),("Receptionist","Yes, it's served from seven until ten.","Да, его подают с семи до десяти."),("Guest","Great. Could you tell me the Wi-Fi password?","Отлично. Не могли бы вы сказать пароль от Wi-Fi?"),("Receptionist","It's written on your key card.","Он написан на вашей ключ-карте.")],
+        "vocabulary": [("reservation","бронирование"),("under the name","на имя"),("Could I see...?","Можно посмотреть...?"),("included","включённый"),("be served","подаваться"),("key card","ключ-карта")]
+    },
+    "Calling About a Job": {
+        "dialogue": [("Applicant","Good afternoon. I'm calling about the vacancy you advertised.","Добрый день. Я звоню по поводу опубликованной вами вакансии."),("Manager","Certainly. What would you like to know?","Конечно. Что вы хотели бы узнать?"),("Applicant","Could you tell me about the working hours?","Не могли бы вы рассказать о графике работы?"),("Manager","It's a full-time position, Monday to Friday.","Это работа на полный день, с понедельника по пятницу."),("Applicant","Thank you. How can I send my CV?","Спасибо. Как я могу отправить резюме?"),("Manager","Please email it to our HR department.","Пожалуйста, отправьте его в наш отдел кадров.")],
+        "vocabulary": [("vacancy","вакансия"),("advertise","публиковать объявление"),("working hours","рабочий график"),("full-time position","работа на полный день"),("CV","резюме"),("HR department","отдел кадров")]
+    },
+    "A Problem with a Delivery": {
+        "dialogue": [("Customer","Hello. My order hasn't arrived yet.","Здравствуйте. Мой заказ ещё не пришёл."),("Support","I'm sorry to hear that. Could I have your order number?","Мне жаль это слышать. Не могли бы вы назвать номер заказа?"),("Customer","Yes, it's 45821.","Да, 45821."),("Support","Thank you. It looks like the delivery was delayed.","Спасибо. Похоже, доставка задержалась."),("Customer","When can I expect it?","Когда я могу его ожидать?"),("Support","It should arrive tomorrow afternoon.","Он должен прибыть завтра после обеда.")],
+        "vocabulary": [("order","заказ"),("hasn't arrived yet","ещё не прибыл"),("order number","номер заказа"),("be delayed","задерживаться"),("expect","ожидать"),("tomorrow afternoon","завтра после обеда")]
+    }
+})
+
+READING["B1"]["История"].update({
+    "Starting Again in a Different Country": {
+        "text": "When Amir moved abroad for work, he expected the professional side of his life to be the hardest part. In fact, everyday tasks were more challenging than he had imagined. He had to understand unfamiliar transport rules, arrange documents and communicate with people whose accents were new to him. Instead of avoiding difficult conversations, he began asking colleagues to explain expressions he did not understand. After several months, he felt more independent and started helping new arrivals.",
+        "translation": "Когда Амир переехал за границу ради работы, он ожидал, что самой сложной частью будет профессиональная деятельность. На самом деле повседневные задачи оказались труднее, чем он представлял. Ему пришлось разобраться в незнакомых правилах транспорта, оформить документы и общаться с людьми с непривычными для него акцентами. Вместо того чтобы избегать сложных разговоров, он начал просить коллег объяснять незнакомые выражения. Через несколько месяцев он почувствовал себя самостоятельнее и стал помогать новым приезжим.",
+        "vocabulary": [("move abroad","переехать за границу"),("everyday tasks","повседневные задачи"),("unfamiliar","незнакомый"),("arrange documents","оформить документы"),("avoid","избегать"),("new arrivals","новые приезжие")],
+        "questions": [("What did Amir find most challenging?",["His technical duties","Everyday tasks","Finding a hobby"],"Everyday tasks","Повседневные дела оказались сложнее профессиональной работы."),("How did he improve his communication?",["He avoided conversations","He asked colleagues to explain expressions","He stopped meeting people"],"He asked colleagues to explain expressions","Он просил коллег объяснять незнакомые выражения.")]
+    },
+    "The Cost of a Shortcut": {
+        "text": "A small business owner decided to save money by choosing the cheapest delivery company. At first, the decision seemed sensible. However, several orders arrived late, and two customers received damaged products. The owner realised that the low price had hidden costs: complaints, refunds and lost trust. After comparing different providers, she chose a more reliable service. It was more expensive, but customer satisfaction improved and repeat orders increased.",
+        "translation": "Владелец небольшого бизнеса решил сэкономить, выбрав самую дешёвую службу доставки. Сначала решение казалось разумным. Однако несколько заказов прибыли с опозданием, а два клиента получили повреждённые товары. Владелица поняла, что низкая цена скрывала дополнительные издержки: жалобы, возвраты денег и потерю доверия. Сравнив разных поставщиков услуг, она выбрала более надёжную службу. Это стоило дороже, но удовлетворённость клиентов выросла, как и число повторных заказов.",
+        "vocabulary": [("seem sensible","казаться разумным"),("hidden costs","скрытые издержки"),("damaged products","повреждённые товары"),("refund","возврат денег"),("reliable","надёжный"),("repeat orders","повторные заказы")],
+        "questions": [("What was the result of choosing the cheapest service?",["Faster delivery","Late and damaged orders","More customers"],"Late and damaged orders","Некоторые заказы опоздали или были повреждены."),("Why did the owner change providers?",["To improve reliability and trust","To reduce the number of orders","To close the business"],"To improve reliability and trust","Она хотела восстановить качество обслуживания и доверие.")]
+    },
+    "A Family Conversation": {
+        "text": "For months, Sara had been considering a course that could help her change careers. The course required evening study and a significant financial commitment. Her family supported the idea but worried that she was already exhausted. During an honest conversation, they agreed to share some household responsibilities and review the budget together. The decision did not remove every difficulty, but it turned a personal ambition into a realistic family plan.",
+        "translation": "Несколько месяцев Сара обдумывала обучение, которое могло помочь ей сменить профессию. Курс требовал вечерних занятий и значительных финансовых вложений. Семья поддерживала эту идею, но беспокоилась, что Сара и так сильно устаёт. Во время откровенного разговора они договорились разделить часть домашних обязанностей и вместе пересмотреть бюджет. Решение не устранило все трудности, но превратило личную мечту в реалистичный семейный план.",
+        "vocabulary": [("consider a course","обдумывать обучение"),("change careers","сменить профессию"),("financial commitment","финансовые обязательства"),("exhausted","измотанный"),("household responsibilities","домашние обязанности"),("ambition","стремление / амбиция")],
+        "questions": [("What worried Sara's family?",["The course location","Her level of English","That she was already exhausted"],"That she was already exhausted","Семья переживала из-за её усталости."),("What did they agree to do?",["Share responsibilities and review the budget","Move to another city","Cancel the course"],"Share responsibilities and review the budget","Они решили разделить обязанности и проверить бюджет.")]
+    }
+})
+READING["B1"]["Диалог"].update({
+    "A Flat Viewing": {
+        "dialogue": [("Tenant","Thanks for showing me the flat. Could I ask a few questions?","Спасибо, что показали квартиру. Можно задать несколько вопросов?"),("Agent","Of course. What would you like to know?","Конечно. Что вы хотели бы узнать?"),("Tenant","Are heating and water included in the rent?","Отопление и вода включены в аренду?"),("Agent","Water is included, but heating is paid separately.","Вода включена, но отопление оплачивается отдельно."),("Tenant","And how long is the minimum rental period?","А какой минимальный срок аренды?"),("Agent","The contract is for twelve months, with a break clause after six.","Договор на двенадцать месяцев, с возможностью расторжения после шести.")],
+        "vocabulary": [("show someone around","показать кому-либо помещение"),("included in the rent","включено в аренду"),("paid separately","оплачивается отдельно"),("rental period","срок аренды"),("break clause","условие досрочного расторжения")]
+    },
+    "Giving Feedback Politely": {
+        "dialogue": [("Manager","How do you think the presentation went?","Как ты думаешь, как прошла презентация?"),("Colleague","The main points were clear, and the examples were useful.","Основные тезисы были понятны, а примеры полезны."),("Manager","Was there anything we could improve?","Есть что-нибудь, что мы могли бы улучшить?"),("Colleague","Perhaps we could reduce the amount of text on the slides.","Возможно, можно сократить количество текста на слайдах."),("Manager","That's helpful feedback. I'll keep that in mind.","Это полезное замечание. Я учту его."),("Colleague","I'm happy to review the next version if you like.","Я с удовольствием посмотрю следующую версию, если хотите.")],
+        "vocabulary": [("main points","основные тезисы"),("go well","пройти хорошо"),("reduce the amount","сократить количество"),("feedback","обратная связь"),("keep that in mind","принять это к сведению"),("review a version","проверить версию")]
+    },
+    "At the Airport": {
+        "dialogue": [("Passenger","Excuse me, my connecting flight has been cancelled.","Извините, мой стыковочный рейс отменили."),("Staff","I'm sorry about that. May I see your boarding pass?","Сожалею. Можно посмотреть ваш посадочный талон?"),("Passenger","Here it is. I need to reach Berlin tonight.","Вот он. Мне нужно попасть в Берлин сегодня вечером."),("Staff","There is another flight at eight thirty. I can check availability.","Есть другой рейс в восемь тридцать. Я могу проверить наличие мест."),("Passenger","Would I need to collect my luggage?","Мне нужно будет получить багаж?"),("Staff","No, it should be transferred automatically.","Нет, его должны перевезти автоматически.")],
+        "vocabulary": [("connecting flight","стыковочный рейс"),("cancelled","отменённый"),("boarding pass","посадочный талон"),("availability","наличие мест"),("collect luggage","получить багаж"),("transferred automatically","перевезён автоматически")]
+    }
+})
+
+READING["B2"]["История"].update({
+    "When Success Changes Your Priorities": {
+        "text": "After years of building her career, Leila finally reached the position she had once considered the ultimate goal. The promotion brought greater influence and financial security, but it also demanded longer hours and constant availability. At first, she treated exhaustion as a temporary price of success. Eventually, she recognised that the arrangement was affecting her relationships and health. She negotiated clearer boundaries with her employer and began mentoring younger colleagues. Her definition of achievement changed: progress mattered, but so did having a life beyond work.",
+        "translation": "После многих лет построения карьеры Лейла наконец достигла должности, которую когда-то считала главной целью. Повышение принесло больше влияния и финансовую стабильность, но потребовало более долгих рабочих часов и постоянной доступности. Сначала она считала усталость временной платой за успех. Со временем она поняла, что такой режим влияет на отношения и здоровье. Она договорилась с работодателем о более чётких границах и начала наставлять молодых коллег. Её представление о достижениях изменилось: развитие важно, но важна и жизнь за пределами работы.",
+        "vocabulary": [("ultimate goal","конечная цель"),("financial security","финансовая стабильность"),("constant availability","постоянная доступность"),("temporary price","временная цена"),("clearer boundaries","более чёткие границы"),("mentor","быть наставником"),("achievement","достижение")],
+        "questions": [("What was the unexpected cost of the promotion?",["Less responsibility","Longer hours and constant availability","Lower salary"],"Longer hours and constant availability","Повышение потребовало больше времени и постоянной доступности."),("How did Leila redefine achievement?",["Only as a higher salary","As career progress balanced with life outside work","As avoiding responsibility"],"As career progress balanced with life outside work","Она стала ценить баланс между карьерой и личной жизнью.")]
+    },
+    "A Community That Solved Its Own Problem": {
+        "text": "Residents of a neighbourhood had complained for years about an unsafe, neglected public space. Official plans were repeatedly delayed, so a group of volunteers decided to take action. They organised meetings, collected evidence and approached local businesses for support. The first improvements were modest: better lighting, clean pathways and a shared garden. Yet the project did more than improve the area. It created relationships between people who had previously lived side by side without speaking. The experience demonstrated how local initiative can complement public services, even when it cannot replace them.",
+        "translation": "Жители района годами жаловались на небезопасное и заброшенное общественное пространство. Официальные планы неоднократно откладывались, поэтому группа добровольцев решила действовать самостоятельно. Они организовали встречи, собрали факты и обратились за поддержкой к местным предприятиям. Первые улучшения были скромными: освещение, чистые дорожки и общий сад. Но проект не только улучшил территорию. Он создал связи между людьми, которые раньше жили рядом, почти не разговаривая. Этот опыт показал, как местная инициатива может дополнять общественные службы, хотя и не заменяет их.",
+        "vocabulary": [("neglected","заброшенный"),("repeatedly delayed","неоднократно откладывался"),("take action","действовать"),("collect evidence","собирать факты"),("modest improvements","скромные улучшения"),("local initiative","местная инициатива"),("complement","дополнять")],
+        "questions": [("Why did volunteers organise the project?",["Official plans kept being delayed","The area was already perfect","Businesses ordered them to"],"Official plans kept being delayed","Официальные планы постоянно откладывались."),("What was one wider benefit?",["Higher house prices","Stronger relationships among neighbours","Fewer public services"],"Stronger relationships among neighbours","Люди стали общаться и сотрудничать.")]
+    },
+    "The Courage to Admit a Mistake": {
+        "text": "During a major project, a team leader realised that an early decision had been based on incomplete information. Concealing the mistake might have protected her reputation in the short term, but it would have exposed the organisation to greater risks. She informed the team, explained what had gone wrong and proposed a revised plan. Although the news was uncomfortable, colleagues appreciated her honesty. The project was delayed, yet the team recovered trust and developed a stronger process for checking important assumptions.",
+        "translation": "Во время крупного проекта руководитель команды поняла, что одно из ранних решений было основано на неполной информации. Сокрытие ошибки могло бы ненадолго защитить её репутацию, но подвергло бы организацию большему риску. Она сообщила команде, объяснила, что пошло не так, и предложила пересмотренный план. Хотя новость была неприятной, коллеги оценили её честность. Проект задержался, но команда восстановила доверие и разработала более надёжный процесс проверки важных предположений.",
+        "vocabulary": [("incomplete information","неполная информация"),("conceal a mistake","скрыть ошибку"),("in the short term","в краткосрочной перспективе"),("expose to risk","подвергать риску"),("revised plan","пересмотренный план"),("recover trust","восстановить доверие"),("assumption","предположение")],
+        "questions": [("Why did the leader admit the mistake?",["To avoid greater risks","To finish earlier","To blame a colleague"],"To avoid greater risks","Сокрытие ошибки могло подвергнуть организацию большему риску."),("What improved after the incident?",["The project deadline","The team's checking process and trust","The project budget"],"The team's checking process and trust","Команда восстановила доверие и улучшила проверку предположений.")]
+    }
+})
+READING["B2"]["Диалог"].update({
+    "Negotiating a Flexible Schedule": {
+        "dialogue": [("Employee","I'd like to discuss whether a more flexible schedule might be possible.","Я хотел бы обсудить, возможен ли более гибкий график."),("Director","What arrangement did you have in mind?","Какой вариант вы предлагаете?"),("Employee","I could start earlier and work from home two days a week, while remaining available for team meetings.","Я мог бы начинать раньше и работать из дома два дня в неделю, оставаясь доступным для командных встреч."),("Director","My main concern is maintaining communication across the team.","Моё главное опасение — сохранить взаимодействие внутри команды."),("Employee","That is understandable. We could agree on core hours and review the arrangement after a month.","Это понятно. Мы могли бы согласовать основные часы присутствия и пересмотреть договорённость через месяц."),("Director","A trial period sounds reasonable. Let's put the details in writing.","Пробный период звучит разумно. Давайте зафиксируем детали письменно.")],
+        "vocabulary": [("flexible schedule","гибкий график"),("arrangement","договорённость / вариант"),("remain available","оставаться доступным"),("main concern","главное опасение"),("core hours","основные часы работы"),("trial period","пробный период"),("put in writing","зафиксировать письменно")]
+    },
+    "Disagreeing Without Conflict": {
+        "dialogue": [("Alex","I understand the argument for launching immediately, but I'm concerned that the testing period has been too short.","Я понимаю аргументы в пользу немедленного запуска, но меня беспокоит, что период тестирования был слишком коротким."),("Priya","That's a valid concern. What would you consider sufficient?","Это обоснованное опасение. Что вы считаете достаточным?"),("Alex","An additional week would allow us to examine the feedback and address the most serious issues.","Ещё одна неделя позволила бы изучить отзывы и устранить самые серьёзные проблемы."),("Priya","Would that affect the launch date significantly?","Это существенно повлияет на дату запуска?"),("Alex","Possibly, but a short delay may prevent a much more costly problem later.","Возможно, но небольшая задержка может предотвратить гораздо более серьёзную проблему в будущем."),("Priya","I see your point. Let's compare the risks before deciding.","Понимаю вашу мысль. Давайте сравним риски, прежде чем принимать решение.")],
+        "vocabulary": [("launch immediately","запустить немедленно"),("testing period","период тестирования"),("valid concern","обоснованное опасение"),("address an issue","устранить проблему"),("significantly","существенно"),("costly problem","дорогостоящая проблема"),("I see your point.","Я понимаю вашу мысль.")]
+    },
+    "Discussing a Long-Term Plan": {
+        "dialogue": [("Consultant","The current figures suggest that demand is growing, although the trend may not continue at the same rate.","Текущие показатели говорят о росте спроса, хотя эта тенденция может не сохраниться с той же скоростью."),("Owner","So would you recommend expanding now?","То есть вы рекомендуете расширяться сейчас?"),("Consultant","Not immediately. I'd first strengthen the existing operation and build a financial reserve.","Не сразу. Сначала я бы укрепил текущую деятельность и создал финансовый резерв."),("Owner","Would that mean postponing the second location?","Это означает отложить открытие второй точки?"),("Consultant","For the time being, yes. It would give you room to respond if conditions change.","Пока да. Это даст вам возможность реагировать, если условия изменятся."),("Owner","That seems cautious, but sensible. Let's set measurable targets for the next quarter.","Это кажется осторожным, но разумным. Давайте установим измеримые цели на следующий квартал.")],
+        "vocabulary": [("current figures","текущие показатели"),("at the same rate","с той же скоростью"),("strengthen the operation","укрепить деятельность"),("financial reserve","финансовый резерв"),("for the time being","пока что"),("measurable targets","измеримые цели"),("next quarter","следующий квартал")]
+    }
+})
+
+MOVIES.update({
+    "Paddington (2014)": {
+        "level":"A1–A2",
+        "scene":"Начальные сцены знакомства Паддингтона с семьёй Браун и его первые просьбы о помощи в Лондоне.",
+        "summary":"Подходит для тренировки простых вопросов, приветствий, просьб и британского произношения. Обрати внимание на вежливые формулировки.",
+        "expressions":[("Could you help me, please?","Не могли бы вы мне помочь?"),("I'm looking for...","Я ищу..."),("It's very kind of you.","Это очень любезно с вашей стороны."),("Where can I find...?","Где я могу найти...?")],
+        "practice":[("Visitor","Excuse me. I'm new here. Could you help me?","Извините. Я здесь впервые. Не могли бы вы мне помочь?"),("Local","Of course. What are you looking for?","Конечно. Что вы ищете?"),("Visitor","I'm looking for the train station.","Я ищу железнодорожный вокзал."),("Local","It's near the big bridge. I can show you.","Он возле большого моста. Я могу вам показать.")],
+        "task":"Найди сцену, где Паддингтон впервые знакомится с людьми в Лондоне. Послушай приветствия и простые просьбы. Выпиши три вежливые фразы."
+    },
+    "Home Alone (1990)": {
+        "level":"A2",
+        "scene":"Сцены, где Кевин остаётся один дома и пытается самостоятельно организовать свой день.",
+        "summary":"Повседневная американская речь, домашние дела, покупки и выражение эмоций. Слушай короткие фразы и повелительные конструкции.",
+        "expressions":[("I can do it myself.","Я могу сделать это сам."),("What's going on?","Что происходит?"),("I need to get...","Мне нужно достать / купить..."),("Be careful!","Будь осторожен!")],
+        "practice":[("Friend","Are you going to the shop?","Ты собираешься в магазин?"),("Kevin","Yes. I need to get some milk and bread.","Да. Мне нужно купить молоко и хлеб."),("Friend","Do you need any help?","Тебе нужна помощь?"),("Kevin","No, thanks. I can do it myself.","Нет, спасибо. Я справлюсь сам.")],
+        "task":"Найди сцену, где Кевин занимается домашними делами или покупками. Отметь знакомые слова о доме и покупках."
+    },
+    "The King's Speech (2010)": {
+        "level":"B1–B2",
+        "scene":"Сцены занятий короля с логопедом Лайонелом и разговоров о страхе публичных выступлений.",
+        "summary":"Полезно для британского произношения, формальной речи, выражения сомнений и постепенного преодоления трудностей.",
+        "expressions":[("I find it difficult to...","Мне трудно..."),("Take your time.","Не торопитесь."),("I need to be able to...","Мне необходимо уметь..."),("Let's try again.","Давайте попробуем ещё раз.")],
+        "practice":[("Coach","What do you find most difficult about speaking in public?","Что вам труднее всего даётся в публичных выступлениях?"),("Speaker","I become tense, and I start thinking about every word.","Я напрягаюсь и начинаю думать над каждым словом."),("Coach","Let's focus on communicating rather than being perfect.","Давайте сосредоточимся на общении, а не на совершенстве."),("Speaker","I suppose I need to give myself time to improve.","Пожалуй, мне нужно дать себе время, чтобы улучшить навыки.")],
+        "task":"Найди одну из тренировочных сцен. Слушай паузы, ударение и интонацию. Повтори короткие фразы, не стараясь копировать длинные реплики дословно."
+    },
+    "The Devil Wears Prada (2006)": {
+        "level":"B1–B2",
+        "scene":"Сцены собеседования Энди и её первых рабочих дней в редакции журнала.",
+        "summary":"Тренировка офисной лексики, быстрых инструкций, профессионального общения и понимания речи в быстром темпе.",
+        "expressions":[("I'll take care of it.","Я этим займусь."),("What would you like me to do?","Что вы хотели бы, чтобы я сделал(а)?"),("I'm working on it.","Я над этим работаю."),("Could you clarify that?","Не могли бы вы это уточнить?")],
+        "practice":[("Editor","I need the updated schedule before the meeting.","Мне нужен обновлённый график до встречи."),("Assistant","I'm working on it. Would you like the printed version as well?","Я над этим работаю. Вам также нужна распечатанная версия?"),("Editor","Yes, and please check the figures once more.","Да, и, пожалуйста, ещё раз проверьте цифры."),("Assistant","Certainly. I'll send everything before noon.","Конечно. Я всё отправлю до полудня.")],
+        "task":"Найди сцену собеседования или один из первых рабочих эпизодов. Попробуй уловить, как быстро произносятся короткие рабочие поручения."
+    },
+    "The Terminal (2004)": {
+        "level":"A2–B1",
+        "scene":"Сцены, где Виктор пытается объясниться с сотрудниками аэропорта и разобраться в новых правилах.",
+        "summary":"Хорошая практика для вопросов, объяснения проблемы, просьб повторить сказанное и общения с незнакомыми людьми.",
+        "expressions":[("I don't understand.","Я не понимаю."),("Could you repeat that?","Не могли бы вы повторить?"),("What does this mean?","Что это означает?"),("I need some information.","Мне нужна информация.")],
+        "practice":[("Traveller","I'm sorry, I don't understand the form.","Извините, я не понимаю эту форму."),("Officer","Which part is difficult?","Какая часть вызывает трудности?"),("Traveller","Could you explain this question, please?","Не могли бы вы объяснить этот вопрос?"),("Officer","Certainly. It asks where you are staying.","Конечно. Здесь спрашивают, где вы остановитесь.")],
+        "task":"Найди эпизод общения Виктора с сотрудниками аэропорта. Слушай, как он просит объяснить правила и реагирует на незнакомые слова."
+    },
+    "Erin Brockovich (2000)": {
+        "level":"B2",
+        "scene":"Сцены, где Эрин разговаривает с жителями и собирает сведения для расследования.",
+        "summary":"Более сложная разговорная речь, уточняющие вопросы, настойчивость и умение добиваться конкретных ответов.",
+        "expressions":[("Let me get this straight.","Давайте я правильно уточню."),("What exactly happened?","Что именно произошло?"),("I need to understand the full picture.","Мне нужно понять всю картину."),("Could you walk me through it?","Не могли бы вы подробно объяснить, как всё происходило?")],
+        "practice":[("Researcher","Could you walk me through what happened?","Не могли бы вы подробно рассказать, что произошло?"),("Resident","It started several years ago, but nobody explained the reason.","Это началось несколько лет назад, но никто не объяснил причину."),("Researcher","Let me get this straight. You reported the problem more than once?","Давайте уточню. Вы сообщали о проблеме больше одного раза?"),("Resident","Yes, and we never received a clear answer.","Да, и мы так и не получили ясного ответа.")],
+        "task":"Найди сцену разговора Эрин с местными жителями. Обрати внимание на уточняющие вопросы, связную речь и разговорные сокращения."
+    },
+    "The Martian (2015)": {
+        "level":"B2",
+        "scene":"Сцены, где Марк Уотни объясняет свои решения и команда обсуждает способы его спасения.",
+        "summary":"Научная и рабочая лексика, объяснение причин и следствий, обсуждение вариантов и аргументация.",
+        "expressions":[("Here's what we know.","Вот что нам известно."),("The main problem is...","Главная проблема заключается в..."),("We need to figure out how to...","Нам нужно разобраться, как..."),("That leaves us with...","В результате у нас остаётся...")],
+        "practice":[("Engineer","The main problem is the limited power supply.","Главная проблема — ограниченный источник энергии."),("Scientist","Then we need to figure out how to reduce consumption.","Тогда нам нужно разобраться, как сократить потребление."),("Engineer","That may affect the schedule, but it gives us another option.","Это может повлиять на график, но даст нам ещё один вариант."),("Scientist","Let's compare the risks before we make a decision.","Давайте сравним риски, прежде чем принимать решение.")],
+        "task":"Найди сцену, где команда обсуждает план спасения. Выпиши фразы, которыми герои объясняют проблему, предлагают решение и оценивают риски."
+    }
+})
+
+
 def render_reading_listening(speak):
     st.subheader("📖 Reading & Listening")
     st.caption("Читай, слушай, пополняй словарь и постепенно переходи от A1 к B2.")
