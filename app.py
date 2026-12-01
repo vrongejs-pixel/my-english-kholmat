@@ -14,6 +14,7 @@ from grammar_course_data import ADVANCED_GRAMMAR, BASIC_GRAMMAR_DETAILS, BASIC_G
 from foundation_lessons import TO_BE_VOCABULARY, TO_BE_SPEAKING_PROMPTS
 from a1_expansion import A1_EXPANSION_LESSONS
 from life_situation_trainer import render_life_situation_trainer
+from reading_listening import render_reading_listening
 
 CORE_VOCABULARY = json.loads((APP_DIR / "core_vocabulary.json").read_text(encoding="utf-8"))
 
@@ -585,7 +586,19 @@ for k,v in defaults.items():
 
 st.title("📘 MY ENGLISH")
 st.caption("Метод Холмата · Английский для жизни и работы")
-sections = ["Главная","Карточки слов","Словарный каталог","Мои сборники","Проверка слов","Грамматика","Жизненные ситуации","Конструктор заданий","Мой прогресс"]
+
+accent_names = {
+    "en-GB": "🇬🇧 Британский — Alice",
+    "en-US": "🇺🇸 Американский — Bella",
+}
+st.selectbox(
+    "🎧 Общий акцент озвучки",
+    options=list(accent_names.keys()),
+    format_func=lambda code: accent_names[code],
+    key="unified_accent",
+    help="Этот выбор действует во всех разделах с озвучкой: жизненные ситуации, чтение, диалоги и фильмы.",
+)
+sections = ["Главная","Карточки слов","Словарный каталог","Мои сборники","Проверка слов","Грамматика","Жизненные ситуации","Reading & Listening","Конструктор заданий","Мой прогресс"]
 if st.session_state.section not in sections:
     st.session_state.section = "Главная"
 if st.session_state.get("nav_choice") != st.session_state.section:
@@ -603,6 +616,7 @@ nav_items = [
     ("✍️ Проверка слов","Проверка слов","nav_test"),
     ("🧩 Грамматика","Грамматика","nav_grammar"),
     ("💬 Жизненные ситуации","Жизненные ситуации","nav_life"),
+    ("📖 Reading & Listening","Reading & Listening","nav_reading"),
     ("🔤 Конструктор","Конструктор заданий","nav_builder"),
     ("🏆 Мой прогресс","Мой прогресс","nav_progress"),
 ]
@@ -1026,6 +1040,8 @@ elif section == "Грамматика":
         st.divider()
 elif section == "Жизненные ситуации":
     render_life_situation_trainer(save_result=save_result)
+elif section == "Reading & Listening":
+    render_reading_listening(lambda text, key, label="🔊 Слушать": _speak(text, key, label))
 elif section == "Конструктор заданий":
     st.subheader("Конструктор собственных заданий")
     st.write("Создавай свои вопросы и ответы по грамматике или жизненным ситуациям, сохраняй их и тренируйся.")
