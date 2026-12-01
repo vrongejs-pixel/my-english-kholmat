@@ -1138,17 +1138,24 @@ def _speak(text, key, label="🔊 Слушать", rate=0.86):
                 audio = _elevenlabs_audio(str(text), voice_id, api_key)
             st.audio(audio, format="audio/mp3")
         except urllib.error.HTTPError as error:
+            try:
+                provider_details = error.read().decode("utf-8", errors="replace")[:1200]
+            except Exception:
+                provider_details = ""
             if error.code in (401, 403):
-                message = "ElevenLabs отклонил ключ или доступ к голосу. Проверь API key и доступ к голосу."
+                message = "ElevenLabs отклонил ключ или доступ к голосу."
             elif error.code == 402:
                 message = "В ElevenLabs недостаточно доступного лимита для генерации аудио."
             elif error.code == 429:
                 message = "Слишком много запросов к ElevenLabs. Подожди немного и попробуй снова."
             else:
-                message = f"Ошибка ElevenLabs (HTTP {error.code}). Попробуй ещё раз позже."
+                message = f"Ошибка ElevenLabs (HTTP {error.code})."
             st.error(message)
-        except Exception:
-            st.error("Не удалось получить озвучку от ElevenLabs. Проверь интернет-соединение и попробуй ещё раз.")
+            if provider_details:
+                st.code(provider_details, language="json")
+        except Exception as error:
+            st.error("Ошибка при получении или показе аудио:")
+            st.exception(error)
 
 def _grammar_explanation(sentence):
     """Учебниковый разбор: правило, время, формула, порядок слов и перенос навыка."""
