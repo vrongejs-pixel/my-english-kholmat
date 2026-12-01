@@ -1501,48 +1501,64 @@ def render_life_situation_trainer(save_result=None):
                     _speak(turn["en"], f"dialogue_{state}_{turn['speaker']}")
 
     if mode == "Собираю предложение из слов":
-        with st.container(key="sentence_prompt_sticky"):
-            st.markdown("#### 🇷🇺 Переведи предложение на английский")
-            st.markdown(f"### {current['ru']}")
-        tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?|[0-9]+|[^\w\s]", current["en"])
-        order_key, picked_key = state+"_order", state+"_picked"
-        if order_key not in st.session_state or st.session_state.get(order_key+"_source") != current["en"]:
+        # One clear exercise: show the complete Russian sentence, then assemble
+        # its English translation from shuffled word tiles. Punctuation stays
+        # attached to words, so it never appears as a confusing separate tile.
+        st.markdown("#### 🇷🇺 Предложение на русском")
+        st.markdown(f"## {current['ru']}")
+        st.caption("Прочитай предложение. Затем собери его английский перевод, нажимая на слова в правильном порядке.")
+        tokens = re.findall(r"[A-Za-z]+(?:['’][A-Za-z]+)?(?:[.,!?;:]?)|[0-9]+(?:[.,!?;:]?)", current["en"])
+        order_key, picked_key = state + "_order", state + "_picked"
+        if order_key not in st.session_state or st.session_state.get(order_key + "_source") != current["en"]:
             order = list(range(len(tokens)))
             random.shuffle(order)
+            if len(order) > 1 and order == list(range(len(tokens))):
+                order.reverse()
             st.session_state[order_key] = order
             st.session_state[picked_key] = []
-            st.session_state[order_key+"_source"] = current["en"]
-            st.session_state.pop(state+"_feedback", None)
+            st.session_state[order_key + "_source"] = current["en"]
+            st.session_state.pop(state + "_feedback", None)
+
         picked = st.session_state[picked_key]
-        st.write("**Твоя сборка:**")
-        st.info(" ".join(tokens[i] for i in picked) if picked else "Нажимай на английские слова в правильном порядке.")
-        with st.container(key="sentence_word_bank"):
-            cols = st.columns(3)
-            for pos, token_id in enumerate(st.session_state[order_key]):
-                if token_id not in picked and cols[pos%3].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
+        st.markdown("#### 🇬🇧 Собери предложение на английском")
+        assembled = " ".join(tokens[i] for i in picked)
+        st.info(assembled if assembled else "Нажимай на английские слова ниже — одно за другим.")
+        st.caption("Доступные английские слова:")
+        cols = st.columns(4)
+        for pos, token_id in enumerate(st.session_state[order_key]):
+            if token_id not in picked:
+                if cols[pos % 4].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
                     st.session_state[picked_key].append(token_id)
                     st.rerun()
-        a,b,c = st.columns(3)
-        if a.button("Отменить", key=state+"_undo", disabled=not picked):
+
+        a, b, c = st.columns(3)
+        if a.button("↩️ Отменить последнее", key=state + "_undo", disabled=not picked, use_container_width=True):
             st.session_state[picked_key] = picked[:-1]
             st.rerun()
-        if b.button("Очистить", key=state+"_clear"):
+        if b.button("Очистить", key=state + "_clear", use_container_width=True):
             st.session_state[picked_key] = []
+            st.session_state.pop(state + "_feedback", None)
             st.rerun()
-        if c.button("Проверить", type="primary", key=state+"_check"):
+        if c.button("Проверить", type="primary", key=state + "_check", use_container_width=True):
             assembled = " ".join(tokens[i] for i in picked)
             norm = lambda value: " ".join(re.findall(r"[a-z0-9']+", value.casefold()))
             ok = norm(assembled) == norm(current["en"])
-            st.session_state[state+"_feedback"] = (ok, assembled)
-            if save_result: save_result(current["en"], f"situation:{situation}:{level}:builder", assembled, ok)
+            st.session_state[state + "_feedback"] = (ok, assembled)
+            if save_result:
+                save_result(current["en"], f"situation:{situation}:{level}:builder", assembled, ok)
             _schedule_situation_review(situation, subtopic, level, "Сборка", current["ru"], current["en"], assembled, ok)
             with sqlite3.connect(DB_PATH) as conn:
-                conn.execute("INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
-                    (situation,subtopic,level,"Сборка",current["ru"],current["en"],assembled,int(ok)))
-        feedback = st.session_state.get(state+"_feedback")
+                conn.execute(
+                    "INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
+                    (situation, subtopic, level, "Сборка", current["ru"], current["en"], assembled, int(ok)),
+                )
+        feedback = st.session_state.get(state + "_feedback")
         if feedback:
-            if feedback[0]: st.success("Правильно! Ты собрал предложение.")
-            else: st.error("Пока неверно. Правильный вариант: " + current["en"])
+            if feedback[0]:
+                st.success("Отлично! Ты правильно собрал английское предложение.")
+            else:
+                st.error("Пока не получилось. Правильный английский вариант:")
+                st.markdown("### " + current["en"])
             _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
         if level not in ("A1", "A2", "B1"):
