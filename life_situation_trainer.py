@@ -715,8 +715,12 @@ _SENTENCE_CONTEXT_TRANSLATIONS = {
 }
 
 _SENTENCE_PHRASES = [
+    ("tell me that", "скажи мне, что"),
+    ("want to find a good job abroad", "хотеть найти хорошую работу за границей"),
+    ("find a good job abroad", "найти хорошую работу за границей"),
     ("want to find", "хотеть найти"),
     ("find a good job", "найти хорошую работу"),
+    ("a good job abroad", "хорошую работу за границей"),
     ("a good job", "хорошую работу"),
     ("good job", "хорошая работа"),
     ("look for", "искать"),
