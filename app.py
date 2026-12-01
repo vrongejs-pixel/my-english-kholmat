@@ -13,7 +13,7 @@ from life_situations_data import JOB_INTERVIEW
 from grammar_course_data import ADVANCED_GRAMMAR, BASIC_GRAMMAR_DETAILS, BASIC_GRAMMAR_EXTRA
 from foundation_lessons import TO_BE_VOCABULARY, TO_BE_SPEAKING_PROMPTS
 from a1_expansion import A1_EXPANSION_LESSONS
-from life_situation_trainer import render_life_situation_trainer
+from life_situation_trainer import render_life_situation_trainer, _speak
 from reading_listening import render_reading_listening
 
 CORE_VOCABULARY = json.loads((APP_DIR / "core_vocabulary.json").read_text(encoding="utf-8"))
