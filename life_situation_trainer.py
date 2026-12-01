@@ -678,19 +678,121 @@ WORD_IPA = {
     "responsible": "/rɪˈspɒnsəbl/",
     "quickly": "/ˈkwɪkli/",
     "training": "/ˈtreɪnɪŋ/",
-    "employees": "/ɪmˈplɔɪiːz/"
+    "employees": "/ɪmˈplɔɪiːz/",
+    "abroad": "/əˈbrɔːd/"
 }
 
+def _load_core_sentence_dictionary():
+    """Read the main dictionary so exercise words use the same translations."""
+    import json
+    try:
+        data = json.loads((Path(__file__).parent / "core_vocabulary.json").read_text(encoding="utf-8"))
+        return {
+            str(item.get("word", "")).casefold(): {
+                "translation": str(item.get("translation", "")).strip(),
+                "ipa": str(item.get("ipa", "")).strip(),
+            }
+            for item in data
+            if item.get("word") and item.get("translation")
+        }
+    except Exception:
+        return {}
+
+
+_CORE_SENTENCE_DICTIONARY = _load_core_sentence_dictionary()
+
+# Contextual meanings used in the sentence builder. These take priority over
+# broad dictionary meanings when a word has a special grammatical function.
+_SENTENCE_CONTEXT_TRANSLATIONS = {
+    "that": "что — вводит дополнительную часть предложения",
+    "to": "частица перед глаголом; want to find — хотеть найти",
+    "a": "артикль перед одним предметом; отдельно обычно не переводится",
+    "abroad": "за границей / за рубежом",
+    "tell": "сказать / сообщить",
+    "me": "мне",
+    "good": "хороший; перед job — хорошую",
+    "job": "работа / должность; здесь: работу",
+}
+
+_SENTENCE_PHRASES = [
+    ("want to find", "хотеть найти"),
+    ("find a good job", "найти хорошую работу"),
+    ("a good job", "хорошую работу"),
+    ("good job", "хорошая работа"),
+    ("look for", "искать"),
+    ("looking for", "искать"),
+    ("would like to", "хотел бы"),
+    ("work abroad", "работать за границей"),
+]
+
+
+def _sentence_word_base(key):
+    irregular = {
+        "found": "find", "said": "say", "told": "tell", "went": "go",
+        "gone": "go", "made": "make", "had": "have", "was": "be",
+        "were": "be", "got": "get", "gave": "give", "taken": "take",
+        "written": "write", "written": "write", "bought": "buy",
+    }
+    if key in irregular:
+        return irregular[key]
+    candidates = []
+    if len(key) > 5 and key.endswith("ies"):
+        candidates.append(key[:-3] + "y")
+    if len(key) > 5 and key.endswith("ing"):
+        stem = key[:-3]
+        candidates.extend([stem, stem + "e"])
+        if len(stem) > 2 and stem[-1] == stem[-2]:
+            candidates.append(stem[:-1])
+    if len(key) > 4 and key.endswith("ied"):
+        candidates.append(key[:-3] + "y")
+    if len(key) > 4 and key.endswith("ed"):
+        stem = key[:-2]
+        candidates.extend([stem, stem + "e"])
+        if len(stem) > 2 and stem[-1] == stem[-2]:
+            candidates.append(stem[:-1])
+    if len(key) > 4 and key.endswith("es"):
+        candidates.append(key[:-2])
+    if len(key) > 3 and key.endswith("s"):
+        candidates.append(key[:-1])
+    return next((candidate for candidate in candidates
+                 if candidate in WORD_TRANSLATIONS or candidate in _CORE_SENTENCE_DICTIONARY), key)
+
+
 def _current_sentence_vocabulary(sentence):
+    """Return every unique word with a real translation from the course or core dictionary."""
     words = re.findall(r"[A-Za-z]+(?:['’-][A-Za-z]+)?", sentence)
     result = []
     seen = set()
     for word in words:
-        key = word.casefold()
-        if key not in seen:
-            seen.add(key)
-            result.append((word, WORD_TRANSLATIONS.get(key, "слово из этого предложения")))
+        key = word.casefold().replace("’", "'")
+        if key in seen:
+            continue
+        seen.add(key)
+        base = _sentence_word_base(key)
+        entry = _CORE_SENTENCE_DICTIONARY.get(key) or _CORE_SENTENCE_DICTIONARY.get(base, {})
+        translation = (
+            _SENTENCE_CONTEXT_TRANSLATIONS.get(key)
+            or WORD_TRANSLATIONS.get(key)
+            or WORD_TRANSLATIONS.get(base)
+            or entry.get("translation")
+        )
+        if not translation:
+            translation = "имя собственное" if word[:1].isupper() else "перевод уточняется"
+        result.append((word, translation))
     return result
+
+
+def _current_sentence_phrases(sentence):
+    low = re.sub(r"[^a-z' ]", " ", sentence.casefold())
+    low = " ".join(low.split())
+    return [(phrase, meaning) for phrase, meaning in _SENTENCE_PHRASES
+            if re.search(r"(?<![a-z])" + re.escape(phrase) + r"(?![a-z])", low)]
+
+
+def _current_sentence_ipa(word):
+    key = word.casefold().replace("’", "'")
+    base = _sentence_word_base(key)
+    return WORD_IPA.get(key) or WORD_IPA.get(base) or _CORE_SENTENCE_DICTIONARY.get(key, {}).get("ipa") or _CORE_SENTENCE_DICTIONARY.get(base, {}).get("ipa") or "транскрипция уточняется"
 
 def ensure_tables():
     with sqlite3.connect(DB_PATH) as conn:
@@ -1832,14 +1934,20 @@ def render_life_situation_trainer(save_result=None):
             else: st.error("Пока есть ошибки. Правильный вариант: " + feedback[1])
             _speak(current["en"], "tts_translation")
 
-    with st.expander("📚 Слова именно из этого задания"):
+    with st.expander("📚 Словарь именно этого предложения", expanded=False):
         vocabulary = _current_sentence_vocabulary(study_sentence["en"])
-        st.caption("Здесь только те английские слова, из которых составлено текущее задание. Посмотри перевод, закрой словарь и попробуй собрать фразу по памяти.")
+        st.caption("Здесь собраны слова из текущего предложения. Это справочник: знакомиться с переводом можно в любой момент, запоминать всё сразу не нужно.")
         for index, (english, russian) in enumerate(vocabulary, start=1):
-            ipa = WORD_IPA.get(english.casefold(), "транскрипция уточняется")
-            st.markdown(f"**{english}** — {russian}  ")
+            ipa = _current_sentence_ipa(english)
+            st.markdown(f"**{english}** — {russian}")
             st.caption(ipa)
             _speak(english, "tts_current_vocab_"+str(index), "🔊 Прослушать слово")
+        phrases = _current_sentence_phrases(study_sentence["en"])
+        if phrases:
+            st.markdown("#### Полезные выражения из предложения")
+            for index, (phrase, meaning) in enumerate(phrases, start=1):
+                st.markdown(f"**{phrase}** — {meaning}")
+                _speak(phrase, "tts_current_phrase_"+str(index), "🔊 Прослушать выражение")
     with st.expander("📖 Разбор грамматики простыми словами"):
         _grammar_explanation(study_sentence)
 
