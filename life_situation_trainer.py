@@ -1003,14 +1003,29 @@ def _speak(text, key, label="🔊 Слушать", rate=0.86):
     voice_name, voice_id = voices.get(accent, voices["en-GB"])
     button_key = "elevenlabs_" + re.sub(r"[^a-zA-Z0-9_]", "_", str(key))
     if st.button(label, key=button_key):
-        api_key = os.environ.get("ELEVENLABS_API_KEY", "")
+        # 1) Environment variables (standard deployment)
+        api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+
+        # 2) Streamlit secrets (standard Streamlit deployment)
         if not api_key:
             try:
-                api_key = st.secrets.get("ELEVENLABS_API_KEY", "")
+                api_key = str(st.secrets.get("ELEVENLABS_API_KEY", "")).strip()
             except Exception:
                 api_key = ""
+
+        # 3) Google Colab Secrets (the app is launched inside a Colab runtime)
         if not api_key:
-            st.error("Не найден ключ ElevenLabs. Добавь ELEVENLABS_API_KEY в секреты приложения.")
+            try:
+                from google.colab import userdata
+                api_key = str(userdata.get("ELEVENLABS_API_KEY", "")).strip()
+            except Exception:
+                api_key = ""
+
+        if not api_key:
+            st.error(
+                "Не найден ELEVENLABS_API_KEY. Проверь, что секрет создан в Colab "
+                "под точным именем ELEVENLABS_API_KEY и для него включён Notebook access."
+            )
             return
         try:
             with st.spinner(f"Готовлю озвучку голосом {voice_name}..."):
