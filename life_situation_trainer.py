@@ -978,6 +978,8 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
 def _speak(text, key, label="🔊 Слушать", rate=0.86):
     import json
     spoken = json.dumps(text)
+    accent = st.session_state.get("unified_accent", "en-GB")
+    accent_json = json.dumps(accent)
     html = f"""
     <button id="{key}" style="border:1px solid #cbd5e1;border-radius:9px;padding:8px 13px;background:#eff6ff;color:#1e3a8a;font-weight:600;cursor:pointer">{label}</button>
     <script>
@@ -985,7 +987,12 @@ def _speak(text, key, label="🔊 Слушать", rate=0.86):
       if (!window.speechSynthesis) {{ this.textContent = "Озвучка недоступна"; return; }}
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance({spoken});
-      utterance.lang = "en-GB";
+      const requestedLang = {accent_json};
+      const voices = window.speechSynthesis.getVoices();
+      const exactVoice = voices.find(v => (v.lang || "").toLowerCase() === requestedLang.toLowerCase());
+      const regionalVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith(requestedLang.slice(0, 2).toLowerCase()));
+      utterance.lang = requestedLang;
+      utterance.voice = exactVoice || regionalVoice || null;
       utterance.rate = {rate};
       window.speechSynthesis.speak(utterance);
     }});
@@ -1417,6 +1424,18 @@ def render_life_situation_trainer(save_result=None):
     ensure_tables()
     st.subheader("Тренажёр жизненных ситуаций")
     st.caption("Один тренажёр для разных ситуаций. Меняй ситуацию в верхнем меню — задания переключатся вместе с ней.")
+    accent_names = {
+        "en-GB": "🇬🇧 Британский английский",
+        "en-US": "🇺🇸 Американский английский",
+        "en-CA": "🇨🇦 Канадский английский",
+    }
+    st.selectbox(
+        "🎧 Акцент озвучки",
+        options=list(accent_names.keys()),
+        format_func=lambda code: accent_names[code],
+        key="unified_accent",
+        help="Выбор применяется ко всем кнопкам озвучки в тренажёре. Доступность конкретного голоса зависит от браузера и устройства.",
+    )
     situation = st.selectbox("Выбери жизненную ситуацию", list(BANK.keys()), key="unified_situation")
     config = BANK[situation]
     subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
