@@ -1,9 +1,11 @@
 import random
 import re
 import sqlite3
+import os
+import urllib.request
+import urllib.error
 from pathlib import Path
 import streamlit as st
-import streamlit.components.v1 as components
 from situation_curriculum import get_lesson, get_dialogue
 
 DB_PATH = Path(__file__).parent / "my_english_progress.db"
@@ -975,30 +977,57 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
         return None
     return {"en": en, "ru": ru, "grammar": grammar}
 
+@st.cache_data(show_spinner=False, ttl=86400, max_entries=500)
+def _elevenlabs_audio(text, voice_id, api_key):
+    """Generate and cache MP3 audio for a phrase."""
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+    payload = __import__("json").dumps({
+        "text": text,
+        "model_id": "eleven_multilingual_v2",
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        url,
+        data=payload,
+        headers={"xi-api-key": api_key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=45) as response:
+        return response.read()
+
 def _speak(text, key, label="🔊 Слушать", rate=0.86):
-    import json
-    spoken = json.dumps(text)
     accent = st.session_state.get("unified_accent", "en-GB")
-    accent_json = json.dumps(accent)
-    html = f"""
-    <button id="{key}" style="border:1px solid #cbd5e1;border-radius:9px;padding:8px 13px;background:#eff6ff;color:#1e3a8a;font-weight:600;cursor:pointer">{label}</button>
-    <script>
-    document.getElementById("{key}").addEventListener("click", function() {{
-      if (!window.speechSynthesis) {{ this.textContent = "Озвучка недоступна"; return; }}
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance({spoken});
-      const requestedLang = {accent_json};
-      const voices = window.speechSynthesis.getVoices();
-      const exactVoice = voices.find(v => (v.lang || "").toLowerCase() === requestedLang.toLowerCase());
-      const regionalVoice = voices.find(v => (v.lang || "").toLowerCase().startsWith(requestedLang.slice(0, 2).toLowerCase()));
-      utterance.lang = requestedLang;
-      utterance.voice = exactVoice || regionalVoice || null;
-      utterance.rate = {rate};
-      window.speechSynthesis.speak(utterance);
-    }});
-    </script>
-    """
-    components.html(html, height=48)
+    voices = {
+        "en-GB": ("Alice", "Xb7hH8MSUJpSbSDYk0k2"),
+        "en-US": ("Bella", "hpp4J3VqNfWAUOO0d1Us"),
+    }
+    voice_name, voice_id = voices.get(accent, voices["en-GB"])
+    button_key = "elevenlabs_" + re.sub(r"[^a-zA-Z0-9_]", "_", str(key))
+    if st.button(label, key=button_key):
+        api_key = os.environ.get("ELEVENLABS_API_KEY", "")
+        if not api_key:
+            try:
+                api_key = st.secrets.get("ELEVENLABS_API_KEY", "")
+            except Exception:
+                api_key = ""
+        if not api_key:
+            st.error("Не найден ключ ElevenLabs. Добавь ELEVENLABS_API_KEY в секреты приложения.")
+            return
+        try:
+            with st.spinner(f"Готовлю озвучку голосом {voice_name}..."):
+                audio = _elevenlabs_audio(str(text), voice_id, api_key)
+            st.audio(audio, format="audio/mp3")
+        except urllib.error.HTTPError as error:
+            if error.code in (401, 403):
+                message = "ElevenLabs отклонил ключ или доступ к голосу. Проверь API key и доступ к голосу."
+            elif error.code == 402:
+                message = "В ElevenLabs недостаточно доступного лимита для генерации аудио."
+            elif error.code == 429:
+                message = "Слишком много запросов к ElevenLabs. Подожди немного и попробуй снова."
+            else:
+                message = f"Ошибка ElevenLabs (HTTP {error.code}). Попробуй ещё раз позже."
+            st.error(message)
+        except Exception:
+            st.error("Не удалось получить озвучку от ElevenLabs. Проверь интернет-соединение и попробуй ещё раз.")
 
 def _grammar_explanation(sentence):
     """Учебниковый разбор: правило, время, формула, порядок слов и перенос навыка."""
@@ -1425,16 +1454,15 @@ def render_life_situation_trainer(save_result=None):
     st.subheader("Тренажёр жизненных ситуаций")
     st.caption("Один тренажёр для разных ситуаций. Меняй ситуацию в верхнем меню — задания переключатся вместе с ней.")
     accent_names = {
-        "en-GB": "🇬🇧 Британский английский",
-        "en-US": "🇺🇸 Американский английский",
-        "en-CA": "🇨🇦 Канадский английский",
+        "en-GB": "🇬🇧 Британский — Alice",
+        "en-US": "🇺🇸 Американский — Bella",
     }
     st.selectbox(
-        "🎧 Акцент озвучки",
+        "🎧 Акцент и голос озвучки",
         options=list(accent_names.keys()),
         format_func=lambda code: accent_names[code],
         key="unified_accent",
-        help="Выбор применяется ко всем кнопкам озвучки в тренажёре. Доступность конкретного голоса зависит от браузера и устройства.",
+        help="Озвучка ElevenLabs: британский женский голос Alice или американский женский голос Bella.",
     )
     situation = st.selectbox("Выбери жизненную ситуацию", list(BANK.keys()), key="unified_situation")
     config = BANK[situation]
