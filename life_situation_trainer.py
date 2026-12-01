@@ -1552,6 +1552,8 @@ def render_life_situation_trainer(save_result=None):
                     "INSERT INTO situation_trainer_attempts (situation,subtopic,level,mode,prompt,expected,user_answer,is_correct) VALUES (?,?,?,?,?,?,?,?)",
                     (situation, subtopic, level, "Сборка", current["ru"], current["en"], assembled, int(ok)),
                 )
+        # Listening must be available before checking the answer as well as afterwards.
+        _speak(current["en"], "tts_builder_" + state, "🔊 Прослушать правильное предложение")
         feedback = st.session_state.get(state + "_feedback")
         if feedback:
             if feedback[0]:
@@ -1559,7 +1561,6 @@ def render_life_situation_trainer(save_result=None):
             else:
                 st.error("Пока не получилось. Правильный английский вариант:")
                 st.markdown("### " + current["en"])
-            _speak(current["en"], "tts_builder")
     elif mode in ("Понимаю вопрос", "Сам задаю вопрос", "Отвечаю своими словами"):
         if level not in ("A1", "A2", "B1"):
             st.info("Проверенные вопросы для этой подтемы пока готовятся для выбранного уровня. Мы не будем подставлять материал другого уровня.")
