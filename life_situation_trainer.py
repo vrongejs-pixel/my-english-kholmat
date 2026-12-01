@@ -1453,17 +1453,6 @@ def render_life_situation_trainer(save_result=None):
     ensure_tables()
     st.subheader("Тренажёр жизненных ситуаций")
     st.caption("Один тренажёр для разных ситуаций. Меняй ситуацию в верхнем меню — задания переключатся вместе с ней.")
-    accent_names = {
-        "en-GB": "🇬🇧 Британский — Alice",
-        "en-US": "🇺🇸 Американский — Bella",
-    }
-    st.selectbox(
-        "🎧 Акцент и голос озвучки",
-        options=list(accent_names.keys()),
-        format_func=lambda code: accent_names[code],
-        key="unified_accent",
-        help="Озвучка ElevenLabs: британский женский голос Alice или американский женский голос Bella.",
-    )
     situation = st.selectbox("Выбери жизненную ситуацию", list(BANK.keys()), key="unified_situation")
     config = BANK[situation]
     subtopic = st.selectbox("Выбери подтему", config["subtopics"], key=f"unified_subtopic_{situation}")
