@@ -2,8 +2,6 @@ import random
 import re
 import sqlite3
 import os
-import urllib.request
-import urllib.error
 from pathlib import Path
 import streamlit as st
 from situation_curriculum import get_lesson, get_dialogue
@@ -1084,78 +1082,54 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
     return {"en": en, "ru": ru, "grammar": grammar}
 
 @st.cache_data(show_spinner=False, ttl=86400, max_entries=500)
-def _elevenlabs_audio(text, voice_id, api_key):
-    """Generate and cache MP3 audio for a phrase."""
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
-    payload = __import__("json").dumps({
-        "text": text,
-        "model_id": "eleven_multilingual_v2",
-    }).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=payload,
-        headers={"xi-api-key": api_key, "Content-Type": "application/json"},
-        method="POST",
-    )
-    with urllib.request.urlopen(request, timeout=45) as response:
-        return response.read()
-
 def _speak(text, key, label="🔊 Слушать", rate=0.86):
+    """Бесплатная озвучка средствами браузера; API и ключи не требуются."""
+    import json
+    import streamlit.components.v1 as components
+
     accent = st.session_state.get("unified_accent", "en-GB")
-    voices = {
-        "en-GB": ("Alice", "Xb7hH8MSUJpSbSDYk0k2"),
-        "en-US": ("Bella", "hpp4J3VqNfWAUOO0d1Us"),
-    }
-    voice_name, voice_id = voices.get(accent, voices["en-GB"])
-    button_key = "elevenlabs_" + re.sub(r"[^a-zA-Z0-9_]", "_", str(key))
-    if st.button(label, key=button_key):
-        # 1) Environment variables (standard deployment)
-        api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    language = "en-US" if accent == "en-US" else "en-GB"
+    safe_text = json.dumps(str(text), ensure_ascii=False)
+    safe_label = json.dumps(str(label), ensure_ascii=False)
+    safe_language = json.dumps(language)
+    safe_rate = max(0.5, min(1.2, float(rate)))
 
-        # 2) Streamlit secrets (standard Streamlit deployment)
-        if not api_key:
-            try:
-                api_key = str(st.secrets.get("ELEVENLABS_API_KEY", "")).strip()
-            except Exception:
-                api_key = ""
-
-        # 3) Google Colab Secrets (the app is launched inside a Colab runtime)
-        if not api_key:
-            try:
-                from google.colab import userdata
-                api_key = str(userdata.get("ELEVENLABS_API_KEY", "")).strip()
-            except Exception:
-                api_key = ""
-
-        if not api_key:
-            st.error(
-                "Не найден ELEVENLABS_API_KEY. Проверь, что секрет создан в Colab "
-                "под точным именем ELEVENLABS_API_KEY и для него включён Notebook access."
-            )
-            return
-        try:
-            with st.spinner(f"Готовлю озвучку голосом {voice_name}..."):
-                audio = _elevenlabs_audio(str(text), voice_id, api_key)
-            st.audio(audio, format="audio/mp3")
-        except urllib.error.HTTPError as error:
-            try:
-                provider_details = error.read().decode("utf-8", errors="replace")[:1200]
-            except Exception:
-                provider_details = ""
-            if error.code in (401, 403):
-                message = "ElevenLabs отклонил ключ или доступ к голосу."
-            elif error.code == 402:
-                message = "В ElevenLabs недостаточно доступного лимита для генерации аудио."
-            elif error.code == 429:
-                message = "Слишком много запросов к ElevenLabs. Подожди немного и попробуй снова."
-            else:
-                message = f"Ошибка ElevenLabs (HTTP {error.code})."
-            st.error(message)
-            if provider_details:
-                st.code(provider_details, language="json")
-        except Exception as error:
-            st.error("Ошибка при получении или показе аудио:")
-            st.exception(error)
+    html = f"""
+    <div style="font-family:Arial,sans-serif;">
+      <button id="speak-btn" style="
+        border:1px solid #8885; border-radius:9px; padding:8px 13px;
+        background:transparent; color:inherit; font-size:14px; cursor:pointer;">
+        {label}
+      </button>
+      <span id="speak-status" style="font-size:12px;margin-left:8px;"></span>
+    </div>
+    <script>
+      const text = {safe_text};
+      const lang = {safe_language};
+      const rate = {safe_rate};
+      const btn = document.getElementById("speak-btn");
+      const status = document.getElementById("speak-status");
+      btn.addEventListener("click", () => {{
+        if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {{
+          status.textContent = "Озвучка не поддерживается этим браузером";
+          return;
+        }}
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase()));
+        const preferred = matching.find(v => /female|woman|samantha|victoria|zira|susan|hazel|aria|jenny/i.test(v.name));
+        if (preferred || matching.length) utterance.voice = preferred || matching[0];
+        utterance.onstart = () => status.textContent = "▶ Воспроизведение";
+        utterance.onend = () => status.textContent = "";
+        utterance.onerror = (event) => status.textContent = "Ошибка озвучки: " + event.error;
+        window.speechSynthesis.speak(utterance);
+      }});
+    </script>
+    """
+    components.html(html, height=48)
 
 def _grammar_explanation(sentence):
     """Учебниковый разбор: правило, время, формула, порядок слов и перенос навыка."""
