@@ -734,10 +734,31 @@ elif section == "Словарный каталог":
     c1,c2=st.columns(2)
     with c1: pos_filter=st.multiselect("Часть речи",all_pos,default=all_pos,key="catalog_pos")
     with c2: band_filter=st.multiselect("Частотная группа",all_bands,default=all_bands,key="catalog_band")
-    matches=[x for x in CORE_VOCABULARY if set(x["part_of_speech"]).intersection(pos_filter) and x["frequency_band"] in band_filter and (not search or search in x["word"].lower() or search in x["translation"].lower())]
+    # Hide incomplete records: every visible dictionary entry must have a Russian meaning.
+    matches=[x for x in CORE_VOCABULARY
+        if str(x.get("translation","")).strip()
+        and set(x["part_of_speech"]).intersection(pos_filter)
+        and x["frequency_band"] in band_filter
+        and (not search or search in x["word"].lower() or search in x["translation"].lower())]
     st.metric("Найдено слов",f"{len(matches):,}")
     st.dataframe([{"English":x["word"],"Перевод":x["translation"],"Транскрипция":x.get("ipa",""),"Часть речи":", ".join(x["part_of_speech"]),"Частотная группа":x["frequency_band"]} for x in matches[:150]],use_container_width=True,hide_index=True)
     if len(matches)>150: st.caption("Показаны первые 150 результатов. Уточни поиск или фильтры, чтобы увидеть нужные слова.")
+    if matches:
+        st.markdown("### 🔎 Подробно о слове или выражении")
+        selected_word=st.selectbox(
+            "Выбери слово, чтобы увидеть перевод и пример",
+            options=range(min(len(matches),150)),
+            format_func=lambda i: f"{matches[i]['word']} — {matches[i]['translation']}",
+            key="catalog_selected_word",
+        )
+        entry=matches[selected_word]
+        st.markdown(f"## {entry['word']}")
+        st.markdown(f"**Перевод:** {entry['translation']}")
+        if entry.get("ipa"): st.caption("Произношение: "+entry["ipa"])
+        if entry.get("example"): st.markdown("**Пример:** "+entry["example"])
+        if entry.get("example_ru"): st.write("**Перевод примера:** "+entry["example_ru"])
+        _speak(entry["word"],"catalog_word_"+str(selected_word),"🔊 Прослушать слово")
+        if entry.get("example"): _speak(entry["example"],"catalog_example_"+str(selected_word),"🔊 Прослушать пример")
     import csv
     import io
     buffer=io.StringIO()
