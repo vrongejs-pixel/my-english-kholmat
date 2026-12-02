@@ -135,6 +135,24 @@ st.markdown("""
 .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp [data-testid="stMarkdownContainer"] h1, .stApp [data-testid="stMarkdownContainer"] h2, .stApp [data-testid="stMarkdownContainer"] h3 { color:#183b68 !important; font-weight:750; }
 .stApp h1 { letter-spacing:-.04em; font-weight:800; }
 .stApp [data-testid="stAlert"] p { color:inherit !important; }
+/* Explicit contrast for Streamlit notices and primary actions on every theme. */
+.stApp [data-testid="stAlert"],
+.stApp [data-testid="stAlert"] *,
+.stApp [data-testid="stAlert"] p {
+  background-color:#eaf2ff !important;
+  color:#17365f !important;
+}
+.stApp [data-testid="stAlert"] {
+  border:1px solid #c9dcfa !important;
+  border-radius:14px !important;
+}
+.stApp button[kind="primary"],
+.stApp button[kind="primary"] *,
+.stApp [data-testid="stBaseButton-primary"],
+.stApp [data-testid="stBaseButton-primary"] * {
+  color:#ffffff !important;
+}
+
 .stApp [class*="st-key-nav_home"] button { background:#dceaff !important; border-color:#bcd5ff !important; color:#17427d !important; }
 .stApp [class*="st-key-nav_cards"] button { background:#e1f5e9 !important; border-color:#b8e5c8 !important; color:#17643b !important; }
 .stApp [class*="st-key-nav_catalog"] button { background:#dff4f7 !important; border-color:#b6e5eb !important; color:#155d69 !important; }
