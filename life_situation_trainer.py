@@ -177,8 +177,7 @@ BANK = {
             ("I have a headache.", "У меня болит голова.", "I have — у меня есть; headache — головная боль.", []),
             ("I do not feel well.", "Я плохо себя чувствую.", "Do not + feel — отрицание в Present Simple.", []),
             ("How long have you had this problem?", "Как давно у вас эта проблема?", "How long — как долго; have had — состояние продолжается до настоящего момента.", []),
-            ("I need to see a doctor.", "Мне нужно обратиться к врачу.", "Need to + see — нужно обратиться / увидеть.", [])
-        ]
+            ("I need to see a doctor.", "Мне нужно обратиться к врачу.", "Need to + see — нужно обратиться / увидеть.", [])        ]
     },
     "По телефону": {
         "subtopics": ["Позвонить человеку", "Оставить сообщение", "Попросить повторить", "Рабочий звонок"],
@@ -357,8 +356,7 @@ B1_BANK = {
         ("Выезд", "We need to check out before noon, although our train does not leave until the evening.", "Нам нужно выехать до полудня, хотя наш поезд отправляется только вечером.", "Need to выражает необходимость; although вводит противопоставление.", "Would it be possible to leave our bags here after check-out?", "Можно ли оставить здесь наши сумки после выезда?", "Would it be possible to — вежливая просьба.")
     ],
     "С семьёй": [
-        ("Дома", "We share the household tasks because it is easier when everyone helps a little.", "Мы делим домашние обязанности, потому что так проще, когда каждый немного помогает.", "Share tasks означает «делить обязанности»; when вводит условие или ситуацию.", "How do you divide household tasks in your family?", "Как вы распределяете домашние обязанности в семье?", "Present Simple спрашивает об обычном порядке."),
-        ("С детьми", "I try to help my children with their studies, but I also encourage them to solve problems on their own.", "Я стараюсь помогать детям с учёбой, но также поощряю их самостоятельно решать задачи.", "Try to и encourage someone to do — устойчивые конструкции; on their own — самостоятельно.", "What do you think children learn from doing things independently?", "Как ты думаешь, чему дети учатся, когда делают что-то самостоятельно?", "What do you think вводит вопрос о мнении."),
+        ("Дома", "We share the household tasks because it is easier when everyone helps a little.", "Мы делим домашние обязанности, потому что так проще, когда каждый немного помогает.", "Share tasks означает «делить обязанности»; when вводит условие или ситуацию.", "How do you divide household tasks in your family?", "Как вы распределяете домашние обязанности в семье?", "Present Simple спрашивает об обычном порядке."),        ("С детьми", "I try to help my children with their studies, but I also encourage them to solve problems on their own.", "Я стараюсь помогать детям с учёбой, но также поощряю их самостоятельно решать задачи.", "Try to и encourage someone to do — устойчивые конструкции; on their own — самостоятельно.", "What do you think children learn from doing things independently?", "Как ты думаешь, чему дети учатся, когда делают что-то самостоятельно?", "What do you think вводит вопрос о мнении."),
         ("Семейные планы", "We are thinking about taking a short trip because the children would enjoy seeing somewhere new.", "Мы думаем о короткой поездке, потому что детям понравилось бы увидеть новое место.", "Think about + -ing; would enjoy выражает предполагаемое удовольствие.", "Where would your family like to go on holiday?", "Куда твоя семья хотела бы поехать на отдых?", "Would like to спрашивает о предпочтении."),
         ("Домашние дела", "I usually do the shopping at the weekend so that we have everything we need during the week.", "Обычно я покупаю продукты по выходным, чтобы в течение недели у нас было всё необходимое.", "So that вводит цель; Present Simple описывает привычку.", "Which household task do you find the most tiring?", "Какую домашнюю обязанность ты считаешь самой утомительной?", "Find something + adjective — считать что-либо каким-либо.")
     ],
@@ -537,8 +535,7 @@ WORD_IPA = {
     "hands": "/hændz/",
     "leg": "/leɡ/",
     "legs": "/leɡz/",
-    "feet": "/fiːt/",
-    "drive": "/draɪv/",
+    "feet": "/fiːt/",    "drive": "/draɪv/",
     "driving": "/ˈdraɪvɪŋ/",
     "car": "/kɑːr/",
     "cook": "/kʊk/",
@@ -717,8 +714,7 @@ _SENTENCE_PHRASES = [
     ("want to find a good job abroad", "хотеть найти хорошую работу за границей"),
     ("find a good job abroad", "найти хорошую работу за границей"),
     ("want to find", "хотеть найти"),
-    ("find a good job", "найти хорошую работу"),
-    ("a good job abroad", "хорошую работу за границей"),
+    ("find a good job", "найти хорошую работу"),    ("a good job abroad", "хорошую работу за границей"),
     ("a good job", "хорошую работу"),
     ("good job", "хорошая работа"),
     ("look for", "искать"),
@@ -897,8 +893,7 @@ def _assess_open_answer(question_en, question_ru, answer_en, level):
             return None
         raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
         data = json.loads(raw)
-        if not isinstance(data.get("understood"), bool):
-            return None
+        if not isinstance(data.get("understood"), bool):            return None
         for field in (
             "corrected", "explanation_ru", "reply_tip_ru",
             "follow_up_question_en", "follow_up_question_ru",
@@ -1077,8 +1072,7 @@ def _make_sentence(situation, level, subtopic=None, question_only=False):
     try:
         en = en_template.format(**values)
         ru = ru_template.format(**values)
-    except (KeyError, ValueError):
-        return None
+    except (KeyError, ValueError):        return None
     return {"en": en, "ru": ru, "grammar": grammar}
 
 @st.cache_data(show_spinner=False, ttl=86400, max_entries=500)
@@ -1257,8 +1251,7 @@ def _grammar_explanation(sentence):
     elif re.search(r"\b(did|didn't)\b", low):
         rule = ("Past Simple — простое прошедшее время",
                 "did / didn't + V1 в вопросах и отрицаниях",
-                "Говорим о завершённом действии в прошлом. После did основной глагол возвращается к V1.",
-                "Did you work yesterday? — Ты работал вчера?")
+                "Говорим о завершённом действии в прошлом. После did основной глагол возвращается к V1.",                "Did you work yesterday? — Ты работал вчера?")
     elif re.search(r"\b(do|does|don't|doesn't)\b", low):
         rule = ("Present Simple — простое настоящее время",
                 "do / does + подлежащее + V1 (вопрос); don't / doesn't + V1 (отрицание)",
@@ -1437,8 +1430,7 @@ def _translate_personal_sentence(russian, level):
             + last_error
         )
     try:
-        result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
-        english = str(result.get("english", "")).strip()
+        result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])        english = str(result.get("english", "")).strip()
         grammar = str(result.get("grammar", "")).strip()
         if not english:
             raise ValueError("empty translation")
@@ -1611,13 +1603,21 @@ def render_life_situation_trainer(save_result=None):
         assembled = " ".join(tokens[i] for i in picked)
         st.info(assembled if assembled else "Нажимай на английские слова ниже — одно за другим.")
         st.caption("Доступные английские слова:")
-        cols = st.columns(4)
+        # Responsive word tiles: three proportional columns on phones,
+        # four on tablets and five on wider screens. Keep tiles in rows.
+        try:
+            word_cols_count = st.columns([1, 1, 1], gap="small")
+        except TypeError:
+            word_cols_count = st.columns(3)
         for pos, token_id in enumerate(st.session_state[order_key]):
             if token_id not in picked:
-                if cols[pos % 4].button(tokens[token_id], key=f"{state}_word_{token_id}", use_container_width=True):
+                if word_cols_count[pos % 3].button(
+                    tokens[token_id],
+                    key=f"{state}_word_{token_id}",
+                    use_container_width=True,
+                ):
                     st.session_state[picked_key].append(token_id)
                     st.rerun()
-
         a, b, c = st.columns(3)
         if a.button("↩️ Отменить последнее", key=state + "_undo", disabled=not picked, use_container_width=True):
             st.session_state[picked_key] = picked[:-1]
@@ -1797,8 +1797,7 @@ def render_life_situation_trainer(save_result=None):
                             key=follow_up_key,
                         )
                         if st.button("Проверить ответ в диалоге", key=state + "_follow_up_check"):
-                            follow_up_assessment = (
-                                _assess_open_answer(
+                            follow_up_assessment = (                                _assess_open_answer(
                                     follow_up_en, follow_up_ru, follow_up_answer, level
                                 )
                                 if follow_up_answer.strip() else None
@@ -1978,7 +1977,6 @@ def render_life_situation_trainer(save_result=None):
                     st.success("Отлично! Интервал до следующего повторения увеличен.")
                 else:
                     st.error("Нужно повторить ещё раз. Правильный вариант: " + card[6])
-
     with st.expander("📝 Мои заметки — повторить сохранённые задания"):
         with sqlite3.connect(DB_PATH) as conn:
             saved_notes = conn.execute("""SELECT id,situation,subtopic,level,mode,prompt,expected,grammar
