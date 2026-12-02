@@ -217,6 +217,45 @@ div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal;
     overflow-wrap:anywhere !important;
     line-height:1.1 !important;
   }
+  /* Android/Streamlit mobile: override the default one-column stacking only
+     inside the sentence word bank, while keeping the rest of the page stacked. */
+  .st-key-sentence_word_bank [data-testid="stHorizontalBlock"],
+  .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:wrap !important;
+    align-items:stretch !important;
+    gap:.4rem !important;
+    width:100% !important;
+  }
+  .st-key-sentence_word_bank [data-testid="column"],
+  .st-key-favorite_sentence_word_bank [data-testid="column"],
+  .st-key-sentence_word_bank [data-testid="stHorizontalBlock"] > div,
+  .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] > div {
+    box-sizing:border-box !important;
+    flex:0 0 calc(33.333% - .3rem) !important;
+    width:calc(33.333% - .3rem) !important;
+    max-width:calc(33.333% - .3rem) !important;
+    min-width:0 !important;
+  }
+  .st-key-sentence_word_bank [data-testid="column"] > div,
+  .st-key-favorite_sentence_word_bank [data-testid="column"] > div {
+    width:100% !important;
+    min-width:0 !important;
+  }
+  .st-key-sentence_word_bank .stButton,
+  .st-key-favorite_sentence_word_bank .stButton {
+    width:100% !important;
+  }
+  .st-key-sentence_word_bank .stButton > button,
+  .st-key-favorite_sentence_word_bank .stButton > button {
+    width:100% !important;
+    min-height:2.4rem !important;
+    padding:.35rem .15rem !important;
+    font-size:clamp(.78rem, 3.4vw, .92rem) !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
   .st-key-sentence_prompt_sticky {
     position:sticky;
     top:3.2rem;
