@@ -156,10 +156,26 @@ div[data-testid="stProgress"] > div > div { background:#2563eb; }
 div[data-testid="stMultiSelect"] [data-baseweb="tag"] { max-width:100%; }
 div[data-testid="stMultiSelect"] [data-baseweb="tag"] span { white-space:normal; overflow-wrap:anywhere; }
 @media (max-width: 700px) {
-  .block-container { padding-left:1rem; padding-right:1rem; padding-top:1rem; }
-  /* Keep word-bank columns side by side on phones; wrapping made every word full-width. */
-  div[data-testid="stHorizontalBlock"] { flex-wrap:nowrap !important; gap:.4rem; }
-  div[data-testid="stHorizontalBlock"] > div { min-width:0 !important; }
+  .block-container { padding-left:.85rem; padding-right:.85rem; padding-top:.8rem; padding-bottom:5rem; }
+  /* Mobile typography: prevent oversized headings from dominating the screen. */
+  .stApp h1, .stApp [data-testid="stMarkdownContainer"] h1 {
+    font-size:clamp(1.65rem, 6vw, 2.15rem) !important;
+    line-height:1.16 !important; letter-spacing:-.025em !important;
+    overflow-wrap:anywhere;
+  }
+  .stApp h2, .stApp [data-testid="stMarkdownContainer"] h2 {
+    font-size:clamp(1.35rem, 5vw, 1.75rem) !important;
+    line-height:1.2 !important;
+  }
+  .stApp h3, .stApp [data-testid="stMarkdownContainer"] h3 {
+    font-size:1.15rem !important; line-height:1.25 !important;
+  }
+  .stApp p, .stApp li, .stApp label { font-size:.96rem; line-height:1.5; }
+  /* Let ordinary columns wrap instead of forcing content beyond the phone width. */
+  div[data-testid="stHorizontalBlock"] { flex-wrap:wrap !important; gap:.55rem !important; }
+  div[data-testid="stHorizontalBlock"] > div { min-width:0 !important; flex:1 1 100%; }
+  div[data-testid="stMetric"] { padding:10px !important; }
+  div[data-testid="stMetricValue"] { font-size:1.35rem !important; }
   .st-key-sentence_word_bank [data-testid="stHorizontalBlock"],
   .st-key-favorite_sentence_word_bank [data-testid="stHorizontalBlock"] {
     flex-wrap:wrap !important;
