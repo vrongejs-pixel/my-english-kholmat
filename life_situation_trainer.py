@@ -1603,21 +1603,19 @@ def render_life_situation_trainer(save_result=None):
         assembled = " ".join(tokens[i] for i in picked)
         st.info(assembled if assembled else "Нажимай на английские слова ниже — одно за другим.")
         st.caption("Доступные английские слова:")
-        # Responsive word tiles: three proportional columns on phones,
-        # four on tablets and five on wider screens. Keep tiles in rows.
-        try:
-            word_cols_count = st.columns([1, 1, 1], gap="small")
-        except TypeError:
-            word_cols_count = st.columns(3)
-        for pos, token_id in enumerate(st.session_state[order_key]):
-            if token_id not in picked:
-                if word_cols_count[pos % 3].button(
-                    tokens[token_id],
-                    key=f"{state}_word_{token_id}",
-                    use_container_width=True,
-                ):
-                    st.session_state[picked_key].append(token_id)
-                    st.rerun()
+        # Keep the word bank in a named container so mobile CSS can
+        # override Streamlit's default one-column stacking on narrow screens.
+        with st.container(key="sentence_word_bank"):
+            word_cols = st.columns(3, gap="small")
+            for pos, token_id in enumerate(st.session_state[order_key]):
+                if token_id not in picked:
+                    if word_cols[pos % 3].button(
+                        tokens[token_id],
+                        key=f"{state}_word_{token_id}",
+                        use_container_width=True,
+                    ):
+                        st.session_state[picked_key].append(token_id)
+                        st.rerun()
         a, b, c = st.columns(3)
         if a.button("↩️ Отменить последнее", key=state + "_undo", disabled=not picked, use_container_width=True):
             st.session_state[picked_key] = picked[:-1]
