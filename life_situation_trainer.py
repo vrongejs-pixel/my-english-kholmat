@@ -1430,7 +1430,8 @@ def _translate_personal_sentence(russian, level):
             + last_error
         )
     try:
-        result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])        english = str(result.get("english", "")).strip()
+        result = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
+        english = str(result.get("english", "")).strip()
         grammar = str(result.get("grammar", "")).strip()
         if not english:
             raise ValueError("empty translation")
